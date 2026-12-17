@@ -1,0 +1,546 @@
+/* =========================================================
+   TUTTIFRUTTI FESTIVAL · styles.css
+   Colores y tipografías: definidos en el @theme del index.html
+   (--color-negro, --color-blanco, --color-lima, --color-verde,
+    --color-rojo, --font-titulo, --font-texto)
+   ========================================================= */
+
+/* Mismo orden de capas que Tailwind */
+@layer theme, base, components, utilities;
+
+/* ---------------------------------------------------------
+   BASE
+   --------------------------------------------------------- */
+@layer base {
+  :root {
+    /* Variables propias derivadas de la paleta */
+    --sombra-pliegue: color-mix(in srgb, var(--color-negro) 18%, transparent);
+    --sombra-suave: color-mix(in srgb, var(--color-negro) 7%, transparent);
+    --borde: 2px solid var(--color-negro);
+  }
+
+  body {
+    font-weight: 500;             /* Poppins Medium */
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-lima);
+    color: var(--color-negro);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-verde);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------------------------------------------------------
+   COMPONENTES
+   --------------------------------------------------------- */
+@layer components {
+
+  /* ---------- Botones ---------- */
+  .boton {
+    display: inline-block;
+    padding: 0.55rem 1rem 0.45rem;
+    font-family: var(--font-titulo);
+    font-size: 1.15rem;
+    line-height: 1;
+    text-transform: uppercase;
+    background: var(--color-lima);
+    color: var(--color-negro);
+    transition: background-color .25s, color .25s, transform .25s;
+  }
+  .boton:hover,
+  .boton:focus-visible {
+    background: var(--color-negro);
+    color: var(--color-lima);
+    transform: translateY(-2px);
+  }
+  .boton-blanco { background: var(--color-blanco); }
+
+  /* ---------- Navegación ---------- */
+  .enlace-nav {
+    position: relative;
+    transition: color .2s;
+  }
+  .enlace-nav::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -4px;
+    height: 3px;
+    background: var(--color-rojo);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .enlace-nav:hover::after,
+  .enlace-nav:focus-visible::after { transform: scaleX(1); }
+  .enlace-nav:hover { color: var(--color-rojo); }
+
+  .boton-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .boton-menu span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: var(--color-negro);
+    transition: transform .3s, opacity .3s;
+  }
+  .boton-menu.activo span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  .boton-menu.activo span:nth-child(2) { opacity: 0; }
+  .boton-menu.activo span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+  .menu-movil {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .4s ease;
+  }
+  .menu-movil > ul { overflow: hidden; }
+  .menu-movil.abierto { grid-template-rows: 1fr; }
+  .menu-movil.abierto > ul { padding-bottom: 1rem; }
+
+  /* ---------- Telón de inicio (rojo) ---------- */
+  .telon { display: none; }
+  .js .telon {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    cursor: pointer;
+  }
+  .telon-mitad {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--color-rojo, #E6170F);
+    /* pliegues de la tela */
+    background-image: repeating-linear-gradient(90deg,
+      transparent 0 2.5rem,
+      var(--sombra-pliegue) 4rem,
+      transparent 5.5rem);
+  }
+  .telon-izq { box-shadow: inset -12px 0 24px var(--sombra-pliegue); }
+  .telon-der { box-shadow: inset 12px 0 24px var(--sombra-pliegue); }
+  .telon-texto {
+    position: absolute;
+    top: 50%;
+    width: 100vw;
+    translate: 0 -50%;
+    text-align: center;
+    font-family: var(--font-titulo);
+    font-size: clamp(3rem, 11vw, 11rem);
+    line-height: 1;
+    color: var(--color-blanco, #fff);
+    white-space: nowrap;
+  }
+  .telon-izq .telon-texto { left: 0; }
+  .telon-der .telon-texto { left: -50vw; }
+
+  /* ---------- Título TUTTIFRUTTI ---------- */
+  .titulo-hero-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--alto-titulo, auto);
+  }
+  .bandas {
+    position: absolute;
+    top: 50%;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    height: 26%;
+    translate: 0 -50%;
+    display: flex;
+  }
+  .bandas span:nth-child(1) { flex: 33; }
+  .bandas span:nth-child(2) { flex: 30; }
+  .bandas span:nth-child(3) { flex: 37; }
+
+  .titulo-hero {
+    position: relative;
+    line-height: 0.86;
+    white-space: nowrap;
+    font-family: var(--font-titulo);
+    font-size: var(--tam-1, 18vw);
+  }
+  /* Las 4 tipografías del título (JS calcula el tamaño de cada una) */
+  .titulo-hero.fuente-1 { font-family: "Anton", sans-serif;          font-weight: 400; font-size: var(--tam-1, 18vw); }
+  .titulo-hero.fuente-2 { font-family: "Bebas Neue", sans-serif;     font-weight: 400; font-size: var(--tam-2, 22vw); }
+  .titulo-hero.fuente-3 { font-family: "Oswald", sans-serif;         font-weight: 700; font-size: var(--tam-3, 17vw); }
+  .titulo-hero.fuente-4 { font-family: "League Gothic", sans-serif;  font-weight: 400; font-size: var(--tam-4, 25vw); }
+
+  .titulo-medidor {
+    position: absolute;
+    top: 0; left: 0;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: nowrap;
+    line-height: 1;
+    font-size: 100px;
+  }
+
+  /* ---------- Cuenta atrás ---------- */
+  .cuenta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 39rem;
+    margin-inline: auto;
+    border: var(--borde);
+  }
+  .cuenta-celda {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.9rem 0.25rem 0.7rem;
+  }
+  .cuenta-celda + .cuenta-celda { border-left: var(--borde); }
+  .cuenta-num {
+    font-family: var(--font-titulo);
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .cuenta-label {
+    font-family: var(--font-titulo);
+    font-size: clamp(0.8rem, 2.4vw, 1.15rem);
+    text-transform: uppercase;
+  }
+
+  /* ---------- Cinta infinita ---------- */
+  .cinta {
+    overflow: hidden;
+    background: var(--color-negro);
+    color: var(--color-blanco);
+    margin-block: 2rem;
+  }
+  .cinta-pista {
+    display: flex;
+    width: max-content;
+    animation: cinta 28s linear infinite;
+  }
+  .cinta-grupo {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-family: var(--font-titulo);
+    font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+    line-height: 1.25;
+    padding-top: 0.1em;
+  }
+  .cinta:hover .cinta-pista { animation-play-state: paused; }
+
+  /* ---------- Three days (cortina blanca) ---------- */
+  .tres-dias {
+    position: relative;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding-inline: 1.25rem;
+  }
+  .titulo-seccion {
+    font-family: var(--font-titulo);
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 0.92;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+  }
+  .linea { display: block; overflow: clip; padding-bottom: 0.04em; }
+  .linea-texto { display: block; }
+
+  .circulo-sandia {
+    --tam: clamp(11rem, 30vw, 24rem);
+    position: absolute;
+    top: calc(50% - var(--tam) / 2);
+    width: var(--tam);
+    height: var(--tam);
+    border-radius: 50%;
+    background: var(--color-rojo);
+    box-shadow:
+      0 0 0 calc(var(--tam) * 0.06) var(--color-lima),
+      0 0 0 calc(var(--tam) * 0.12) var(--color-verde);
+  }
+  .circulo-izq { left: calc(var(--tam) * -0.62); }
+  .circulo-der { right: calc(var(--tam) * -0.62); }
+
+  .cortina {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    pointer-events: none;
+  }
+  .cortina-mitad {
+    width: 50%;
+    height: 100%;
+    background-color: var(--color-blanco);
+    background-image: repeating-linear-gradient(90deg,
+      transparent 0 2.5rem,
+      var(--sombra-suave) 4rem,
+      transparent 5.5rem);
+  }
+  .cortina-izq { box-shadow: inset -14px 0 22px var(--sombra-suave), 6px 0 18px var(--sombra-suave); }
+  .cortina-der { box-shadow: inset 14px 0 22px var(--sombra-suave), -6px 0 18px var(--sombra-suave); }
+
+  .texto-intro {
+    max-width: 23rem;
+    margin-inline: auto;
+    text-align: justify;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.15;
+  }
+
+  /* ---------- Lineup horizontal ---------- */
+  .artistas {
+    height: 100svh;
+    overflow: hidden;
+  }
+  .artistas-pista {
+    display: flex;
+    height: 100%;
+    width: max-content;
+  }
+  .panel-artista {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100%;
+    flex-shrink: 0;
+  }
+  .panel-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    height: 55%;
+  }
+  .panel-foto { height: 45%; overflow: hidden; }
+  .panel-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+  .artista-nombre {
+    font-family: var(--font-titulo);
+    text-transform: uppercase;
+    line-height: 0.9;
+    font-size: clamp(3.5rem, 11vw, 9.5rem);
+    margin-top: 0.3rem;
+  }
+
+  .spotify-code {
+    display: block;
+    width: min(16rem, 70%);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    background: var(--color-blanco);
+    transition: transform .25s;
+  }
+  .spotify-code:hover,
+  .spotify-code:focus-visible { transform: scale(1.05); }
+  .spotify-code img { width: 100%; height: 2rem; object-fit: contain; }
+
+  /* ---------- Playlist ---------- */
+  .playlist-foto { aspect-ratio: 4 / 3; overflow: hidden; }
+  .playlist-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Merch horizontal ---------- */
+  .merch {
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .merch-pista {
+    display: flex;
+    width: 200vw;
+    height: 100%;
+  }
+  .merch-panel {
+    display: flex;
+    justify-content: space-between;
+    width: 100vw;
+    height: 100%;
+    overflow: hidden;
+  }
+  .merch-columnas { display: flex; }
+  .columna-vertical {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    white-space: nowrap;
+    font-family: var(--font-titulo);
+    font-size: clamp(4.5rem, 11.5vw, 10rem);
+    line-height: 0.86;
+  }
+  /* En móvil solo una columna por lado */
+  .merch-columnas .columna-vertical:nth-child(n+2) { display: none; }
+
+  .merch-centro {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    pointer-events: none;
+  }
+  .merch-camiseta {
+    width: min(70vw, 26rem);
+    max-height: 70svh;
+    object-fit: contain;
+  }
+  .merch-boton { pointer-events: auto; }
+
+  /* ---------- Cifras ---------- */
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 46rem;
+    margin-inline: auto;
+    border-top: var(--borde);
+    border-left: var(--borde);
+  }
+  .cifra {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.6rem 0.5rem;
+    border-right: var(--borde);
+    border-bottom: var(--borde);
+    font-family: var(--font-titulo);
+    text-transform: uppercase;
+  }
+  .cifra-icono {
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-bottom: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cifra-num {
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .cifra-label { font-size: 1.05rem; line-height: 1; margin-top: 0.3rem; }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    background: var(--color-negro);
+    color: var(--color-blanco);
+    border-radius: 2rem 2rem 0 0;
+    padding: 3.5rem 1.25rem 1.5rem;
+  }
+  .enlace-footer {
+    display: inline-block;
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid var(--color-blanco);
+    transition: color .2s, border-color .2s;
+  }
+  a.enlace-footer:hover,
+  a.enlace-footer:focus-visible {
+    color: var(--color-lima);
+    border-color: var(--color-lima);
+  }
+  .red-social {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    transition: color .2s, transform .2s;
+  }
+  .red-social svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .red-social:hover,
+  .red-social:focus-visible { color: var(--color-lima); transform: translateY(-3px); }
+  .enlace-legal:hover,
+  .enlace-legal:focus-visible { color: var(--color-lima); }
+
+  .footer-banda {
+    position: relative;
+    display: flex;
+    margin-top: 3.5rem;
+    aspect-ratio: 3.7 / 1;
+    overflow: hidden;
+  }
+  .footer-banda span { flex: 1; }
+  .footer-logo {
+    position: absolute;
+    right: 2%;
+    bottom: -0.08em;
+    font-family: var(--font-titulo);
+    font-size: clamp(3.5rem, 13vw, 11rem);
+    line-height: 1;
+    color: var(--color-blanco);
+  }
+
+  /* ---------- Estela del ratón ---------- */
+  .estela {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 200;
+    pointer-events: none;
+  }
+
+  /* ---------- Escritorio (mobile first) ---------- */
+  @media (min-width: 48rem) {
+    .panel-artista { flex-direction: row; }
+    .panel-info { width: 50%; height: 100%; padding: 2.5rem; }
+    .panel-foto { width: 50%; height: 100%; }
+    .playlist-foto { aspect-ratio: 16 / 9; }
+    .merch-columnas .columna-vertical:nth-child(n+2) { display: block; }
+    .cifras { grid-template-columns: repeat(4, 1fr); }
+    .footer { padding: 4.5rem 2.5rem 1.5rem; }
+  }
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .merch-columnas .columna-vertical:nth-child(3) { display: none; }
+  }
+}
+
+/* ---------------------------------------------------------
+   ANIMACIONES PROPIAS (@keyframes)
+   --------------------------------------------------------- */
+@keyframes cinta {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------------------------------------------------------
+   MOVIMIENTO REDUCIDO
+   --------------------------------------------------------- */
+@layer components {
+  @media (prefers-reduced-motion: reduce) {
+    .js .telon,
+    .cortina,
+    .estela { display: none; }
+
+    .cinta-pista { animation: none; }
+
+    /* Los artistas se apilan en vertical, sin scroll horizontal */
+    .artistas { height: auto; }
+    .artistas-pista { flex-direction: column; width: 100%; }
+    .panel-artista { width: 100%; height: 100svh; }
+
+    .boton, .enlace-nav::after, .menu-movil, .spotify-code, .red-social { transition: none; }
+  }
+}

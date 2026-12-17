@@ -1,0 +1,346 @@
+/* =========================================================
+   TUTTIFRUTTI FESTIVAL · main.js
+   GSAP + ScrollTrigger + Lenis
+   ========================================================= */
+
+gsap.registerPlugin(ScrollTrigger);
+
+const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Empezar siempre arriba (para que el telón se vea bien)
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+
+
+/* ---------------------------------------------------------
+   1. LENIS sincronizado con ScrollTrigger (un solo reloj)
+   --------------------------------------------------------- */
+const lenis = new Lenis({
+  gestureOrientation: "both"  // el scroll horizontal del trackpad también avanza
+});
+lenis.on("scroll", ScrollTrigger.update);
+gsap.ticker.add((tiempo) => lenis.raf(tiempo * 1000));
+gsap.ticker.lagSmoothing(0);
+
+
+// Enlaces internos (#about, #lineup...) suaves con Lenis.
+// Si la sección está fijada (pin), se apunta a su "pin-spacer" para caer justo al principio.
+document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
+  enlace.addEventListener("click", (e) => {
+    const id = enlace.getAttribute("href");
+    if (id === "#") return; // enlaces aún sin ruta
+    const destino = document.querySelector(id);
+    if (!destino) return;
+    e.preventDefault();
+    const padre = destino.parentElement;
+    const objetivo = padre.classList.contains("pin-spacer") ? padre : destino;
+    lenis.scrollTo(objetivo.getBoundingClientRect().top + window.scrollY);
+  });
+});
+
+
+/* ---------------------------------------------------------
+   2. TELÓN ROJO DE INICIO
+   --------------------------------------------------------- */
+const telon = document.querySelector("#telon");
+
+if (telon) {
+  if (reducirMovimiento) {
+    telon.remove();
+  } else {
+    lenis.stop(); // no se puede bajar hasta que se abra
+
+    const intro = gsap.timeline({
+      defaults: { ease: "power3.inOut" },
+      onComplete: () => {
+        telon.remove();
+        lenis.start();
+        ScrollTrigger.refresh();
+      }
+    });
+
+    intro
+      .from(".telon-texto", { autoAlpha: 0, scale: 0.85, duration: 0.9, ease: "power3.out" })
+      .to(".telon-texto", { scale: 1.04, duration: 1, ease: "none" })         // pausa con latido
+      .addLabel("abrir")
+      .to(".telon-izq", { xPercent: -100, duration: 1.4 }, "abrir")
+      .to(".telon-der", { xPercent: 100, duration: 1.4 }, "abrir")
+      .from(".titulo-hero-wrap", { scale: 1.1, autoAlpha: 0, duration: 1.2, ease: "power3.out" }, "abrir+=0.4");
+
+    // Clic en el telón = acelerar la intro
+    telon.addEventListener("click", () => intro.timeScale(4));
+  }
+}
+
+
+/* ---------------------------------------------------------
+   3. MENÚ MÓVIL
+   --------------------------------------------------------- */
+const botonMenu = document.querySelector("#boton-menu");
+const menuMovil = document.querySelector("#menu-movil");
+
+function cerrarMenu() {
+  menuMovil.classList.remove("abierto");
+  botonMenu.classList.remove("activo");
+  botonMenu.setAttribute("aria-expanded", "false");
+  botonMenu.setAttribute("aria-label", "Abrir menú");
+}
+
+botonMenu.addEventListener("click", () => {
+  const abierto = menuMovil.classList.toggle("abierto");
+  botonMenu.classList.toggle("activo", abierto);
+  botonMenu.setAttribute("aria-expanded", String(abierto));
+  botonMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+});
+
+menuMovil.querySelectorAll("a").forEach((enlace) => {
+  enlace.addEventListener("click", cerrarMenu);
+});
+
+
+/* ---------------------------------------------------------
+   4. TÍTULO QUE CAMBIA DE TIPOGRAFÍA CADA SEGUNDO
+   Cada fuente se ajusta al ancho de la pantalla.
+   --------------------------------------------------------- */
+const tituloWrap = document.querySelector(".titulo-hero-wrap");
+const titulo = document.querySelector(".titulo-hero");
+
+const fuentesTitulo = [
+  { clase: "fuente-1", familia: "Anton",         peso: 400 },
+  { clase: "fuente-2", familia: "Bebas Neue",    peso: 400 },
+  { clase: "fuente-3", familia: "Oswald",        peso: 700 },
+  { clase: "fuente-4", familia: "League Gothic", peso: 400 }
+];
+
+// Elemento invisible para medir cuánto ocupa el texto con cada fuente
+const medidor = document.createElement("span");
+medidor.className = "titulo-medidor";
+medidor.setAttribute("aria-hidden", "true");
+medidor.textContent = titulo.textContent;
+document.body.appendChild(medidor);
+
+function ajustarTitulo() {
+  const ancho = tituloWrap.clientWidth;
+  let altoMaximo = 0;
+
+  fuentesTitulo.forEach((fuente, i) => {
+    medidor.style.fontFamily = `"${fuente.familia}"`;
+    medidor.style.fontWeight = fuente.peso;
+    const tamano = (100 * ancho) / medidor.getBoundingClientRect().width;
+    tituloWrap.style.setProperty(`--tam-${i + 1}`, tamano + "px");
+    altoMaximo = Math.max(altoMaximo, tamano * 0.9);
+  });
+
+  // Altura fija = la mayor, para que la página no salte al cambiar de fuente
+  tituloWrap.style.setProperty("--alto-titulo", altoMaximo + "px");
+}
+
+let fuenteActual = 0;
+function siguienteFuente() {
+  titulo.classList.remove(fuentesTitulo[fuenteActual].clase);
+  fuenteActual = (fuenteActual + 1) % fuentesTitulo.length;
+  titulo.classList.add(fuentesTitulo[fuenteActual].clase);
+}
+
+Promise.all(
+  fuentesTitulo.map((f) => document.fonts.load(`${f.peso} 100px "${f.familia}"`))
+).then(() => {
+  ajustarTitulo();
+  ScrollTrigger.refresh();
+  if (!reducirMovimiento) setInterval(siguienteFuente, 1000);
+});
+
+window.addEventListener("resize", ajustarTitulo);
+
+
+/* ---------------------------------------------------------
+   5. CUENTA ATRÁS
+   Cambia aquí la fecha y hora del festival.
+   --------------------------------------------------------- */
+const FECHA_FESTIVAL = new Date("2027-03-26T22:00:00+01:00");
+
+const cuenta = {
+  dias: document.querySelector('[data-cuenta="dias"]'),
+  horas: document.querySelector('[data-cuenta="horas"]'),
+  minutos: document.querySelector('[data-cuenta="minutos"]'),
+  segundos: document.querySelector('[data-cuenta="segundos"]')
+};
+
+const dosCifras = (n) => String(n).padStart(2, "0");
+
+function actualizarCuenta() {
+  const total = Math.max(0, Math.floor((FECHA_FESTIVAL - Date.now()) / 1000));
+
+  cuenta.dias.textContent = dosCifras(Math.floor(total / 86400));
+  cuenta.horas.textContent = dosCifras(Math.floor((total % 86400) / 3600));
+  cuenta.minutos.textContent = dosCifras(Math.floor((total % 3600) / 60));
+  cuenta.segundos.textContent = dosCifras(total % 60);
+}
+
+actualizarCuenta();
+setInterval(actualizarCuenta, 250);
+
+
+/* ---------------------------------------------------------
+   6. ANIMACIONES CON SCROLL (solo si no se reduce el movimiento)
+   --------------------------------------------------------- */
+const mm = gsap.matchMedia();
+
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+
+  /* 6.1 · THREE DAYS: la cortina blanca se abre con el scroll (pin + scrub) */
+  const tresDias = gsap.timeline({
+    scrollTrigger: {
+      trigger: ".tres-dias",
+      start: "top top",
+      end: "+=150%",
+      pin: true,
+      scrub: 1
+    }
+  });
+
+  tresDias
+    .to(".cortina-izq", { xPercent: -100, ease: "power2.inOut", duration: 1 }, 0)
+    .to(".cortina-der", { xPercent: 100, ease: "power2.inOut", duration: 1 }, 0)
+    .from(".circulo-izq", { xPercent: -70, rotation: -120, ease: "power2.out", duration: 1 }, 0.25)
+    .from(".circulo-der", { xPercent: 70, rotation: 120, ease: "power2.out", duration: 1 }, 0.25)
+    .from(".linea-texto", { yPercent: 110, stagger: 0.12, ease: "power3.out", duration: 0.6 }, 0.45);
+
+
+  /* 6.2 · LINEUP: scroll horizontal fijado (no se sigue hasta ver los 3) */
+  const pistaArtistas = document.querySelector(".artistas-pista");
+  const recorridoArtistas = () => pistaArtistas.scrollWidth - window.innerWidth;
+
+  const horizontalArtistas = gsap.to(pistaArtistas, {
+    x: () => -recorridoArtistas(),
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".artistas",
+      start: "top top",
+      end: () => "+=" + recorridoArtistas(),
+      pin: true,
+      scrub: 1,
+      invalidateOnRefresh: true
+    }
+  });
+
+  // El nombre de cada artista entra cuando su panel aparece
+  gsap.utils.toArray(".panel-artista").slice(1).forEach((panel) => {
+    gsap.from(panel.querySelector(".artista-texto"), {
+      x: 120,
+      autoAlpha: 0,
+      ease: "none",
+      scrollTrigger: {
+        trigger: panel,
+        containerAnimation: horizontalArtistas,
+        start: "left 85%",
+        end: "left 30%",
+        scrub: true
+      }
+    });
+  });
+
+
+  /* 6.3 · MERCH: el fondo se desplaza en horizontal y la camiseta se queda */
+  const botonMerch = document.querySelector(".merch-boton");
+
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: ".merch",
+      start: "top top",
+      end: () => "+=" + window.innerWidth,
+      pin: true,
+      scrub: 1,
+      invalidateOnRefresh: true,
+      // Botón lima sobre blanco → blanco sobre lima
+      onUpdate: (self) => botonMerch.classList.toggle("boton-blanco", self.progress > 0.5)
+    }
+  })
+    .to(".merch-pista", { xPercent: -50, ease: "none" }, 0)
+    .fromTo(".merch-camiseta", { rotation: -4 }, { rotation: 4, ease: "none" }, 0);
+
+
+  /* 6.4 · Entradas al aparecer en pantalla (toggleActions) */
+  gsap.utils.toArray(".revelar").forEach((elemento) => {
+    gsap.from(elemento, {
+      y: 60,
+      autoAlpha: 0,
+      duration: 0.9,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: elemento,
+        start: "top 85%",
+        toggleActions: "play none none reverse"
+      }
+    });
+  });
+
+
+  /* 6.5 · Cifras que cuentan desde 0 (solo la primera vez) */
+  gsap.utils.toArray("[data-contador]").forEach((numero) => {
+    const contador = { valor: 0 };
+    gsap.to(contador, {
+      valor: Number(numero.dataset.contador),
+      duration: 1.8,
+      ease: "power2.out",
+      onUpdate: () => { numero.textContent = "+" + Math.round(contador.valor); },
+      scrollTrigger: { trigger: numero, start: "top 85%", once: true }
+    });
+  });
+});
+
+// Recalcular cuando hayan cargado las imágenes
+window.addEventListener("load", () => ScrollTrigger.refresh());
+
+
+/* ---------------------------------------------------------
+   7. ESTELA DEL RATÓN (verde lima, se desvanece)
+   --------------------------------------------------------- */
+const canvas = document.querySelector("#estela");
+
+if (canvas && !reducirMovimiento && window.matchMedia("(pointer: fine)").matches) {
+  const ctx = canvas.getContext("2d");
+  const colorEstela = getComputedStyle(document.documentElement)
+    .getPropertyValue("--color-lima").trim() || "#AAEE39";
+  const VIDA = 650;       // ms que tarda en desaparecer cada punto
+  const GROSOR = 10;      // grosor máximo en px
+  const puntos = [];
+
+  function redimensionarCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  redimensionarCanvas();
+  window.addEventListener("resize", redimensionarCanvas);
+
+  window.addEventListener("pointermove", (e) => {
+    puntos.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+  });
+
+  function dibujarEstela() {
+    const ahora = performance.now();
+    while (puntos.length && ahora - puntos[0].t > VIDA) puntos.shift();
+
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    ctx.strokeStyle = colorEstela;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    // Curva suave por los puntos medios; cada tramo más fino y transparente cuanto más viejo
+    for (let i = 1; i < puntos.length - 1; i++) {
+      const a = puntos[i - 1], b = puntos[i], c = puntos[i + 1];
+      const vida = 1 - (ahora - b.t) / VIDA;
+      ctx.globalAlpha = vida;
+      ctx.lineWidth = Math.max(0.5, GROSOR * vida);
+      ctx.beginPath();
+      ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+      ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(dibujarEstela);
+  }
+  requestAnimationFrame(dibujarEstela);
+}
