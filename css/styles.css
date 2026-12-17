@@ -118,19 +118,23 @@
     cursor: pointer;
   }
   .telon-mitad {
-    position: relative;
-    width: 50%;
-    height: 100%;
-    overflow: hidden;
-    background-color: var(--color-rojo, #E6170F);
-    /* pliegues de la tela */
-    background-image: repeating-linear-gradient(90deg,
-      transparent 0 2.5rem,
-      var(--sombra-pliegue) 4rem,
-      transparent 5.5rem);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  background-color: var(--color-rojo, #E6170F);
+  background-image: none;
+  box-shadow: none;
   }
-  .telon-izq { box-shadow: inset -12px 0 24px var(--sombra-pliegue); }
-  .telon-der { box-shadow: inset 12px 0 24px var(--sombra-pliegue); }
+
+  .telon-izq {
+    top: 0;
+  }
+
+  .telon-der {
+    bottom: 0;
+  }
   .telon-texto {
     position: absolute;
     top: 50%;
@@ -143,8 +147,10 @@
     color: var(--color-blanco, #fff);
     white-space: nowrap;
   }
-  .telon-izq .telon-texto { left: 0; }
-  .telon-der .telon-texto { left: -50vw; }
+  .telon-izq .telon-texto,
+  .telon-der .telon-texto {
+    left: 0;
+  }
 
   /* ---------- Título TUTTIFRUTTI ---------- */
   .titulo-hero-wrap {
@@ -174,11 +180,16 @@
     font-family: var(--font-titulo);
     font-size: var(--tam-1, 18vw);
   }
-  /* Las 4 tipografías del título (JS calcula el tamaño de cada una) */
-  .titulo-hero.fuente-1 { font-family: "Anton", sans-serif;          font-weight: 400; font-size: var(--tam-1, 18vw); }
-  .titulo-hero.fuente-2 { font-family: "Bebas Neue", sans-serif;     font-weight: 400; font-size: var(--tam-2, 22vw); }
-  .titulo-hero.fuente-3 { font-family: "Oswald", sans-serif;         font-weight: 700; font-size: var(--tam-3, 17vw); }
-  .titulo-hero.fuente-4 { font-family: "League Gothic", sans-serif;  font-weight: 400; font-size: var(--tam-4, 25vw); }
+  /* Las 9 tipografías del título (JS calcula el tamaño de cada una) */
+  .titulo-hero.fuente-1 { font-family: "Imperial Script"; font-weight: 400; font-size: var(--tam-1, 18vw); }
+  .titulo-hero.fuente-2 { font-family: "Anton"; font-weight: 400; font-size: var(--tam-2, 18vw); }
+  .titulo-hero.fuente-3 { font-family: "Felipa"; font-weight: 400; font-size: var(--tam-3, 18vw); }
+  .titulo-hero.fuente-4 { font-family: "Bebas Neue"; font-weight: 400; font-size: var(--tam-4, 18vw); }
+  .titulo-hero.fuente-5 { font-family: "New Rocker"; font-weight: 400; font-size: var(--tam-5, 18vw); }
+  .titulo-hero.fuente-6 { font-family: "League Gothic"; font-weight: 400; font-size: var(--tam-6, 18vw); }
+  .titulo-hero.fuente-7 { font-family: "Zen Dots"; font-weight: 400; font-size: var(--tam-7, 18vw); }
+  .titulo-hero.fuente-8 { font-family: "Poppins"; font-weight: 500; font-size: var(--tam-8, 18vw); }
+  .titulo-hero.fuente-9 { font-family: "Asimovian"; font-weight: 400; font-size: var(--tam-9, 18vw); }
 
   .titulo-medidor {
     position: absolute;
@@ -222,7 +233,6 @@
     overflow: hidden;
     background: var(--color-negro);
     color: var(--color-blanco);
-    margin-block: 2rem;
   }
   .cinta-pista {
     display: flex;
@@ -281,20 +291,22 @@
     pointer-events: none;
   }
   .cortina-mitad {
-    width: 50%;
-    height: 100%;
-    background-color: var(--color-blanco);
-    background-image: repeating-linear-gradient(90deg,
-      transparent 0 2.5rem,
-      var(--sombra-suave) 4rem,
-      transparent 5.5rem);
+  width: 50%;
+  height: 100%;
+  background-color: var(--color-lima);
+  background-image: none;
+  box-shadow: none;
+}
+
+  .cortina-izq,
+  .cortina-der {
+    box-shadow: none;
   }
-  .cortina-izq { box-shadow: inset -14px 0 22px var(--sombra-suave), 6px 0 18px var(--sombra-suave); }
-  .cortina-der { box-shadow: inset 14px 0 22px var(--sombra-suave), -6px 0 18px var(--sombra-suave); }
 
   .texto-intro {
     max-width: 23rem;
     margin-inline: auto;
+    margin-bottom: 5rem;
     text-align: justify;
     font-size: clamp(1rem, 1.6vw, 1.15rem);
     line-height: 1.15;
@@ -326,7 +338,7 @@
     height: 55%;
   }
   .panel-foto { height: 45%; overflow: hidden; }
-  .panel-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .panel-foto img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
   .artista-nombre {
     font-family: var(--font-titulo);
@@ -341,12 +353,11 @@
     width: min(16rem, 70%);
     padding: 0.4rem 1rem;
     border-radius: 999px;
-    background: var(--color-blanco);
+    background: var(--color-negro);
     transition: transform .25s;
   }
   .spotify-code:hover,
   .spotify-code:focus-visible { transform: scale(1.05); }
-  .spotify-code img { width: 100%; height: 2rem; object-fit: contain; }
 
   /* ---------- Playlist ---------- */
   .playlist-foto { aspect-ratio: 4 / 3; overflow: hidden; }

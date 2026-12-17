@@ -1,340 +1,359 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tuttifrutti Festival 2027</title>
-  <meta name="description" content="Tuttifrutti Festival: three days, different worlds, one frequency.">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuttifrutti Festival 2027</title>
+    <meta name="description" content="Tuttifrutti Festival: three days, different worlds, one frequency.">
 
-  <!-- Marca que hay JavaScript (para el telón y evitar parpadeos) -->
-  <script>document.documentElement.classList.add("js");</script>
+    <!-- Marca que hay JavaScript (para el telón y evitar parpadeos) -->
+    <script>document.documentElement.classList.add("js");</script>
 
-  <!-- Tipografías: Anton + Poppins Medium (+ 3 similares para el título que cambia) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=League+Gothic&family=Oswald:wght@700&family=Poppins:wght@500&display=swap">
+    <!-- Tipografías: Anton + Poppins Medium (+ 3 similares para el título que cambia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Asimovian&family=Bebas+Neue&family=Felipa&family=Imperial+Script&family=League+Gothic&family=New+Rocker&family=Poppins:wght@500&family=Zen+Dots&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS v4 (Play CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    @theme static {
-      /* Solo los 5 colores del sistema de diseño */
-      --color-*: initial;
-      --color-negro: #000000;
-      --color-blanco: #ffffff;
-      --color-lima: #AAEE39;
-      --color-verde: #3DCC3D;
-      --color-rojo: #E6170F;
+    <!-- Tailwind CSS v4 (Play CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme static {
+        /* Solo los 5 colores del sistema de diseño */
+        --color-*: initial;
+        --color-negro: #000000;
+        --color-blanco: #ffffff;
+        --color-lima: #AAEE39;
+        --color-verde: #3DCC3D;
+        --color-rojo: #E6170F;
 
-      --font-titulo: "Anton", sans-serif;
-      --font-texto: "Poppins", sans-serif;
-    }
-  </style>
+        --font-titulo: "Anton", sans-serif;
+        --font-texto: "Poppins", sans-serif;
+      }
+    </style>
 
-  <!-- CSS de Lenis, antes del tuyo -->
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
-  <!-- Tu hoja de estilos -->
-  <link rel="stylesheet" href="css/styles.css">
-</head>
+    <!-- CSS de Lenis, antes del tuyo -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+    <!-- Tu hoja de estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
 
-<body class="bg-blanco text-negro font-texto">
+  <body class="bg-blanco text-negro font-texto">
 
-  <!-- ===================== TELÓN DE INICIO (rojo) ===================== -->
-  <div id="telon" class="telon" aria-hidden="true">
-    <div class="telon-mitad telon-izq"><p class="telon-texto">¿ARE YOU READY?</p></div>
-    <div class="telon-mitad telon-der"><p class="telon-texto">¿ARE YOU READY?</p></div>
-  </div>
-
-  <!-- Estela del ratón -->
-  <canvas id="estela" class="estela" aria-hidden="true"></canvas>
-
-  <!-- ===================== CABECERA ===================== -->
-  <header class="cabecera">
-    <div class="h-2.5 bg-rojo"></div>
-    <nav class="border-b-2 border-rojo px-5 md:px-10" aria-label="Navegación principal">
-      <div class="flex items-center justify-between py-3 md:grid md:grid-cols-3">
-        <!-- Botón menú (móvil) -->
-        <button id="boton-menu" class="boton-menu md:hidden" type="button"
-                aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
-          <span></span><span></span><span></span>
-        </button>
-        <span class="hidden md:block" aria-hidden="true"></span>
-
-        <!-- Enlaces (escritorio) -->
-        <ul class="hidden md:flex justify-center gap-12 font-titulo text-lg uppercase">
-          <li><a class="enlace-nav" href="#about">About</a></li>
-          <li><a class="enlace-nav" href="#lineup">Lineup</a></li>
-          <li><a class="enlace-nav" href="#merch">Merch</a></li>
-        </ul>
-
-        <div class="flex justify-end">
-          <!-- ENLACE: entradas -->
-          <a class="boton" href="#">Tickets &gt;</a>
-        </div>
-      </div>
-
-      <!-- Menú desplegable (móvil) -->
-      <div id="menu-movil" class="menu-movil md:hidden">
-        <ul class="font-titulo text-3xl uppercase">
-          <li><a class="enlace-nav block py-2" href="#about">About</a></li>
-          <li><a class="enlace-nav block py-2" href="#lineup">Lineup</a></li>
-          <li><a class="enlace-nav block py-2" href="#merch">Merch</a></li>
-        </ul>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-
-    <!-- ===================== PORTADA ===================== -->
-    <section id="inicio" class="px-4 md:px-8 pt-10 md:pt-14 pb-12 text-center" aria-labelledby="titulo-festival">
-      <h1 id="titulo-festival" class="titulo-hero-wrap">
-        <span class="bandas" aria-hidden="true">
-          <span class="bg-verde"></span><span class="bg-lima"></span><span class="bg-rojo"></span>
-        </span>
-        <span class="titulo-hero fuente-1">TUTTIFRUTTI</span>
-      </h1>
-
-      <p class="font-titulo uppercase text-base md:text-xl mt-6 md:mt-8">The wait is almost over</p>
-
-      <div class="cuenta mt-10 md:mt-16" role="timer" aria-label="Cuenta atrás para el festival">
-        <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="dias">98</span><span class="cuenta-label">Days</span></div>
-        <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="horas">19</span><span class="cuenta-label">Hours</span></div>
-        <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="minutos">04</span><span class="cuenta-label">Minutes</span></div>
-        <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="segundos">29</span><span class="cuenta-label">Seconds</span></div>
-      </div>
-    </section>
-
-    <!-- ===================== CINTA INFINITA ===================== -->
-    <div class="cinta" role="marquee" aria-label="The noise, just sound, three days, four stages, feel the vibe">
-      <div class="cinta-pista">
-        <p class="cinta-grupo">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
-        <p class="cinta-grupo" aria-hidden="true">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
-      </div>
+    <!-- ===================== TELÓN DE INICIO (rojo) ===================== -->
+    <div id="telon" class="telon" aria-hidden="true">
+      <div class="telon-mitad telon-izq"><p class="telon-texto">¿ARE YOU READY?</p></div>
+      <div class="telon-mitad telon-der"><p class="telon-texto">¿ARE YOU READY?</p></div>
     </div>
 
-    <!-- ===================== THREE DAYS (cortina blanca) ===================== -->
-    <section id="about" class="tres-dias" aria-labelledby="titulo-tres-dias">
-      <div class="cortina" aria-hidden="true">
-        <div class="cortina-mitad cortina-izq"></div>
-        <div class="cortina-mitad cortina-der"></div>
-      </div>
+    <!-- Estela del ratón -->
+    <canvas id="estela" class="estela" aria-hidden="true"></canvas>
 
-      <span class="circulo-sandia circulo-izq" aria-hidden="true"></span>
-      <span class="circulo-sandia circulo-der" aria-hidden="true"></span>
+    <!-- ===================== CABECERA ===================== -->
+    <header class="cabecera">
+      <div class="h-2.5 bg-rojo"></div>
+      <nav class="border-b-2 border-rojo px-5 md:px-10" aria-label="Navegación principal">
+        <div class="flex items-center justify-between py-3 md:grid md:grid-cols-3">
+          <!-- Botón menú (móvil) -->
+          <button id="boton-menu" class="boton-menu md:hidden" type="button"
+                  aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+          </button>
+          <span class="hidden md:block" aria-hidden="true"></span>
 
-      <h2 id="titulo-tres-dias" class="titulo-seccion relative z-[1]">
-        <span class="linea"><span class="linea-texto">Three days,</span></span>
-        <span class="linea"><span class="linea-texto">differnt worlds,</span></span>
-        <span class="linea"><span class="linea-texto">one frequency</span></span>
-      </h2>
-    </section>
+          <!-- Enlaces (escritorio) -->
+          <ul class="hidden md:flex justify-center gap-12 font-titulo text-lg uppercase">
+            <li><a class="enlace-nav" href="#about">About</a></li>
+            <li><a class="enlace-nav" href="#lineup">Lineup</a></li>
+            <li><a class="enlace-nav" href="#merch">Merch</a></li>
+          </ul>
 
-    <section class="px-6 py-20 md:py-28" aria-label="Sobre el festival">
-      <p class="texto-intro revelar">
-        Sound Fest brings together electronic music, emerging talent and international artist in a space where music and creativity meet
-      </p>
-    </section>
-
-    <!-- ===================== LINEUP (scroll horizontal) ===================== -->
-    <section id="lineup" class="artistas" aria-label="Lineup">
-      <div class="artistas-pista">
-
-        <!-- Panel 1 · Olivia Rodrigo -->
-        <article class="panel-artista">
-          <div class="panel-info bg-lima text-negro">
-            <div class="artista-texto">
-              <p class="font-titulo text-xl md:text-3xl uppercase">Friday 26th</p>
-              <h3 class="artista-nombre">Olivia<br>Rodrigo</h3>
-              <p class="text-base md:text-xl uppercase mt-3">22H - Main stage</p>
-            </div>
-            <!-- ENLACE + RUTA: código de Spotify -->
-            <a class="spotify-code" href="#" aria-label="Escuchar a Olivia Rodrigo en Spotify">
-              <img src="img/spotify-olivia.png" alt="Código de Spotify de Olivia Rodrigo">
-            </a>
-          </div>
-          <figure class="panel-foto">
-            <!-- RUTA: foto -->
-            <img src="img/olivia-rodrigo.jpg" alt="Olivia Rodrigo" loading="lazy">
-          </figure>
-        </article>
-
-        <!-- Panel 2 · Doja Cat -->
-        <article class="panel-artista">
-          <div class="panel-info bg-rojo text-blanco">
-            <div class="artista-texto">
-              <p class="font-titulo text-xl md:text-3xl uppercase">Saturday 27th</p>
-              <h3 class="artista-nombre">Doja<br>Cat</h3>
-              <p class="text-base md:text-xl uppercase mt-3">20H - Up stage</p>
-            </div>
-            <a class="spotify-code" href="#" aria-label="Escuchar a Doja Cat en Spotify">
-              <img src="img/spotify-doja.png" alt="Código de Spotify de Doja Cat">
-            </a>
-          </div>
-          <figure class="panel-foto">
-            <img src="img/doja-cat.jpg" alt="Doja Cat" loading="lazy">
-          </figure>
-        </article>
-
-        <!-- Panel 3 · Conan Gray -->
-        <article class="panel-artista">
-          <div class="panel-info bg-verde text-blanco">
-            <div class="artista-texto">
-              <p class="font-titulo text-xl md:text-3xl uppercase">Sunday 28th</p>
-              <h3 class="artista-nombre">Conan<br>Gray</h3>
-              <p class="text-base md:text-xl uppercase mt-3">21H - Main stage</p>
-            </div>
-            <a class="spotify-code" href="#" aria-label="Escuchar a Conan Gray en Spotify">
-              <img src="img/spotify-conan.png" alt="Código de Spotify de Conan Gray">
-            </a>
-          </div>
-          <figure class="panel-foto">
-            <img src="img/conan-gray.jpg" alt="Conan Gray" loading="lazy">
-          </figure>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ===================== FIND YOUR PLAYLIST ===================== -->
-    <section class="pt-16 md:pt-24" aria-labelledby="titulo-playlist">
-      <div class="flex flex-wrap items-end justify-between gap-4 px-3 md:px-2 border-b-2 border-negro">
-        <h2 id="titulo-playlist" class="font-titulo uppercase leading-[0.85] text-[clamp(3rem,10.5vw,10rem)] revelar">Find your playlist</h2>
-        <!-- ENLACE -->
-        <a class="boton mb-4 md:mb-8 md:mr-4" href="#lineup">Lineup &gt;</a>
-      </div>
-      <figure class="playlist-foto">
-        <!-- RUTA: imagen de la playlist -->
-        <img src="img/playlist.jpg" alt="Móvil con una playlist del festival" loading="lazy">
-      </figure>
-    </section>
-
-    <!-- ===================== MERCH (scroll horizontal) ===================== -->
-    <section id="merch" class="merch" aria-label="Merch">
-      <div class="merch-pista" aria-hidden="true">
-        <!-- Panel 1 · SOUND GOOD (blanco) -->
-        <div class="merch-panel bg-blanco text-lima">
-          <div class="merch-columnas">
-            <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-            <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-            <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-          </div>
-          <div class="merch-columnas">
-            <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-            <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-            <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
+          <div class="flex justify-end">
+            <!-- ENLACE: entradas -->
+            <a class="boton" href="#">Tickets &gt;</a>
           </div>
         </div>
-        <!-- Panel 2 · LOOK BETTER (lima) -->
-        <div class="merch-panel bg-lima text-blanco">
-          <div class="merch-columnas">
-            <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-            <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-            <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-          </div>
-          <div class="merch-columnas">
-            <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-            <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-            <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-          </div>
-        </div>
-      </div>
 
-      <!-- La camiseta y el botón se quedan en el centro -->
-      <div class="merch-centro">
-        <!-- RUTA: camiseta (PNG con fondo transparente) -->
-        <img class="merch-camiseta" src="img/camiseta.png" alt="Camiseta negra del festival" loading="lazy">
-        <!-- ENLACE -->
-        <a class="boton merch-boton" href="#">Buy merch &gt;</a>
-      </div>
-    </section>
-
-    <!-- ===================== THE NUMBERS ===================== -->
-    <section class="px-5 py-24 md:py-32" aria-labelledby="titulo-cifras">
-      <h2 id="titulo-cifras" class="titulo-seccion revelar">The numbers<br>speak for<br>themselves</h2>
-
-      <ul class="cifras mt-14 md:mt-20">
-        <li class="cifra revelar">
-          <svg class="cifra-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="2 2"/></svg>
-          <span class="cifra-num" data-contador="1000">+1000</span>
-          <span class="cifra-label">Tickets sold</span>
-        </li>
-        <li class="cifra revelar">
-          <svg class="cifra-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>
-          <span class="cifra-num" data-contador="36">+36</span>
-          <span class="cifra-label">Hours of music</span>
-        </li>
-        <li class="cifra revelar">
-          <svg class="cifra-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>
-          <span class="cifra-num" data-contador="3">+3</span>
-          <span class="cifra-label">Years #1festival</span>
-        </li>
-        <li class="cifra revelar">
-          <svg class="cifra-icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
-          <span class="cifra-num" data-contador="40">+40</span>
-          <span class="cifra-label">Artists. One<br>massive lineup</span>
-        </li>
-      </ul>
-    </section>
-
-  </main>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="footer">
-    <div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
-      <div class="flex flex-wrap items-end gap-6 md:gap-8">
-        <h2 class="font-titulo uppercase leading-[0.9] text-[clamp(3rem,7.5vw,6.5rem)]">Don’t miss<br>your place</h2>
-        <!-- ENLACE -->
-        <a class="boton mb-2" href="#">Tickets &gt;</a>
-      </div>
-
-      <div class="flex gap-10 md:gap-14 font-titulo uppercase text-lg md:text-xl">
-        <ul class="flex flex-col gap-4">
-          <li><a class="enlace-footer" href="#about">About</a></li>
-          <li><a class="enlace-footer" href="#lineup">Lineup</a></li>
-          <li><a class="enlace-footer" href="#merch">Merch</a></li>
-          <!-- ENLACE -->
-          <li><a class="enlace-footer" href="#">Info</a></li>
-        </ul>
-        <div class="flex flex-col gap-4">
-          <!-- ENLACE: email -->
-          <a class="enlace-footer" href="mailto:hello@tuttifruttifest.com">hello@tuttifruttifest.com</a>
-          <p class="enlace-footer self-start">Social media</p>
-          <ul class="flex gap-3">
-            <!-- ENLACES: redes -->
-            <li>
-              <a class="red-social" href="#" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
-              </a>
-            </li>
-            <li>
-              <a class="red-social" href="#" aria-label="TikTok">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M13 6.5v8.2a2.6 2.6 0 1 1-2.6-2.6"/><path d="M13 6.5c.4 1.7 1.7 3 3.5 3.2"/></svg>
-              </a>
-            </li>
+        <!-- Menú desplegable (móvil) -->
+        <div id="menu-movil" class="menu-movil md:hidden">
+          <ul class="font-titulo text-3xl uppercase">
+            <li><a class="enlace-nav block py-2" href="#about">About</a></li>
+            <li><a class="enlace-nav block py-2" href="#lineup">Lineup</a></li>
+            <li><a class="enlace-nav block py-2" href="#merch">Merch</a></li>
           </ul>
         </div>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- ===================== PORTADA ===================== -->
+      <section id="inicio" class="px-4 md:px-8 pt-10 md:pt-14 pb-12 text-center" aria-labelledby="titulo-festival">
+        <h1 id="titulo-festival" class="titulo-hero-wrap">
+          <span class="bandas" aria-hidden="true">
+            <span class="bg-verde"></span><span class="bg-lima"></span><span class="bg-rojo"></span>
+          </span>
+          <span class="titulo-hero fuente-1">TUTTIFRUTTI</span>
+        </h1>
+
+        <p class="font-titulo uppercase text-base md:text-xl mt-6 md:mt-8">The wait is almost over</p>
+
+        <div class="cuenta mt-10 md:mt-16" role="timer" aria-label="Cuenta atrás para el festival">
+          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="dias">98</span><span class="cuenta-label">Days</span></div>
+          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="horas">19</span><span class="cuenta-label">Hours</span></div>
+          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="minutos">04</span><span class="cuenta-label">Minutes</span></div>
+          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="segundos">29</span><span class="cuenta-label">Seconds</span></div>
+        </div>
+      </section>
+
+      <!-- ===================== CINTA INFINITA ===================== -->
+      <div class="cinta" role="marquee" aria-label="The noise, just sound, three days, four stages, feel the vibe">
+        <div class="cinta-pista">
+          <p class="cinta-grupo">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
+          <p class="cinta-grupo" aria-hidden="true">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
+        </div>
       </div>
-    </div>
 
-    <!-- Banda tricolor con el logo -->
-    <div class="footer-banda" aria-hidden="true">
-      <span class="bg-verde"></span><span class="bg-lima"></span><span class="bg-rojo"></span>
-      <p class="footer-logo">TUTTIFRUTTI</p>
-    </div>
+      <!-- ===================== THREE DAYS (cortina blanca) ===================== -->
+      <section id="about" class="tres-dias" aria-labelledby="titulo-tres-dias">
+        <div class="cortina" aria-hidden="true">
+          <div class="cortina-mitad cortina-izq"></div>
+          <div class="cortina-mitad cortina-der"></div>
+        </div>
 
-    <div class="flex flex-col gap-2 text-xs md:flex-row md:justify-between pt-6">
-      <!-- ENLACES legales -->
-      <a class="enlace-legal" href="#">Política de privacidad</a>
-      <a class="enlace-legal" href="#">Cookies</a>
-      <p>TUTTIFRUTTI FESTIVAL 2026 ©</p>
-    </div>
-  </footer>
+        <span class="circulo-sandia circulo-izq" aria-hidden="true"></span>
+        <span class="circulo-sandia circulo-der" aria-hidden="true"></span>
 
-  <!-- ===================== SCRIPTS ===================== -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-  <script src="js/main.js"></script>
-</body>
+        <h2 id="titulo-tres-dias" class="titulo-seccion relative z-[1]">
+          <span class="linea"><span class="linea-texto">Three days,</span></span>
+          <span class="linea"><span class="linea-texto">differnt worlds,</span></span>
+          <span class="linea"><span class="linea-texto">one frequency</span></span>
+        </h2>
+      </section>
+
+      <section class="px-6 py-20 md:py-28" aria-label="Sobre el festival">
+        <p class="texto-intro revelar">
+          Sound Fest brings together electronic music, emerging talent and international artist in a space where music and creativity meet
+        </p>
+      </section>
+
+      <!-- ===================== LINEUP (scroll horizontal) ===================== -->
+      <section id="lineup" class="artistas" aria-label="Lineup">
+        <div class="artistas-pista">
+
+          <!-- Panel 1 · Olivia Rodrigo -->
+          <article class="panel-artista">
+            <div class="panel-info bg-lima text-negro">
+              <div class="artista-texto">
+                <p class="font-titulo text-x1 md:text-3xl uppercase">Friday 26th</p>
+                <h3 class="artista-nombre">Olivia<br>Rodrigo</h3>
+                <p class="text-base md:text-xl uppercase mt-3">22H - Main stage</p>
+              </div>
+              <!-- ENLACE + RUTA: código de Spotify -->
+              <a 
+                class="spotify-code" 
+                href="https://open.spotify.com/intl-es/artist/1McMsnEElThX1knmY4oliG?si=YcjQoeZdTVGqRv9pnMX5Cw"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Escuchar a Olivia Rodrigo en Spotify"
+              >
+                <img src="media/barras_spoty.webp" alt="Código de Spotify de Olivia Rodrigo">
+              </a>
+            </div>
+            <figure class="panel-foto">
+              <!-- RUTA: foto -->
+              <img src="media/olivia_rodrigo.webp" alt="Olivia Rodrigo" loading="lazy">
+            </figure>
+          </article>
+
+          <!-- Panel 2 · Doja Cat -->
+          <article class="panel-artista">
+            <div class="panel-info bg-rojo text-blanco">
+              <div class="artista-texto">
+                <p class="font-titulo text-xl md:text-3xl uppercase">Saturday 27th</p>
+                <h3 class="artista-nombre">Doja<br>Cat</h3>
+                <p class="text-base md:text-xl uppercase mt-3">20H - Up stage</p>
+              </div>
+              <!-- ENLACE + RUTA: código de Spotify -->
+              <a 
+                class="spotify-code" 
+                href="https://open.spotify.com/intl-es/artist/5cj0lLjcoR7YOSnhnX0Po5?si=PR54zJLAQ7K9E19qhBAIJw"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Escuchar a Doja Cat en Spotify"
+              > 
+                <img src="media/barras_spoty.webp" alt="Código de Spotify de Doja Cat">
+              </a>
+            </div>
+            <figure class="panel-foto">
+              <img src="media/doja_cat.webp" alt="Doja Cat" loading="lazy">
+            </figure>
+          </article>
+
+          <!-- Panel 3 · BTS -->
+          <article class="panel-artista">
+            <div class="panel-info bg-verde text-blanco">
+              <div class="artista-texto">
+                <p class="font-titulo text-xl md:text-3xl uppercase">Sunday 28th</p>
+                <h3 class="artista-nombre">BTS</h3>
+                <p class="text-base md:text-xl uppercase mt-3">21H - Main stage</p>
+              </div>
+              <a 
+                class="spotify-code" 
+                href="https://open.spotify.com/intl-es/artist/3Nrfpe0tUJi4K4DXYWgMUX?si=s521ZlvkSBSG-qU8obNVGg"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Escuchar a BTS en Spotify"
+              > 
+                <img src="media/barras_spoty.webp" alt="Código de Spotify de BTS">
+              </a>
+            </div>
+            <figure class="panel-foto">
+              <img src="media/bts.webp" alt="Conan Gray" loading="lazy">
+            </figure>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===================== FIND YOUR PLAYLIST ===================== -->
+      <section class="pt-16 md:pt-24" aria-labelledby="titulo-playlist">
+        <div class="flex flex-wrap items-end justify-between gap-4 px-3 md:px-2 border-b-2 border-negro">
+          <h2 id="titulo-playlist" class="font-titulo uppercase leading-[0.85] text-[clamp(3rem,10.5vw,10rem)] revelar">Find your playlist</h2>
+          <!-- ENLACE -->
+          <a class="boton mb-4 md:mb-8 md:mr-4" href="#lineup">Lineup &gt;</a>
+        </div>
+        <figure class="playlist-foto">
+          <!-- RUTA: imagen de la playlist -->
+          <img src="img/playlist.jpg" alt="Móvil con una playlist del festival" loading="lazy">
+        </figure>
+      </section>
+
+      <!-- ===================== MERCH (scroll horizontal) ===================== -->
+      <section id="merch" class="merch" aria-label="Merch">
+        <div class="merch-pista" aria-hidden="true">
+          <!-- Panel 1 · SOUND GOOD (blanco) -->
+          <div class="merch-panel bg-blanco text-lima">
+            <div class="merch-columnas">
+              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
+              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
+              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
+            </div>
+            <div class="merch-columnas">
+              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
+              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
+              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
+            </div>
+          </div>
+          <!-- Panel 2 · LOOK BETTER (lima) -->
+          <div class="merch-panel bg-lima text-blanco">
+            <div class="merch-columnas">
+              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
+              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
+              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
+            </div>
+            <div class="merch-columnas">
+              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
+              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
+              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- La camiseta y el botón se quedan en el centro -->
+        <div class="merch-centro">
+          <!-- RUTA: camiseta (PNG con fondo transparente) -->
+          <img class="merch-camiseta" src="img/camiseta.png" alt="Camiseta negra del festival" loading="lazy">
+          <!-- ENLACE -->
+          <a class="boton merch-boton" href="#">Buy merch &gt;</a>
+        </div>
+      </section>
+
+      <!-- ===================== THE NUMBERS ===================== -->
+      <section class="px-5 py-24 md:py-32" aria-labelledby="titulo-cifras">
+        <h2 id="titulo-cifras" class="titulo-seccion revelar">The numbers<br>speak for<br>themselves</h2>
+
+        <ul class="cifras mt-14 md:mt-20">
+          <li class="cifra revelar">
+            <svg class="cifra-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="2 2"/></svg>
+            <span class="cifra-num" data-contador="1000">+1000</span>
+            <span class="cifra-label">Tickets sold</span>
+          </li>
+          <li class="cifra revelar">
+            <svg class="cifra-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>
+            <span class="cifra-num" data-contador="36">+36</span>
+            <span class="cifra-label">Hours of music</span>
+          </li>
+          <li class="cifra revelar">
+            <svg class="cifra-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>
+            <span class="cifra-num" data-contador="3">+3</span>
+            <span class="cifra-label">Years #1festival</span>
+          </li>
+          <li class="cifra revelar">
+            <svg class="cifra-icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+            <span class="cifra-num" data-contador="40">+40</span>
+            <span class="cifra-label">Artists. One<br>massive lineup</span>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
+        <div class="flex flex-wrap items-end gap-6 md:gap-8">
+          <h2 class="font-titulo uppercase leading-[0.9] text-[clamp(3rem,7.5vw,6.5rem)]">Don’t miss<br>your place</h2>
+          <!-- ENLACE -->
+          <a class="boton mb-2" href="#">Tickets &gt;</a>
+        </div>
+
+        <div class="flex gap-10 md:gap-14 font-titulo uppercase text-lg md:text-xl">
+          <ul class="flex flex-col gap-4">
+            <li><a class="enlace-footer" href="#about">About</a></li>
+            <li><a class="enlace-footer" href="#lineup">Lineup</a></li>
+            <li><a class="enlace-footer" href="#merch">Merch</a></li>
+            <!-- ENLACE -->
+            <li><a class="enlace-footer" href="#">Info</a></li>
+          </ul>
+          <div class="flex flex-col gap-4">
+            <!-- ENLACE: email -->
+            <a class="enlace-footer" href="mailto:hello@tuttifruttifest.com">hello@tuttifruttifest.com</a>
+            <p class="enlace-footer self-start">Social media</p>
+            <ul class="flex gap-3">
+              <!-- ENLACES: redes -->
+              <li>
+                <a class="red-social" href="#" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="red-social" href="#" aria-label="TikTok">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M13 6.5v8.2a2.6 2.6 0 1 1-2.6-2.6"/><path d="M13 6.5c.4 1.7 1.7 3 3.5 3.2"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banda tricolor con el logo -->
+      <div class="footer-banda" aria-hidden="true">
+        <span class="bg-verde"></span><span class="bg-lima"></span><span class="bg-rojo"></span>
+        <p class="footer-logo">TUTTIFRUTTI</p>
+      </div>
+
+      <div class="flex flex-col gap-2 text-xs md:flex-row md:justify-between pt-6">
+        <!-- ENLACES legales -->
+        <a class="enlace-legal" href="#">Política de privacidad</a>
+        <a class="enlace-legal" href="#">Cookies</a>
+        <p>TUTTIFRUTTI FESTIVAL 2026 ©</p>
+      </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>

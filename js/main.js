@@ -63,8 +63,8 @@ if (telon) {
       .from(".telon-texto", { autoAlpha: 0, scale: 0.85, duration: 0.9, ease: "power3.out" })
       .to(".telon-texto", { scale: 1.04, duration: 1, ease: "none" })         // pausa con latido
       .addLabel("abrir")
-      .to(".telon-izq", { xPercent: -100, duration: 1.4 }, "abrir")
-      .to(".telon-der", { xPercent: 100, duration: 1.4 }, "abrir")
+      .to(".telon-izq", { yPercent: -100, duration: 1.4 }, "abrir")
+      .to(".telon-der", { yPercent: 100, duration: 1.4 }, "abrir")
       .from(".titulo-hero-wrap", { scale: 1.1, autoAlpha: 0, duration: 1.2, ease: "power3.out" }, "abrir+=0.4");
 
     // Clic en el telón = acelerar la intro
@@ -106,10 +106,15 @@ const tituloWrap = document.querySelector(".titulo-hero-wrap");
 const titulo = document.querySelector(".titulo-hero");
 
 const fuentesTitulo = [
-  { clase: "fuente-1", familia: "Anton",         peso: 400 },
-  { clase: "fuente-2", familia: "Bebas Neue",    peso: 400 },
-  { clase: "fuente-3", familia: "Oswald",        peso: 700 },
-  { clase: "fuente-4", familia: "League Gothic", peso: 400 }
+  { clase: "fuente-1", familia: "Imperial Script", peso: 400 },
+  { clase: "fuente-2", familia: "Anton", peso: 400 },
+  { clase: "fuente-3", familia: "Felipa", peso: 400 },
+  { clase: "fuente-4", familia: "Bebas Neue", peso: 400 },
+  { clase: "fuente-5", familia: "New Rocker", peso: 400 },
+  { clase: "fuente-6", familia: "League Gothic", peso: 400 },
+  { clase: "fuente-7", familia: "Zen Dots", peso: 400 },
+  { clase: "fuente-8", familia: "Poppins", peso: 500 },
+  { clase: "fuente-9", familia: "Asimovian", peso: 400 }
 ];
 
 // Elemento invisible para medir cuánto ocupa el texto con cada fuente
@@ -147,7 +152,7 @@ Promise.all(
 ).then(() => {
   ajustarTitulo();
   ScrollTrigger.refresh();
-  if (!reducirMovimiento) setInterval(siguienteFuente, 1000);
+  if (!reducirMovimiento) setInterval(siguienteFuente, 400);
 });
 
 window.addEventListener("resize", ajustarTitulo);
