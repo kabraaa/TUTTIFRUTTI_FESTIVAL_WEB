@@ -353,1009 +353,1372 @@ if (canvas && !reducirMovimiento && window.matchMedia("(pointer: fine)").matches
   requestAnimationFrame(dibujarEstela);
 }
 
-
 /* =========================================================
-   8. TUTTIFRUTTI FESTIVAL
-   PÁGINA MERCH
+   8. TUTTIFRUTTI · MERCH
    ========================================================= */
 
 if (document.querySelector("[data-merch-page]")) {
 
 
-    /* -----------------------------------------------------
-       8.1 · CATÁLOGO DE CAMISETAS
-       ----------------------------------------------------- */
+  /* ---------------------------------------------------------
+     8.1. ANIMACIONES DE PORTADA
+     GSAP + SCROLLTRIGGER
+     --------------------------------------------------------- */
 
-    const productos = {
-
-        1: {
-
-            nombre: "Day 01 Tee",
-
-            lineup:
-                "Becky G · ADÉLA · Gorillaz · Calvin Harris · BTS",
-
-            blanca: "TUTTIFRUTTI_camiseta_DIA1_BLANCA",
-
-            negra: "TUTTIFRUTTI_camiseta_DIA1_NEGRA",
-
-            vistas: {
-
-                blanca: "TUTTIFRUTTI_camiseta_3D_V4",
-
-                negra: "TUTTIFRUTTI_camiseta_DIA1_NEGRA"
-
-            }
-
-        },
+  const animacionesMerch = gsap.matchMedia();
 
 
-        2: {
+  /* ANIMACIÓN DE ESCRITORIO */
 
-            nombre: "Day 02 Tee",
+  animacionesMerch.add(
 
-            lineup:
-                "Karol G · Lisa · Tyla · Twenty One Pilots · Bruno Mars",
+    "(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)",
 
-            blanca: "TUTTIFRUTTI_camiseta_DIA2_BLANCA",
+    () => {
 
-            negra: "TUTTIFRUTTI_camiseta_DIA2_NEGRA",
+      const portadaMerch = gsap.timeline({
 
-            vistas: {
+        scrollTrigger: {
 
-                blanca: "TUTTIFRUTTI_camiseta_DIA2_FINAL",
+          trigger: ".merch-portada",
 
-                negra: "TUTTIFRUTTI_camiseta_DIA2_NEGRA"
+          start: "top top",
 
-            }
+          // Menos recorrido para completar la animación
 
-        },
+          end: "+=50%",
 
+          pin: true,
 
-        3: {
+          scrub: true,
 
-            nombre: "Day 03 Tee",
-
-            lineup:
-                "Harry Styles · Sabrina Carpenter · Doja Cat · Dua Lipa · Pit Bull",
-
-            blanca: "TUTTIFRUTTI_camiseta_DIA3_BLANCA",
-
-            negra: "TUTTIFRUTTI_camiseta_DIA3_NEGRA",
-
-            vistas: {
-
-                blanca: "TUTTIFRUTTI_camiseta_DIA3_FINAL",
-
-                negra: "TUTTIFRUTTI_camiseta_DIA3_NEGRA"
-
-            }
+          invalidateOnRefresh: true
 
         }
 
-    };
+      });
 
 
-    /* -----------------------------------------------------
-       8.2 · ELEMENTOS DEL HTML
-       ----------------------------------------------------- */
+      portadaMerch
 
-    const visor = document.querySelector("#visor-merch");
+        // Cambio de color del fondo
 
-    const nombre = document.querySelector("#merch-nombre");
+        .to(".merch-portada", {
 
-    const lineup = document.querySelector("#merch-lineup");
+          backgroundColor: "#AAEE39",
 
-    const nombreColor =
-        document.querySelector("#merch-color-nombre");
+          ease: "none"
 
-    const pantallaCarga =
-        document.querySelector("#merch-carga");
-
-    const spinner =
-        document.querySelector("#merch-spinner");
-
-    const textoCarga =
-        document.querySelector("#merch-carga-texto");
-
-    const progreso =
-        document.querySelector("#merch-progreso");
-
-    const porcentaje =
-        document.querySelector("#merch-porcentaje");
-
-    const reintentar =
-        document.querySelector("#merch-reintentar");
-
-    const botonGirar =
-        document.querySelector("#merch-girar");
-
-    const mensaje =
-        document.querySelector("#merch-mensaje");
-
-    const botonesDia =
-        document.querySelectorAll("[data-dia]");
-
-    const botonesColor =
-        document.querySelectorAll("[data-color]");
-
-    const botonesTalla =
-        document.querySelectorAll("[data-talla]");
-
-    const botonesCamara =
-        document.querySelectorAll("[data-merch-camera]");
-
-    const pantallaGrande =
-        window.matchMedia("(min-width: 1024px)");
+        }, 0)
 
 
-    /* -----------------------------------------------------
-       8.3 · ESTADO ACTUAL DE LA COLECCIÓN
-       ----------------------------------------------------- */
+        // CAMISETA BLANCA: de 0 a -30 grados
 
-    let diaActual = 1;
+        .fromTo(".merch-portada-blanca",
 
-    let colorActual = "blanca";
+          {
 
-    let tallaActual = null;
+            rotation: 0,
 
-    let modeloCargado = false;
+            scale: 1,
 
-    let giroAutomatico = false;
+            xPercent: 0
 
-    const coloresCatalogo = {
+          },
 
-        1: "blanca",
-        2: "blanca",
-        3: "blanca"
+          {
 
-    };
+            rotation: -30,
 
+            scale: 1.12,
 
-    /* -----------------------------------------------------
-       8.4 · CONFIGURACIÓN DE LA CÁMARA
-       ----------------------------------------------------- */
+            xPercent: -5,
 
-    function posicionCamara(angulo = 0, inmediata = false) {
+            ease: "none"
 
-        // En escritorio conservamos la distancia original.
-        // En móvil utilizamos distancia automática.
+          },
 
-        const distancia = pantallaGrande.matches
+          0
 
-            ? "1.649m"
-
-            : "auto";
+        )
 
 
-        visor.setAttribute(
-            "camera-orbit",
-            `${angulo}deg 75deg ${distancia}`
+        // CAMISETA NEGRA: de 0 a 30 grados
+
+        .fromTo(".merch-portada-negra",
+
+          {
+
+            rotation: 0,
+
+            scale: 1,
+
+            xPercent: 0
+
+          },
+
+          {
+
+            rotation: 30,
+
+            scale: 1.12,
+
+            xPercent: 5,
+
+            ease: "none"
+
+          },
+
+          0
+
+        )
+
+
+        // Movimiento suave del título
+
+        .to(".merch-linea", {
+
+          y: -12,
+
+          ease: "none"
+
+        }, 0);
+
+    }
+
+  );
+
+
+  /* ANIMACIÓN MÓVIL */
+
+  animacionesMerch.add(
+
+    "(max-width: 1023px) and (prefers-reduced-motion: no-preference), (max-height: 719px) and (prefers-reduced-motion: no-preference)",
+
+    () => {
+
+      const portadaMovil = gsap.timeline({
+
+        scrollTrigger: {
+
+          trigger: ".merch-portada",
+
+          // La animación empieza al comenzar a bajar
+
+          start: "clamp(top 100px)",
+
+          // Solo necesita 200 píxeles de scroll
+
+          end: "+=200",
+
+          // Sin retraso adicional en la animación
+
+          scrub: true,
+
+          invalidateOnRefresh: true
+
+        }
+
+      });
+
+
+      portadaMovil
+
+        .to(".merch-portada", {
+
+          backgroundColor: "#AAEE39",
+
+          ease: "none"
+
+        }, 0)
+
+
+        .fromTo(".merch-portada-blanca",
+
+          {
+
+            rotation: 0,
+
+            scale: 1
+
+          },
+
+          {
+
+            rotation: -30,
+
+            scale: 1.04,
+
+            ease: "none"
+
+          },
+
+          0
+
+        )
+
+
+        .fromTo(".merch-portada-negra",
+
+          {
+
+            rotation: 0,
+
+            scale: 1
+
+          },
+
+          {
+
+            rotation: 30,
+
+            scale: 1.04,
+
+            ease: "none"
+
+          },
+
+          0
+
         );
 
+    }
+
+  );
+
+
+  /* APARICIÓN DE LOS ELEMENTOS DEL CATÁLOGO */
+
+  animacionesMerch.add(
+
+    "(prefers-reduced-motion: no-preference)",
+
+    () => {
+
+      gsap.utils.toArray(".merch-revelar").forEach((elemento) => {
+
+        gsap.from(elemento, {
+
+          y: 50,
+
+          autoAlpha: 0,
+
+          duration: 0.8,
+
+          ease: "power3.out",
+
+          scrollTrigger: {
+
+            trigger: elemento,
+
+            start: "top 88%",
+
+            toggleActions: "play none none none"
+
+          }
+
+        });
+
+      });
+
+    }
+
+  );
+
+
+  /* ---------------------------------------------------------
+     8.2. INFORMACIÓN DE LAS CAMISETAS
+     --------------------------------------------------------- */
+
+  const productos = {
+
+    1: {
+
+      nombre: "DAY 01 TEE",
+
+      artistas:
+        "Becky G · ADÉLA · Gorillaz · Calvin Harris · BTS",
+
+      BLANCA: "TUTTIFRUTTI_camiseta_DIA1_BLANCA",
+
+      NEGRA: "TUTTIFRUTTI_camiseta_DIA1_NEGRA"
+
+    },
+
+
+    2: {
+
+      nombre: "DAY 02 TEE",
+
+      artistas:
+        "Karol G · Lisa · Tyla · Twenty One Pilots · Bruno Mars",
+
+      BLANCA: "TUTTIFRUTTI_camiseta_DIA2_BLANCA",
+
+      NEGRA: "TUTTIFRUTTI_camiseta_DIA2_NEGRA"
+
+    },
+
+
+    3: {
+
+      nombre: "DAY 03 TEE",
+
+      artistas:
+        "Harry Styles · Sabrina Carpenter · Doja Cat · Dua Lipa · Pit Bull",
+
+      BLANCA: "TUTTIFRUTTI_camiseta_DIA3_BLANCA",
+
+      NEGRA: "TUTTIFRUTTI_camiseta_DIA3_NEGRA"
+
+    }
+
+  };
+
+
+  /* ---------------------------------------------------------
+     8.3. ELEMENTOS DEL HTML
+     --------------------------------------------------------- */
+
+  const visor = document.querySelector("#visor-merch");
+
+  const cargando = document.querySelector("#merch-cargando");
+
+  const nombreProducto = document.querySelector("#merch-nombre");
+
+  const artistasProducto = document.querySelector("#merch-artistas");
+
+  const nombreColor = document.querySelector("#merch-color-nombre");
+
+  const botonGirar = document.querySelector("#merch-girar");
+
+  const botonAnadir = document.querySelector("#merch-anadir");
+
+  const mensaje = document.querySelector("#merch-mensaje");
+
+  const totalBolsa = document.querySelector("#merch-bolsa-total");
+
+  const botonesDia = document.querySelectorAll(".merch-dia");
+
+  const botonesColor = document.querySelectorAll(
+    ".merch-color[data-color]"
+  );
+
+  const botonesVista = document.querySelectorAll(".merch-vista");
+
+  const botonesTalla = document.querySelectorAll(".merch-talla");
+
+  const pantallaGrande = window.matchMedia(
+    "(min-width: 1024px)"
+  );
+
+  const preferenciaMovimiento = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+
+  /* ---------------------------------------------------------
+     8.4. ESTADO INICIAL
+     --------------------------------------------------------- */
+
+  let diaActual = 1;
+
+  let colorActual = "BLANCA";
+
+  let tallaActual = null;
+
+  let anguloActual = 0;
+
+  let girando = false;
+
+  let modeloCargado = false;
+
+
+  /* ---------------------------------------------------------
+     8.5. FUNCIONES AUXILIARES
+     --------------------------------------------------------- */
+
+  function marcarActivo(botones, botonActivo) {
+
+    botones.forEach((boton) => {
+
+      const activo = boton === botonActivo;
+
+      boton.classList.toggle("activo", activo);
+
+      boton.setAttribute(
+        "aria-pressed",
+        String(activo)
+      );
+
+    });
+
+  }
+
+
+  function mostrarMensaje(texto = "", error = false) {
+
+    mensaje.textContent = texto;
+
+    mensaje.classList.toggle("error", error);
+
+  }
+
+
+  function activarControlesVisor(activados) {
+
+    botonesVista.forEach((boton) => {
+
+      boton.disabled = !activados;
+
+    });
+
+    botonGirar.disabled =
+      !activados || preferenciaMovimiento.matches;
+
+  }
+
+
+  /* ---------------------------------------------------------
+     8.6. POSICIÓN Y ENCUADRE DEL MODELO 3D
+     --------------------------------------------------------- */
+
+  async function posicionCamara(angulo = 0, inmediata = false) {
+
+    anguloActual = angulo;
+
+    // Mantenemos el encuadre anterior.
+    // El tamaño al 90% está definido en el CSS.
+
+    const distancia = pantallaGrande.matches
+
+      ? "85%"
+
+      : "92%";
+
+
+    visor.setAttribute(
+
+      "camera-orbit",
+
+      `${angulo}deg 75deg ${distancia}`
+
+    );
+
+
+    if (
+
+      inmediata &&
+
+      typeof visor.jumpCameraToGoal === "function"
+
+    ) {
+
+      await visor.updateComplete;
+
+      visor.jumpCameraToGoal();
+
+    }
+
+  }
+
+
+  pantallaGrande.addEventListener("change", () => {
+
+    posicionCamara(anguloActual, true);
+
+  });
+
+
+  /* ---------------------------------------------------------
+     8.7. ROTACIÓN DE 360 GRADOS
+     --------------------------------------------------------- */
+
+  function actualizarBotonGiro() {
+
+    botonGirar.classList.toggle("activo", girando);
+
+    botonGirar.setAttribute(
+      "aria-pressed",
+      String(girando)
+    );
+
+    botonGirar.textContent = girando
+
+      ? "Pause rotation"
+
+      : "Rotate 360°";
+
+  }
+
+
+  function detenerRotacion() {
+
+    girando = false;
+
+    visor.removeAttribute("auto-rotate");
+
+    actualizarBotonGiro();
+
+  }
+
+
+  function reiniciarOrientacion() {
+
+    if (
+
+      typeof visor.resetTurntableRotation === "function"
+
+    ) {
+
+      visor.resetTurntableRotation(0);
+
+    }
+
+  }
+
+
+  function iniciarRotacion() {
+
+    if (!modeloCargado || preferenciaMovimiento.matches) {
+
+      return;
+
+    }
+
+    girando = true;
+
+
+    // Sin retraso antes de comenzar el giro
+
+    visor.setAttribute("auto-rotate-delay", "0");
+
+
+    // Velocidad de giro
+
+    visor.setAttribute("rotation-per-second", "20deg");
+
+
+    // Activar rotación
+
+    visor.setAttribute("auto-rotate", "");
+
+
+    botonesVista.forEach((boton) => {
+
+      boton.classList.remove("activo");
+
+      boton.setAttribute("aria-pressed", "false");
+
+    });
+
+
+    actualizarBotonGiro();
+
+  }
+
+
+  botonGirar.addEventListener("click", () => {
+
+    if (girando) {
+
+      detenerRotacion();
+
+    } else {
+
+      iniciarRotacion();
+
+    }
+
+  });
+
+
+  // Si el usuario manipula la camiseta manualmente,
+  // se detiene la rotación automática.
+
+  visor.addEventListener("pointerdown", () => {
+
+    detenerRotacion();
+
+    botonesVista.forEach((boton) => {
+
+      boton.classList.remove("activo");
+
+      boton.setAttribute("aria-pressed", "false");
+
+    });
+
+  });
+
+
+  // Preferencias de accesibilidad
+
+  preferenciaMovimiento.addEventListener("change", () => {
+
+    if (preferenciaMovimiento.matches) {
+
+      detenerRotacion();
+
+    }
+
+    activarControlesVisor(modeloCargado);
+
+  });
+
+
+  /* ---------------------------------------------------------
+     8.8. VISTAS FRONTAL Y TRASERA EN 3D
+     --------------------------------------------------------- */
+
+  botonesVista.forEach((boton) => {
+
+    boton.addEventListener("click", () => {
+
+      if (!modeloCargado) return;
+
+      detenerRotacion();
+
+      reiniciarOrientacion();
+
+      marcarActivo(botonesVista, boton);
+
+
+      const angulo = boton.dataset.vista === "frontal"
+
+        ? 0
+
+        : 180;
+
+
+      posicionCamara(
+
+        angulo,
+
+        preferenciaMovimiento.matches
+
+      );
+
+    });
+
+  });
+
+
+  /* ---------------------------------------------------------
+     8.9. CARGA DE LOS MODELOS GLB
+     --------------------------------------------------------- */
+
+  function mostrarCarga() {
+
+    modeloCargado = false;
+
+    cargando.classList.remove("oculto", "error");
+
+    cargando.querySelector("span:last-child").textContent =
+      "Loading 3D model...";
+
+    activarControlesVisor(false);
+
+  }
+
+
+  async function modeloListo() {
+
+    modeloCargado = true;
+
+    detenerRotacion();
+
+    reiniciarOrientacion();
+
+    await posicionCamara(0, true);
+
+
+    marcarActivo(
+
+      botonesVista,
+
+      document.querySelector('[data-vista="frontal"]')
+
+    );
+
+
+    cargando.classList.add("oculto");
+
+    activarControlesVisor(true);
+
+  }
+
+
+  visor.addEventListener("load", modeloListo);
+
+
+  visor.addEventListener("error", () => {
+
+    modeloCargado = false;
+
+    detenerRotacion();
+
+    cargando.classList.remove("oculto");
+
+    cargando.classList.add("error");
+
+    cargando.querySelector("span:last-child").textContent =
+      "Unable to load 3D model";
+
+    activarControlesVisor(false);
+
+    console.error(
+
+      "No se ha podido cargar el modelo:",
+
+      visor.getAttribute("src")
+
+    );
+
+  });
+
+
+  customElements.whenDefined("model-viewer").then(() => {
+
+    posicionCamara(0, true);
+
+    if (visor.loaded) {
+
+      modeloListo();
+
+    }
+
+  });
+
+
+  /* ---------------------------------------------------------
+     8.10. ACTUALIZAR EL PRODUCTO DEL ESCAPARATE
+     --------------------------------------------------------- */
+
+  function actualizarProducto() {
+
+    const producto = productos[diaActual];
+
+    const rutaModelo =
+      `media/models/${producto[colorActual]}.glb`;
+
+    const colorTexto = colorActual === "BLANCA"
+
+      ? "White"
+
+      : "Black";
+
+
+    // Actualizar los textos
+
+    nombreProducto.textContent = producto.nombre;
+
+    artistasProducto.textContent = producto.artistas;
+
+    nombreColor.textContent = colorTexto;
+
+    visor.setAttribute(
+
+      "alt",
+
+      `${producto.nombre}, ${colorTexto}, modelo 3D`
+
+    );
+
+
+    // Actualizar selección del día
+
+    const botonDiaActivo = document.querySelector(
+
+      `.merch-dia[data-dia="${diaActual}"]`
+
+    );
+
+
+    marcarActivo(botonesDia, botonDiaActivo);
+
+
+    // Actualizar selección del color
+
+    const botonColorActivo = document.querySelector(
+
+      `.merch-color[data-color="${colorActual}"]`
+
+    );
+
+
+    marcarActivo(botonesColor, botonColorActivo);
+
+
+    // Cambiar el modelo GLB solo cuando sea diferente
+
+    if (visor.getAttribute("src") !== rutaModelo) {
+
+      detenerRotacion();
+
+      reiniciarOrientacion();
+
+      mostrarCarga();
+
+      posicionCamara(0);
+
+      visor.setAttribute("src", rutaModelo);
+
+    }
+
+    mostrarMensaje();
+
+  }
+
+
+  /* ---------------------------------------------------------
+     8.11. SELECCIÓN DEL DÍA
+     --------------------------------------------------------- */
+
+  botonesDia.forEach((boton) => {
+
+    boton.addEventListener("click", () => {
+
+      diaActual = Number(boton.dataset.dia);
+
+      actualizarProducto();
+
+    });
+
+  });
+
+
+  /* ---------------------------------------------------------
+     8.12. SELECCIÓN DEL COLOR
+     --------------------------------------------------------- */
+
+  botonesColor.forEach((boton) => {
+
+    boton.addEventListener("click", () => {
+
+      colorActual = boton.dataset.color;
+
+      actualizarProducto();
+
+    });
+
+  });
+
+
+  /* ---------------------------------------------------------
+     8.13. SELECCIÓN DE TALLA
+     --------------------------------------------------------- */
+
+  botonesTalla.forEach((boton) => {
+
+    boton.addEventListener("click", () => {
+
+      tallaActual = boton.dataset.talla;
+
+      marcarActivo(botonesTalla, boton);
+
+      mostrarMensaje();
+
+    });
+
+  });
+
+
+  /* ---------------------------------------------------------
+     8.14. CATÁLOGO Y CARRUSELES MÓVILES
+     --------------------------------------------------------- */
+
+  const tarjetasProducto = document.querySelectorAll(
+    "[data-producto]"
+  );
+
+
+  tarjetasProducto.forEach((tarjeta) => {
+
+
+    const dia = Number(tarjeta.dataset.producto);
+
+
+    const opcionesColor = tarjeta.querySelectorAll(
+
+      "[data-producto-color]"
+
+    );
+
+
+    const imagenFrontal = tarjeta.querySelector(
+
+      ".merch-frontal"
+
+    );
+
+
+    const imagenTrasera = tarjeta.querySelector(
+
+      ".merch-trasera"
+
+    );
+
+
+    // Elementos del carrusel
+
+    const pista = tarjeta.querySelector(
+
+      ".merch-pista-imagenes"
+
+    );
+
+
+    const diapositivas = pista.querySelectorAll(
+
+      ".merch-slide"
+
+    );
+
+
+    const puntos = tarjeta.querySelectorAll(
+
+      ".merch-punto"
+
+    );
+
+
+    let ultimoDesplazamiento = -Infinity;
+
+
+    /* -------------------------------------------------------
+       ACTUALIZAR LOS PUNTOS DEL CARRUSEL
+       ------------------------------------------------------- */
+
+    function actualizarPuntos() {
+
+      if (pantallaGrande.matches || !pista.clientWidth) {
+
+        return;
+
+      }
+
+
+      // Calcular qué imagen está visible
+
+      const indice = Math.max(
+
+        0,
+
+        Math.min(
+
+          diapositivas.length - 1,
+
+          Math.round(pista.scrollLeft / pista.clientWidth)
+
+        )
+
+      );
+
+
+      marcarActivo(puntos, puntos[indice]);
+
+    }
+
+
+    /* -------------------------------------------------------
+       DESLIZAMIENTO HORIZONTAL
+       ------------------------------------------------------- */
+
+    pista.addEventListener("scroll", () => {
+
+      if (!pantallaGrande.matches) {
+
+        ultimoDesplazamiento = performance.now();
+
+        actualizarPuntos();
+
+      }
+
+    }, { passive: true });
+
+
+    /* -------------------------------------------------------
+       NAVEGACIÓN PULSANDO LOS PUNTOS
+       ------------------------------------------------------- */
+
+    puntos.forEach((punto) => {
+
+      punto.addEventListener("click", () => {
+
+        if (pantallaGrande.matches) return;
+
+
+        const indice = Number(punto.dataset.slide);
+
+
+        pista.scrollTo({
+
+          left: indice * pista.clientWidth,
+
+          behavior: preferenciaMovimiento.matches
+
+            ? "instant"
+
+            : "smooth"
+
+        });
+
+      });
+
+    });
+
+
+    /* -------------------------------------------------------
+       ADAPTACIÓN DEL CARRUSEL AL TAMAÑO DE PANTALLA
+       ------------------------------------------------------- */
+
+    function adaptarCarrusel() {
+
+      const vistaTrasera = diapositivas[1];
+
+
+      if (pantallaGrande.matches) {
+
+        // En escritorio volvemos a la vista frontal
+        // y la trasera se muestra mediante el hover.
+
+        pista.scrollLeft = 0;
+
+        marcarActivo(puntos, puntos[0]);
+
+        vistaTrasera.tabIndex = -1;
+
+        vistaTrasera.setAttribute("aria-hidden", "true");
+
+      } else {
+
+        // En móvil ambas vistas son accesibles.
+
+        vistaTrasera.tabIndex = 0;
+
+        vistaTrasera.removeAttribute("aria-hidden");
+
+        actualizarPuntos();
+
+      }
+
+    }
+
+
+    pantallaGrande.addEventListener(
+
+      "change",
+
+      adaptarCarrusel
+
+    );
+
+
+    // Ajustar los puntos si el usuario gira el móvil.
+
+    const observadorCarrusel = new ResizeObserver(() => {
+
+      actualizarPuntos();
+
+    });
+
+
+    observadorCarrusel.observe(pista);
+
+
+    adaptarCarrusel();
+
+
+    /* -------------------------------------------------------
+       CAMBIAR COLOR DE LAS IMÁGENES
+       ------------------------------------------------------- */
+
+    opcionesColor.forEach((boton) => {
+
+      boton.addEventListener("click", () => {
+
+        const variante = boton.dataset.productoColor;
+
+        tarjeta.dataset.variante = variante;
+
+        const archivo = productos[dia][variante];
+
+
+        imagenFrontal.src =
+
+          `media/merch/${archivo}_FRONTAL.webp`;
+
+
+        imagenTrasera.src =
+
+          `media/merch/${archivo}_TRASERA.webp`;
+
+
+        const color = variante === "BLANCA"
+
+          ? "White"
+
+          : "Black";
+
+
+        imagenFrontal.alt =
+
+          `${productos[dia].nombre}, ${color}, vista frontal`;
+
+
+        imagenTrasera.alt =
+
+          `${productos[dia].nombre}, ${color}, vista trasera`;
+
+
+        marcarActivo(opcionesColor, boton);
+
+      });
+
+    });
+
+
+    /* -------------------------------------------------------
+       ABRIR LA CAMISETA EN MODEL VIEWER
+       ------------------------------------------------------- */
+
+    const botonesElegir = tarjeta.querySelectorAll(
+
+      "[data-elegir]"
+
+    );
+
+
+    botonesElegir.forEach((boton) => {
+
+      boton.addEventListener("click", () => {
+
+
+        // Evitar abrir el modelo accidentalmente
+        // cuando se está deslizando el carrusel.
 
         if (
-            inmediata &&
-            typeof visor.jumpCameraToGoal === "function"
+
+          !pantallaGrande.matches &&
+
+          boton.classList.contains("merch-slide") &&
+
+          performance.now() - ultimoDesplazamiento < 180
+
         ) {
 
-            visor.jumpCameraToGoal();
+          return;
 
         }
 
-    }
+
+        diaActual = dia;
+
+        colorActual = tarjeta.dataset.variante;
+
+        actualizarProducto();
 
 
-    pantallaGrande.addEventListener("change", () => {
+        // Usamos el Lenis general de la web
 
-        posicionCamara(0, true);
+        lenis.scrollTo("#coleccion", {
 
-    });
+          duration: 1.2,
 
-
-    // Ajusta la cámara antes de que cargue el primer modelo.
-
-    posicionCamara();
-
-
-    /* -----------------------------------------------------
-       8.5 · PANTALLA DE CARGA PERSONALIZADA
-       ----------------------------------------------------- */
-
-    function activarControles(estado) {
-
-        botonesCamara.forEach((boton) => {
-
-            boton.disabled = !estado;
+          immediate: preferenciaMovimiento.matches
 
         });
 
-    }
-
-
-    function mostrarCarga() {
-
-        modeloCargado = false;
-
-        activarControles(false);
-
-        pantallaCarga.hidden = false;
-
-        spinner.hidden = false;
-
-        progreso.hidden = false;
-
-        porcentaje.hidden = false;
-
-        reintentar.hidden = true;
-
-        progreso.value = 0;
-
-        porcentaje.textContent = "0%";
-
-        textoCarga.textContent =
-            "Loading the experience...";
-
-    }
-
-
-    /* Progreso real de Model Viewer */
-
-    visor.addEventListener("progress", (evento) => {
-
-        const valor = Math.round(
-            evento.detail.totalProgress * 100
-        );
-
-        progreso.value = valor;
-
-        porcentaje.textContent = valor + "%";
+      });
 
     });
 
+  });
 
-    /* Cuando ha terminado de cargar el GLB */
 
-    visor.addEventListener("load", () => {
+  /* ---------------------------------------------------------
+     8.15. BOLSA DE COMPRA
+     --------------------------------------------------------- */
 
-        modeloCargado = true;
+  let bolsa = [];
 
-        progreso.value = 100;
 
-        porcentaje.textContent = "100%";
+  try {
 
-        pantallaCarga.hidden = true;
+    const bolsaGuardada = JSON.parse(
 
-        activarControles(true);
+      localStorage.getItem("tuttifrutti-bolsa") || "[]"
 
-        posicionCamara(0, true);
-
-    });
-
-
-    /* Gestión de errores */
-
-    function mostrarError() {
-
-        modeloCargado = false;
-
-        activarControles(false);
-
-        pantallaCarga.hidden = false;
-
-        spinner.hidden = true;
-
-        progreso.hidden = true;
-
-        porcentaje.hidden = true;
-
-        textoCarga.textContent =
-            "The 3D model could not be loaded.";
-
-        reintentar.hidden = false;
-
-    }
-
-
-    visor.addEventListener("error", mostrarError);
-
-
-    // Detecta si la librería no ha conseguido cargarse.
-
-    setTimeout(() => {
-
-        if (!customElements.get("model-viewer")) {
-
-            mostrarError();
-
-        }
-
-    }, 15000);
-
-
-    /* Botón para volver a intentar cargar el modelo */
-
-    reintentar.addEventListener("click", () => {
-
-        if (!customElements.get("model-viewer")) {
-
-            window.location.reload();
-
-            return;
-
-        }
-
-        mostrarCarga();
-
-        const archivo = productos[diaActual][colorActual];
-
-        visor.setAttribute(
-            "src",
-            `media/models/${archivo}.glb?retry=${Date.now()}`
-        );
-
-    });
-
-
-    /* -----------------------------------------------------
-       8.6 · CAMBIO DE CAMISETA
-       ----------------------------------------------------- */
-
-    function actualizarProducto() {
-
-        const producto = productos[diaActual];
-
-        const archivo = producto[colorActual];
-
-        const ruta = `media/models/${archivo}.glb`;
-
-
-        /* Actualizamos la ficha */
-
-        nombre.textContent = producto.nombre;
-
-        lineup.textContent = producto.lineup;
-
-        nombreColor.textContent = colorActual === "blanca"
-
-            ? "White"
-
-            : "Black";
-
-
-        visor.setAttribute(
-            "alt",
-            `${producto.nombre}, camiseta ${colorActual} de Tuttifrutti`
-        );
-
-
-        /* Cambiamos de archivo GLB */
-
-        if (visor.getAttribute("src") !== ruta) {
-
-            detenerGiro();
-
-            mostrarCarga();
-
-            visor.setAttribute("src", ruta);
-
-        }
-
-
-        /* Día activo */
-
-        botonesDia.forEach((boton) => {
-
-            boton.setAttribute(
-                "aria-pressed",
-                String(
-                    Number(boton.dataset.dia) === diaActual
-                )
-            );
-
-        });
-
-
-        /* Color activo */
-
-        botonesColor.forEach((boton) => {
-
-            boton.setAttribute(
-                "aria-pressed",
-                String(
-                    boton.dataset.color === colorActual
-                )
-            );
-
-        });
-
-
-        mensaje.textContent = "";
-
-    }
-
-
-    /* -----------------------------------------------------
-       8.7 · SELECTOR DE DÍAS
-       ----------------------------------------------------- */
-
-    botonesDia.forEach((boton) => {
-
-        boton.addEventListener("click", () => {
-
-            diaActual = Number(boton.dataset.dia);
-
-            actualizarProducto();
-
-        });
-
-    });
-
-
-    /* -----------------------------------------------------
-       8.8 · SELECTOR DE COLOR
-       ----------------------------------------------------- */
-
-    botonesColor.forEach((boton) => {
-
-        boton.addEventListener("click", () => {
-
-            colorActual = boton.dataset.color;
-
-            actualizarProducto();
-
-        });
-
-    });
-
-
-    /* -----------------------------------------------------
-       8.9 · CONTROL DE VISTAS Y ROTACIÓN 360
-       ----------------------------------------------------- */
-
-    function detenerGiro() {
-
-        giroAutomatico = false;
-
-        visor.removeAttribute("auto-rotate");
-
-        botonGirar.setAttribute(
-            "aria-pressed",
-            "false"
-        );
-
-        botonGirar.textContent =
-            "360° Auto rotate";
-
-    }
-
-
-    /* Vistas frontal y posterior */
-
-    document.querySelectorAll("[data-vista]")
-        .forEach((boton) => {
-
-            boton.addEventListener("click", () => {
-
-                if (!modeloCargado) return;
-
-                detenerGiro();
-
-                const vista = boton.dataset.vista;
-
-                if (vista === "front") {
-
-                    posicionCamara(
-                        0,
-                        reducirMovimiento
-                    );
-
-                } else {
-
-                    posicionCamara(
-                        180,
-                        reducirMovimiento
-                    );
-
-                }
-
-            });
-
-        });
-
-
-    /* Rotación automática */
-
-    botonGirar.addEventListener("click", () => {
-
-        if (!modeloCargado || reducirMovimiento) return;
-
-        if (giroAutomatico) {
-
-            detenerGiro();
-
-            return;
-
-        }
-
-        giroAutomatico = true;
-
-        visor.setAttribute("auto-rotate", "");
-
-        visor.setAttribute(
-            "rotation-per-second",
-            "20deg"
-        );
-
-        botonGirar.setAttribute(
-            "aria-pressed",
-            "true"
-        );
-
-        botonGirar.textContent =
-            "Pause rotation";
-
-    });
-
-
-    /* Detiene la rotación al arrastrar manualmente */
-
-    visor.addEventListener("pointerdown", detenerGiro);
-
-
-    /* Movimiento reducido */
-
-    const preferenciaMovimiento = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    );
-
-    function ajustarMovimiento() {
-
-        botonGirar.hidden =
-            preferenciaMovimiento.matches;
-
-        if (preferenciaMovimiento.matches) {
-
-            detenerGiro();
-
-        }
-
-    }
-
-    ajustarMovimiento();
-
-    preferenciaMovimiento.addEventListener(
-        "change",
-        ajustarMovimiento
     );
 
 
-    /* -----------------------------------------------------
-       8.10 · SELECCIÓN DE TALLAS
-       ----------------------------------------------------- */
+    if (Array.isArray(bolsaGuardada)) {
 
-    botonesTalla.forEach((boton) => {
+      bolsa = bolsaGuardada;
 
-        boton.addEventListener("click", () => {
+    }
 
-            tallaActual = boton.dataset.talla;
+  } catch (error) {
 
-            botonesTalla.forEach((elemento) => {
+    bolsa = [];
 
-                elemento.setAttribute(
-                    "aria-pressed",
-                    String(
-                        elemento.dataset.talla === tallaActual
-                    )
-                );
-
-            });
-
-            mensaje.textContent = "";
-
-        });
-
-    });
+  }
 
 
-    /* -----------------------------------------------------
-       8.11 · TARJETAS DEL CATÁLOGO
-       ----------------------------------------------------- */
+  function actualizarBolsa() {
 
-    const botonesVariantes =
-        document.querySelectorAll("[data-producto-color]");
+    totalBolsa.textContent = bolsa.reduce(
 
+      (total, producto) =>
 
-    botonesVariantes.forEach((boton) => {
+        total + (Number(producto.cantidad) || 1),
 
-        boton.addEventListener("click", () => {
+      0
 
-            const dia = Number(
-                boton.dataset.productoColor
-            );
+    );
 
-            const variante =
-                boton.dataset.variante;
+  }
 
 
-            coloresCatalogo[dia] = variante;
+  botonAnadir.addEventListener("click", () => {
 
 
-            /* Nombre del PNG, no del GLB */
+    // La talla es obligatoria
 
-            const archivo =
-                productos[dia].vistas[variante];
+    if (!tallaActual) {
 
+      mostrarMensaje(
 
-            const miniatura = document.querySelector(
-                `[data-miniatura="${dia}"]`
-            );
+        "Please select your size.",
 
+        true
 
-            const rutaImagen = new URL(
-                `media/merch/${archivo}_vistas.png`,
-                document.baseURI
-            ).href;
+      );
 
+      return;
 
-            miniatura.style.backgroundImage =
-                `url("${rutaImagen}")`;
+    }
 
 
-            botonesVariantes.forEach((elemento) => {
+    const nuevoProducto = {
 
-                if (
-                    Number(elemento.dataset.productoColor) === dia
-                ) {
+      nombre: productos[diaActual].nombre,
 
-                    elemento.setAttribute(
-                        "aria-pressed",
-                        String(
-                            elemento.dataset.variante === variante
-                        )
-                    );
+      dia: diaActual,
 
-                }
+      color: colorActual,
 
-            });
+      talla: tallaActual,
 
-        });
+      cantidad: 1
 
-    });
+    };
 
 
-    /* Abrir el producto seleccionado en el visor 3D */
+    const productoExistente = bolsa.find((producto) =>
 
-    document.querySelectorAll("[data-producto]")
-        .forEach((boton) => {
+      producto.dia === nuevoProducto.dia &&
 
-            boton.addEventListener("click", () => {
+      producto.color === nuevoProducto.color &&
 
-                diaActual = Number(
-                    boton.dataset.producto
-                );
+      producto.talla === nuevoProducto.talla
 
-                colorActual =
-                    coloresCatalogo[diaActual];
-
-                actualizarProducto();
+    );
 
 
-                lenis.scrollTo("#coleccion", {
+    if (productoExistente) {
 
-                    immediate: reducirMovimiento
+      productoExistente.cantidad =
 
-                });
+        (Number(productoExistente.cantidad) || 1) + 1;
 
-            });
+    } else {
 
-        });
+      bolsa.push(nuevoProducto);
 
+    }
 
-    /* -----------------------------------------------------
-       8.12 · BOLSA DE COMPRA DEMOSTRATIVA
-       ----------------------------------------------------- */
-
-    let bolsa = [];
-
-
-    /* Recuperar la bolsa del navegador */
 
     try {
 
-        const contenido = JSON.parse(
-            localStorage.getItem("tuttifrutti-bolsa")
-        );
+      localStorage.setItem(
 
-        if (Array.isArray(contenido)) {
+        "tuttifrutti-bolsa",
 
-            bolsa = contenido.filter((item) => (
+        JSON.stringify(bolsa)
 
-                item &&
-
-                productos[item.dia] &&
-
-                ["blanca", "negra"].includes(item.color) &&
-
-                ["XS", "S", "M", "L", "XL"].includes(item.talla)
-
-            ));
-
-        }
+      );
 
     } catch (error) {
 
-        bolsa = [];
+      console.warn("No se ha podido guardar la bolsa.");
 
     }
-
-
-    function actualizarBolsa() {
-
-        const lista =
-            document.querySelector("#merch-bolsa");
-
-        const cantidad =
-            document.querySelector("#merch-cantidad");
-
-
-        cantidad.textContent = bolsa.length;
-
-        lista.replaceChildren();
-
-
-        /* Bolsa vacía */
-
-        if (bolsa.length === 0) {
-
-            const vacio = document.createElement("li");
-
-            vacio.textContent = "Your bag is empty.";
-
-            lista.appendChild(vacio);
-
-        }
-
-
-        /* Productos añadidos */
-
-        bolsa.forEach((item, indice) => {
-
-            const fila = document.createElement("li");
-
-            fila.className =
-                "flex items-center justify-between gap-4";
-
-
-            const texto = document.createElement("span");
-
-            const color = item.color === "blanca"
-
-                ? "White"
-
-                : "Black";
-
-
-            texto.textContent =
-                `Day 0${item.dia} Tee · ${color} · ${item.talla}`;
-
-
-            const eliminar =
-                document.createElement("button");
-
-            eliminar.type = "button";
-
-            eliminar.textContent = "Remove";
-
-            eliminar.className = "underline text-xs";
-
-            eliminar.setAttribute(
-                "aria-label",
-                `Remove ${texto.textContent}`
-            );
-
-
-            eliminar.addEventListener("click", () => {
-
-                bolsa.splice(indice, 1);
-
-                actualizarBolsa();
-
-            });
-
-
-            fila.append(texto, eliminar);
-
-            lista.appendChild(fila);
-
-        });
-
-
-        /* Guardar la bolsa */
-
-        try {
-
-            localStorage.setItem(
-
-                "tuttifrutti-bolsa",
-
-                JSON.stringify(bolsa)
-
-            );
-
-        } catch (error) {
-
-            // La bolsa sigue funcionando durante la sesión
-            // aunque no se pueda guardar en el navegador.
-
-        }
-
-    }
-
-
-    /* Añadir camiseta a la bolsa */
-
-    document.querySelector("#merch-anadir")
-        .addEventListener("click", () => {
-
-            if (!tallaActual) {
-
-                mensaje.textContent =
-                    "Please select your size.";
-
-                return;
-
-            }
-
-
-            bolsa.push({
-
-                dia: diaActual,
-
-                color: colorActual,
-
-                talla: tallaActual
-
-            });
-
-
-            actualizarBolsa();
-
-
-            mensaje.textContent =
-                "Your festival tee has been added to the bag.";
-
-        });
 
 
     actualizarBolsa();
 
 
-    /* =====================================================
-       8.13 · GSAP + SCROLLTRIGGER
-       ===================================================== */
+    mostrarMensaje(
 
-    const mmMerch = gsap.matchMedia();
-
-
-    /* -----------------------------------------------------
-       TIMELINE, PIN Y SCRUB
-
-       Solo en pantallas grandes:
-       la portada permanece fija mientras el usuario baja.
-       ----------------------------------------------------- */
-
-    mmMerch.add(
-
-        "(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)",
-
-        () => {
-
-            const portada = document.querySelector(
-                ".merch-portada"
-            );
-
-
-            const timelineMerch = gsap.timeline({
-
-                scrollTrigger: {
-
-                    trigger: portada,
-
-                    start: "top top",
-
-                    end: "+=70%",
-
-                    pin: true,
-
-                    scrub: 1,
-
-                    invalidateOnRefresh: true
-
-                }
-
-            });
-
-
-            timelineMerch
-
-                .to(".merch-portada", {
-
-                    backgroundColor: "#3DCC3D",
-
-                    ease: "none"
-
-                }, 0)
-
-
-                .to(".merch-portada-imagen", {
-
-                    scale: 1.05,
-
-                    rotation: -3,
-
-                    ease: "none"
-
-                }, 0)
-
-
-                .to(".merch-linea", {
-
-                    x: -12,
-
-                    stagger: .08,
-
-                    ease: "none"
-
-                }, 0);
-
-        }
+      `${nuevoProducto.nombre} · ${tallaActual} — Added to your bag!`
 
     );
 
 
-    /* -----------------------------------------------------
-       8.14 · ENTRADAS AL HACER SCROLL
-       TOGGLE ACTIONS
-       ----------------------------------------------------- */
+    // Animación del botón
 
-    mmMerch.add(
+    if (!preferenciaMovimiento.matches) {
 
-        "(prefers-reduced-motion: no-preference)",
+      gsap.fromTo(
 
-        () => {
+        botonAnadir,
 
-            gsap.utils.toArray(".merch-revelar")
-                .forEach((elemento) => {
+        {
 
-                    gsap.from(elemento, {
+          scale: 0.97
 
-                        y: 45,
+        },
 
-                        autoAlpha: 0,
+        {
 
-                        duration: .85,
+          scale: 1,
 
-                        ease: "power3.out",
+          duration: 0.35,
 
-                        scrollTrigger: {
-
-                            trigger: elemento,
-
-                            start: "top 88%",
-
-                            toggleActions:
-                                "play none none reverse"
-
-                        }
-
-                    });
-
-                });
+          ease: "back.out(1.7)"
 
         }
 
-    );
+      );
 
+    }
+
+  });
+
+
+  /* ---------------------------------------------------------
+     8.16. INICIALIZACIÓN FINAL
+     --------------------------------------------------------- */
+
+  actualizarBolsa();
+
+  actualizarProducto();
+
+  posicionCamara(0);
+
+
+  window.addEventListener("load", () => {
+
+    ScrollTrigger.refresh();
+
+  });
+
+
+  document.fonts.ready.then(() => {
+
+    ScrollTrigger.refresh();
+
+  });
 
 }

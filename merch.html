@@ -1,1279 +1,1094 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
 
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-    <title>Merch | Tuttifrutti Festival 2027</title>
+  <title>Merch | Tuttifrutti Festival</title>
 
-    <meta name="description"
-          content="Discover the official Tuttifrutti Festival merchandise.">
+  <meta name="description"
+        content="Discover the official Tuttifrutti Festival merch collection.">
 
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
 
-    <!-- MARCA JAVASCRIPT -->
+  <!-- TIPOGRAFÍAS -->
 
-    <script>
-        document.documentElement.classList.add("js");
-    </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
 
-    <!-- TIPOGRAFÍAS ORIGINALES -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Imperial+Script&family=Poppins:wght@500&display=swap"
+        rel="stylesheet">
 
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+  <!-- TAILWIND CSS -->
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Asimovian&family=Bebas+Neue&family=Felipa&family=Imperial+Script&family=League+Gothic&family=New+Rocker&family=Poppins:wght@500&family=Zen+Dots&display=swap"
-          rel="stylesheet">
+  <style type="text/tailwindcss">
 
+    @theme static {
 
-    <!-- TAILWIND CSS V4 -->
+      --color-*: initial;
 
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+      --color-negro: #000000;
+      --color-blanco: #ffffff;
+      --color-lima: #AAEE39;
+      --color-verde: #3DCC3D;
+      --color-rojo: #E6170F;
 
-    <style type="text/tailwindcss">
+      --font-titulo: "Anton", sans-serif;
+      --font-texto: "Poppins", sans-serif;
 
-        @theme static {
+    }
 
-            --color-*: initial;
+  </style>
 
-            --color-negro: #000000;
-            --color-blanco: #ffffff;
-            --color-lima: #AAEE39;
-            --color-verde: #3DCC3D;
-            --color-rojo: #E6170F;
+  <!-- LENIS -->
 
-            --font-titulo: "Anton", sans-serif;
-            --font-texto: "Poppins", sans-serif;
+  <link rel="stylesheet"
+        href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 
-        }
+  <!-- CSS GENERAL -->
 
-    </style>
+  <link rel="stylesheet" href="css/styles.css">
 
+  <!-- MODEL VIEWER -->
 
-    <!-- LENIS CSS -->
-
-    <link rel="stylesheet"
-          href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
-
-
-    <!-- CSS GENERAL DE LA WEB -->
-
-    <link rel="stylesheet" href="css/styles.css">
-
-
-    <!-- LIBRERÍA MODEL VIEWER -->
-
-    <script type="module"
-            src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
-    </script>
+  <script type="module"
+          src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
 
 </head>
 
 
-<body class="bg-blanco text-negro font-texto"
-      data-merch-page>
+<body class="bg-blanco text-negro font-texto" data-merch-page>
 
+  <canvas id="estela"
+          class="estela"
+          aria-hidden="true">
+  </canvas>
 
-    <!-- ESTELA ORIGINAL DE LA WEB -->
 
-    <canvas id="estela"
-            class="estela"
-            aria-hidden="true">
-    </canvas>
+  <!-- =====================================================
+       CABECERA
+       ===================================================== -->
 
+  <header class="cabecera">
 
-    <!-- =======================================
-         CABECERA
-         ======================================= -->
+    <div class="h-2.5 bg-rojo"></div>
 
-    <header class="cabecera">
+    <nav class="border-b-2 border-rojo px-3 md:px-10"
+         aria-label="Navegación principal">
 
-        <div class="h-2.5 bg-rojo"></div>
+      <div class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 py-3 md:grid-cols-3 md:gap-4">
 
-        <nav class="border-b-2 border-rojo px-4 md:px-10"
-             aria-label="Navegación principal">
+        <!-- BOTÓN MENÚ MÓVIL -->
 
-            <div class="flex items-center justify-between gap-3
-                        py-3 md:grid md:grid-cols-3">
+        <button id="boton-menu"
+                class="boton-menu md:hidden"
+                type="button"
+                aria-expanded="false"
+                aria-controls="menu-movil"
+                aria-label="Abrir menú">
 
+          <span></span>
+          <span></span>
+          <span></span>
 
-                <!-- MENÚ HAMBURGUESA -->
+        </button>
 
-                <button id="boton-menu"
-                        class="boton-menu md:hidden"
-                        type="button"
-                        aria-expanded="false"
-                        aria-controls="menu-movil"
-                        aria-label="Abrir menú">
 
-                    <span></span>
-                    <span></span>
-                    <span></span>
+        <!-- LOGO CORREGIDO -->
 
-                </button>
+        <a href="index.html"
+           class="merch-logo text-center md:text-left md:text-[clamp(1.7rem,3vw,2.8rem)]"
+           aria-label="Tuttifrutti Festival, Home">
 
+          TUTTIFRUTTI
 
-                <!-- ACCESO A HOME -->
+        </a>
 
-                <a href="index.html"
-                   class="font-titulo text-lg lg:text-2xl uppercase">
 
-                    TUTTIFRUTTI
+        <!-- NAVEGACIÓN ESCRITORIO -->
 
-                </a>
+        <ul class="hidden md:flex justify-center gap-8 lg:gap-12 font-titulo text-lg uppercase">
 
-
-                <!-- NAVEGACIÓN ESCRITORIO -->
-
-                <ul class="hidden md:flex justify-center
-                           gap-6 lg:gap-12 font-titulo
-                           text-lg uppercase">
-
-                    <li>
-
-                        <a class="enlace-nav"
-                           href="index.html#about">
-
-                            About
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a class="enlace-nav"
-                           href="index.html#lineup">
-
-                            Lineup
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a class="enlace-nav"
-                           href="merch.html"
-                           aria-current="page">
-
-                            Merch
-
-                        </a>
-
-                    </li>
-
-                </ul>
-
-
-                <!-- TICKETS: PENDIENTE DE CONECTAR -->
-
-                <div class="flex justify-end">
-
-                    <button class="boton"
-                            type="button"
-                            disabled>
-
-                        Tickets &gt;
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- NAVEGACIÓN MÓVIL -->
-
-            <div id="menu-movil"
-                 class="menu-movil md:hidden">
-
-                <ul class="font-titulo text-3xl uppercase">
-
-                    <li>
-
-                        <a class="enlace-nav block py-2"
-                           href="index.html">
-
-                            Home
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a class="enlace-nav block py-2"
-                           href="index.html#about">
-
-                            About
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a class="enlace-nav block py-2"
-                           href="index.html#lineup">
-
-                            Lineup
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a class="enlace-nav block py-2"
-                           href="merch.html">
-
-                            Merch
-
-                        </a>
-
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </nav>
-
-    </header>
-
-
-    <main>
-
-
-        <!-- =======================================
-             1. PORTADA MERCH
-             ======================================= -->
-
-        <section id="merch-inicio"
-                 class="merch-portada bg-lima overflow-hidden"
-                 aria-labelledby="merch-titulo">
-
-            <div class="grid grid-cols-1 lg:grid-cols-2
-                        lg:min-h-[85svh] items-center gap-8
-                        px-5 py-12 md:px-10 lg:px-16">
-
-
-                <!-- TÍTULO -->
-
-                <div>
-
-                    <p class="uppercase text-xs md:text-sm mb-5">
-
-                        Official festival merchandise
-
-                    </p>
-
-
-                    <h1 id="merch-titulo"
-                        class="font-titulo uppercase leading-[0.88]
-                               text-[clamp(3rem,7.5vw,9rem)]">
-
-                        <span class="linea">
-
-                            <span class="merch-linea block">
-
-                                Sound good.
-
-                            </span>
-
-                        </span>
-
-                        <span class="linea">
-
-                            <span class="merch-linea block">
-
-                                Look better.
-
-                            </span>
-
-                        </span>
-
-                    </h1>
-
-
-                    <p class="mt-7 max-w-sm text-sm md:text-base">
-
-                        Three days. Three lineups.
-                        Find the tee that matches your festival experience.
-
-                    </p>
-
-
-                    <a href="#coleccion"
-                       class="boton merch-boton-oscuro mt-8">
-
-                        Explore collection ↓
-
-                    </a>
-
-                </div>
-
-
-                <!-- CAMISETAS BLANCA Y NEGRA -->
-
-                <figure class="merch-portada-imagen">
-
-                    <div class="grid grid-cols-2 gap-2">
-
-                        <div class="merch-miniatura"
-                             style="background-image: url('media/merch/TUTTIFRUTTI_camiseta_3D_V4_vistas.png');"
-                             role="img"
-                             aria-label="Camiseta blanca Tuttifrutti">
-
-                        </div>
-
-                        <div class="merch-miniatura"
-                             style="background-image: url('media/merch/TUTTIFRUTTI_camiseta_DIA1_NEGRA_vistas.png');"
-                             role="img"
-                             aria-label="Camiseta negra Tuttifrutti">
-
-                        </div>
-
-                    </div>
-
-                    <figcaption class="flex justify-between
-                                       font-titulo uppercase mt-3">
-
-                        <span>White edition</span>
-
-                        <span>Black edition</span>
-
-                    </figcaption>
-
-                </figure>
-
-            </div>
-
-
-            <!-- BANDA TRICOLOR -->
-
-            <div class="grid grid-cols-3 h-3 md:h-5"
-                 aria-hidden="true">
-
-                <span class="bg-verde"></span>
-                <span class="bg-lima"></span>
-                <span class="bg-rojo"></span>
-
-            </div>
-
-        </section>
-
-
-        <!-- =======================================
-             2. CINTA INFINITA
-             ======================================= -->
-
-        <div class="cinta">
-
-            <div class="cinta-pista">
-
-                <p class="cinta-grupo">
-
-                    SOUND GOOD · LOOK BETTER · OFFICIAL MERCH ·
-                    THREE DAYS · SIX EDITIONS · SOUND GOOD ·
-                    LOOK BETTER · OFFICIAL MERCH · THREE DAYS ·
-                    SIX EDITIONS ·&nbsp;
-
-                </p>
-
-                <p class="cinta-grupo" aria-hidden="true">
-
-                    SOUND GOOD · LOOK BETTER · OFFICIAL MERCH ·
-                    THREE DAYS · SIX EDITIONS · SOUND GOOD ·
-                    LOOK BETTER · OFFICIAL MERCH · THREE DAYS ·
-                    SIX EDITIONS ·&nbsp;
-
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- =======================================
-             3. COLECCIÓN INTERACTIVA 3D
-             ======================================= -->
-
-        <section id="coleccion"
-                 class="px-4 md:px-10 lg:px-16 py-16 md:py-24"
-                 aria-labelledby="titulo-coleccion">
-
-
-            <!-- TÍTULO DE SECCIÓN -->
-
-            <div class="merch-revelar mb-10">
-
-                <p class="uppercase text-xs md:text-sm mb-3">
-
-                    Tuttifrutti Festival 2027
-
-                </p>
-
-                <h2 id="titulo-coleccion"
-                    class="font-titulo uppercase leading-[0.9]
-                           text-[clamp(3rem,9vw,8rem)]">
-
-                    The collection.
-
-                </h2>
-
-            </div>
-
-
-            <!-- SELECTOR DE DÍAS -->
-
-            <div class="grid grid-cols-3 gap-2 mb-6"
-                 role="group"
-                 aria-label="Seleccionar día">
-
-                <button type="button"
-                        class="merch-dia"
-                        data-dia="1"
-                        aria-pressed="true">
-
-                    Day 01
-
-                </button>
-
-                <button type="button"
-                        class="merch-dia"
-                        data-dia="2"
-                        aria-pressed="false">
-
-                    Day 02
-
-                </button>
-
-                <button type="button"
-                        class="merch-dia"
-                        data-dia="3"
-                        aria-pressed="false">
-
-                    Day 03
-
-                </button>
-
-            </div>
-
-
-            <!-- VISOR + FICHA DE PRODUCTO -->
-
-            <div class="grid grid-cols-1
-                        lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]
-                        border-2 border-negro">
-
-
-                <!-- ===============================
-                     ESCENARIO 3D
-                     =============================== -->
-
-                <div class="merch-escenario relative
-                            min-w-0 overflow-hidden">
-
-
-                    <div class="merch-etiqueta absolute
-                                top-4 left-4 z-10">
-
-                        <span class="merch-punto"></span>
-
-                        Interactive 3D
-
-                    </div>
-
-
-                    <!-- MODELO 3D DEFINITIVO
-                         CONFIGURACIÓN DE TU SNIPPET -->
-
-                    <model-viewer
-
-                        id="visor-merch"
-
-                        class="block w-full
-                               h-[clamp(23rem,70svh,45rem)]"
-
-                        src="media/models/TUTTIFRUTTI_camiseta_DIA1_BLANCA.glb"
-
-                        alt="Camiseta blanca del primer día de Tuttifrutti"
-
-                        camera-controls
-                        touch-action="pan-y"
-                        disable-zoom
-                        disable-pan
-
-                        tone-mapping="neutral"
-                        shadow-intensity="0.8"
-
-                        camera-orbit="0deg 75deg 1.649m"
-                        field-of-view="30deg"
-
-                        interaction-prompt="none"
-
-                        loading="lazy"
-                        reveal="auto">
-
-                        <div slot="progress-bar"></div>
-
-                    </model-viewer>
-
-
-                    <!-- PANTALLA DE CARGA PROPIA -->
-
-                    <div id="merch-carga"
-                         class="merch-carga absolute inset-0 z-20
-                                flex flex-col items-center
-                                justify-center gap-4 text-center p-5">
-
-                        <div id="merch-spinner"
-                             class="merch-spinner"
-                             aria-hidden="true">
-
-                        </div>
-
-                        <p id="merch-carga-texto"
-                           class="font-titulo uppercase text-xl"
-                           role="status">
-
-                            Loading the experience...
-
-                        </p>
-
-                        <progress id="merch-progreso"
-                                  class="merch-progreso"
-                                  value="0"
-                                  max="100"
-                                  aria-label="Carga del modelo 3D">
-
-                            0%
-
-                        </progress>
-
-                        <span id="merch-porcentaje"
-                              class="text-xs">
-
-                            0%
-
-                        </span>
-
-                        <button id="merch-reintentar"
-                                class="boton"
-                                type="button"
-                                hidden>
-
-                            Try again
-
-                        </button>
-
-                    </div>
-
-
-                    <span class="absolute bottom-4 right-4
-                                 text-xs uppercase
-                                 pointer-events-none">
-
-                        Drag to rotate ↔
-
-                    </span>
-
-                </div>
-
-
-                <!-- ===============================
-                     INFORMACIÓN DEL PRODUCTO
-                     =============================== -->
-
-                <article class="min-w-0 p-5 md:p-8 lg:p-10
-                                border-t-2 border-negro
-                                lg:border-t-0 lg:border-l-2">
-
-
-                    <p class="text-xs uppercase mb-3">
-
-                        Official festival edition
-
-                    </p>
-
-
-                    <h3 id="merch-nombre"
-                        class="font-titulo uppercase leading-[0.95]
-                               text-[clamp(2.7rem,5vw,5rem)]">
-
-                        Day 01 Tee
-
-                    </h3>
-
-
-                    <p id="merch-lineup"
-                       class="text-sm leading-relaxed mt-5">
-
-                        Becky G · ADÉLA · Gorillaz · Calvin Harris · BTS
-
-                    </p>
-
-
-                    <div class="border-b-2 border-negro my-6"></div>
-
-
-                    <!-- SELECTOR DE COLOR -->
-
-                    <fieldset>
-
-                        <legend class="font-titulo uppercase text-xl mb-4">
-
-                            Colour:
-
-                            <span id="merch-color-nombre">
-
-                                White
-
-                            </span>
-
-                        </legend>
-
-                        <div class="flex gap-4">
-
-                            <button type="button"
-                                    class="merch-color"
-                                    data-color="blanca"
-                                    aria-label="Camiseta blanca"
-                                    aria-pressed="true">
-
-                                <span class="bg-blanco"></span>
-
-                            </button>
-
-                            <button type="button"
-                                    class="merch-color"
-                                    data-color="negra"
-                                    aria-label="Camiseta negra"
-                                    aria-pressed="false">
-
-                                <span class="bg-negro"></span>
-
-                            </button>
-
-                        </div>
-
-                    </fieldset>
-
-
-                    <!-- CONTROL DEL MODELO 3D -->
-
-                    <fieldset class="mt-7">
-
-                        <legend class="font-titulo uppercase text-xl mb-3">
-
-                            Explore the design
-
-                        </legend>
-
-                        <div class="grid grid-cols-2 gap-2">
-
-                            <button class="merch-vista"
-                                    type="button"
-                                    data-vista="front"
-                                    data-merch-camera
-                                    disabled>
-
-                                Front
-
-                            </button>
-
-                            <button class="merch-vista"
-                                    type="button"
-                                    data-vista="back"
-                                    data-merch-camera
-                                    disabled>
-
-                                Back
-
-                            </button>
-
-                        </div>
-
-                        <button id="merch-girar"
-                                class="merch-vista w-full mt-2"
-                                type="button"
-                                data-merch-camera
-                                aria-pressed="false"
-                                disabled>
-
-                            360° Auto rotate
-
-                        </button>
-
-                    </fieldset>
-
-
-                    <!-- SELECTOR DE TALLAS -->
-
-                    <fieldset class="mt-7">
-
-                        <legend class="font-titulo uppercase text-xl mb-3">
-
-                            Select size
-
-                        </legend>
-
-                        <div class="grid grid-cols-5 gap-2">
-
-                            <button class="merch-talla"
-                                    data-talla="XS"
-                                    aria-pressed="false"
-                                    type="button">
-
-                                XS
-
-                            </button>
-
-                            <button class="merch-talla"
-                                    data-talla="S"
-                                    aria-pressed="false"
-                                    type="button">
-
-                                S
-
-                            </button>
-
-                            <button class="merch-talla"
-                                    data-talla="M"
-                                    aria-pressed="false"
-                                    type="button">
-
-                                M
-
-                            </button>
-
-                            <button class="merch-talla"
-                                    data-talla="L"
-                                    aria-pressed="false"
-                                    type="button">
-
-                                L
-
-                            </button>
-
-                            <button class="merch-talla"
-                                    data-talla="XL"
-                                    aria-pressed="false"
-                                    type="button">
-
-                                XL
-
-                            </button>
-
-                        </div>
-
-                    </fieldset>
-
-
-                    <!-- AÑADIR A LA BOLSA -->
-
-                    <button id="merch-anadir"
-                            class="boton merch-anadir w-full mt-8"
-                            type="button">
-
-                        Add to bag +
-
-                    </button>
-
-
-                    <p id="merch-mensaje"
-                       class="text-xs mt-3 min-h-5"
-                       role="status">
-
-                    </p>
-
-
-                    <!-- BOLSA DESPLEGABLE -->
-
-                    <details class="mt-5 border-t-2 border-negro pt-4">
-
-                        <summary class="font-titulo uppercase
-                                        cursor-pointer">
-
-                            Bag (<span id="merch-cantidad">0</span>)
-
-                        </summary>
-
-                        <ul id="merch-bolsa"
-                            class="flex flex-col gap-3 mt-4 text-sm">
-
-                        </ul>
-
-                        <p class="text-xs mt-4">
-
-                            Festival shop demo. No payment is processed.
-
-                        </p>
-
-                    </details>
-
-                </article>
-
-            </div>
-
-
-            <!-- CRÉDITOS DEL MODELO 3D -->
-
-            <p class="mt-4 text-xs leading-relaxed">
-
-                Original 3D model:
-
-                <a class="underline"
-                   href="https://sketchfab.com/3d-models/tshirt-5a21282b2e454d1696547148f617d3d0"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    Tshirt by Tabbuso
-
-                </a> —
-
-                <a class="underline"
-                   href="https://creativecommons.org/licenses/by/4.0/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    CC BY 4.0
-
-                </a>.
-
-                Textures, materials and adaptation by TUTTIFRUTTI.
-
-            </p>
-
-        </section>
-
-
-        <!-- =======================================
-             4. CATÁLOGO DE CAMISETAS
-             ======================================= -->
-
-        <section id="catalogo"
-                 class="bg-negro text-blanco px-4 md:px-10
-                        lg:px-16 py-16 md:py-24"
-                 aria-labelledby="titulo-catalogo">
-
-
-            <h2 id="titulo-catalogo"
-                class="merch-revelar font-titulo uppercase
-                       leading-[0.9]
-                       text-[clamp(3rem,8vw,7.5rem)]">
-
-                Wear your lineup.
-
-            </h2>
-
-
-            <p class="mt-5 mb-10 text-sm">
-
-                All three festival editions.
-                Available in black and white.
-
-            </p>
-
-
-            <div class="grid grid-cols-1 sm:grid-cols-2
-                        lg:grid-cols-3 gap-5">
-
-
-                <!-- CAMISETA DÍA 1 -->
-
-                <article class="merch-tarjeta merch-revelar
-                                flex flex-col">
-
-                    <button type="button"
-                            class="merch-producto w-full"
-                            data-producto="1"
-                            aria-label="Explorar camiseta del día 1">
-
-                        <span class="merch-miniatura block"
-                              data-miniatura="1"
-                              style="background-image: url('media/merch/TUTTIFRUTTI_camiseta_3D_V4_vistas.png');">
-
-                        </span>
-
-                    </button>
-
-
-                    <div class="flex flex-col flex-1 p-5">
-
-                        <h3 class="font-titulo text-3xl uppercase">
-
-                            Day 01 Tee
-
-                        </h3>
-
-                        <p class="text-xs leading-relaxed mt-3 mb-5">
-
-                            Becky G · ADÉLA · Gorillaz ·
-                            Calvin Harris · BTS
-
-                        </p>
-
-                        <div class="flex gap-3 mt-auto">
-
-                            <button class="merch-color"
-                                    data-producto-color="1"
-                                    data-variante="blanca"
-                                    aria-pressed="true"
-                                    aria-label="Day 1 blanca"
-                                    type="button">
-
-                                <span class="bg-blanco"></span>
-
-                            </button>
-
-                            <button class="merch-color"
-                                    data-producto-color="1"
-                                    data-variante="negra"
-                                    aria-pressed="false"
-                                    aria-label="Day 1 negra"
-                                    type="button">
-
-                                <span class="bg-negro"></span>
-
-                            </button>
-
-                        </div>
-
-                        <button class="boton mt-4"
-                                data-producto="1"
-                                type="button">
-
-                            Explore in 3D ↗
-
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <!-- CAMISETA DÍA 2 -->
-
-                <article class="merch-tarjeta merch-revelar
-                                flex flex-col">
-
-                    <button type="button"
-                            class="merch-producto w-full"
-                            data-producto="2"
-                            aria-label="Explorar camiseta del día 2">
-
-                        <span class="merch-miniatura block"
-                              data-miniatura="2"
-                              style="background-image: url('media/merch/TUTTIFRUTTI_camiseta_DIA2_FINAL_vistas.png');">
-
-                        </span>
-
-                    </button>
-
-                    <div class="flex flex-col flex-1 p-5">
-
-                        <h3 class="font-titulo text-3xl uppercase">
-
-                            Day 02 Tee
-
-                        </h3>
-
-                        <p class="text-xs leading-relaxed mt-3 mb-5">
-
-                            Karol G · Lisa · Tyla ·
-                            Twenty One Pilots · Bruno Mars
-
-                        </p>
-
-                        <div class="flex gap-3 mt-auto">
-
-                            <button class="merch-color"
-                                    data-producto-color="2"
-                                    data-variante="blanca"
-                                    aria-pressed="true"
-                                    aria-label="Day 2 blanca"
-                                    type="button">
-
-                                <span class="bg-blanco"></span>
-
-                            </button>
-
-                            <button class="merch-color"
-                                    data-producto-color="2"
-                                    data-variante="negra"
-                                    aria-pressed="false"
-                                    aria-label="Day 2 negra"
-                                    type="button">
-
-                                <span class="bg-negro"></span>
-
-                            </button>
-
-                        </div>
-
-                        <button class="boton mt-4"
-                                data-producto="2"
-                                type="button">
-
-                            Explore in 3D ↗
-
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <!-- CAMISETA DÍA 3 -->
-
-                <article class="merch-tarjeta merch-revelar
-                                flex flex-col">
-
-                    <button type="button"
-                            class="merch-producto w-full"
-                            data-producto="3"
-                            aria-label="Explorar camiseta del día 3">
-
-                        <span class="merch-miniatura block"
-                              data-miniatura="3"
-                              style="background-image: url('media/merch/TUTTIFRUTTI_camiseta_DIA3_FINAL_vistas.png');">
-
-                        </span>
-
-                    </button>
-
-                    <div class="flex flex-col flex-1 p-5">
-
-                        <h3 class="font-titulo text-3xl uppercase">
-
-                            Day 03 Tee
-
-                        </h3>
-
-                        <p class="text-xs leading-relaxed mt-3 mb-5">
-
-                            Harry Styles · Sabrina Carpenter ·
-                            Doja Cat · Dua Lipa · Pit Bull
-
-                        </p>
-
-                        <div class="flex gap-3 mt-auto">
-
-                            <button class="merch-color"
-                                    data-producto-color="3"
-                                    data-variante="blanca"
-                                    aria-pressed="true"
-                                    aria-label="Day 3 blanca"
-                                    type="button">
-
-                                <span class="bg-blanco"></span>
-
-                            </button>
-
-                            <button class="merch-color"
-                                    data-producto-color="3"
-                                    data-variante="negra"
-                                    aria-pressed="false"
-                                    aria-label="Day 3 negra"
-                                    type="button">
-
-                                <span class="bg-negro"></span>
-
-                            </button>
-
-                        </div>
-
-                        <button class="boton mt-4"
-                                data-producto="3"
-                                type="button">
-
-                            Explore in 3D ↗
-
-                        </button>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =======================================
-             5. CIERRE DE LA EXPERIENCIA
-             ======================================= -->
-
-        <section class="bg-lima px-5 py-20 md:py-32 text-center">
-
-            <h2 class="merch-revelar font-titulo uppercase
-                       leading-[0.9]
-                       text-[clamp(3rem,10vw,9rem)]">
-
-                Three days.<br>
-                One frequency.
-
-            </h2>
-
-            <a href="index.html#lineup"
-               class="boton merch-boton-oscuro mt-8">
-
-                Explore lineup &gt;
-
+          <li>
+            <a class="enlace-nav"
+               href="index.html#about">
+              About
             </a>
+          </li>
 
-        </section>
+          <li>
+            <a class="enlace-nav"
+               href="index.html#lineup">
+              Lineup
+            </a>
+          </li>
 
-    </main>
+          <li>
+            <a class="enlace-nav merch-nav-activo"
+               href="merch.html"
+               aria-current="page">
+              Merch
+            </a>
+          </li>
+
+        </ul>
 
 
-    <!-- =======================================
-         FOOTER ORIGINAL
-         ======================================= -->
+        <!-- TICKETS EN UNA SOLA LÍNEA -->
 
-    <footer class="footer">
+        <div class="flex justify-end">
 
-        <div class="flex flex-col gap-12
-                    lg:flex-row lg:items-start
-                    lg:justify-between">
+          <button type="button"
+                  class="boton merch-ticket-btn"
+                  disabled>
+
+            Tickets &gt;
+
+          </button>
+
+        </div>
+
+      </div>
 
 
-            <div class="flex flex-wrap items-end gap-6 md:gap-8">
+      <!-- MENÚ DESPLEGABLE MÓVIL -->
 
-                <h2 class="font-titulo uppercase leading-[0.9]
-                           text-[clamp(3rem,7.5vw,6.5rem)]">
+      <div id="menu-movil" class="menu-movil md:hidden">
 
-                    Don’t miss<br>your place
+        <ul class="font-titulo text-3xl uppercase">
 
-                </h2>
+          <li>
+            <a class="enlace-nav block py-2"
+               href="index.html#about">
+              About
+            </a>
+          </li>
 
-                <button class="boton mb-2"
-                        type="button"
-                        disabled>
+          <li>
+            <a class="enlace-nav block py-2"
+               href="index.html#lineup">
+              Lineup
+            </a>
+          </li>
 
-                    Tickets &gt;
+          <li>
+            <a class="enlace-nav block py-2"
+               href="merch.html">
+              Merch
+            </a>
+          </li>
 
-                </button>
+        </ul>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <main>
+
+
+    <!-- =====================================================
+         PORTADA
+         ===================================================== -->
+
+    <section class="merch-portada relative isolate overflow-hidden flex flex-col items-center justify-center px-4 py-12 md:px-8 lg:py-8 lg:min-h-[calc(100svh-5rem)]"
+             aria-labelledby="titulo-merch">
+
+      <h1 id="titulo-merch"
+          class="merch-titulo-portada relative z-10 text-center font-titulo uppercase leading-[0.86]">
+
+        <span class="merch-linea block">
+
+          SOUND GOOD.
+
+        </span>
+
+        <span class="merch-linea block">
+
+          LOOK BETTER.
+
+        </span>
+
+      </h1>
+
+
+      <!-- CAMISETAS DE LA PORTADA -->
+
+      <div class="merch-portada-camisetas relative grid grid-cols-2 items-center w-full max-w-[85rem] mx-auto">
+
+
+        <!-- CAMISETA BLANCA -->
+
+        <figure class="merch-portada-imagen merch-portada-blanca">
+
+          <img
+            src="media/merch/TUTTIFRUTTI_camiseta_DIA1_BLANCA_FRONTAL.webp"
+            alt="Camiseta Tuttifrutti blanca"
+            width="1000"
+            height="1000"
+            fetchpriority="high">
+
+        </figure>
+
+
+        <!-- CAMISETA NEGRA -->
+
+        <figure class="merch-portada-imagen merch-portada-negra">
+
+          <img
+            src="media/merch/TUTTIFRUTTI_camiseta_DIA1_NEGRA_FRONTAL.webp"
+            alt="Camiseta Tuttifrutti negra"
+            width="1000"
+            height="1000"
+            fetchpriority="high">
+
+        </figure>
+
+      </div>
+
+
+      <a href="#coleccion"
+         class="boton relative z-20 text-xl md:text-2xl">
+
+        Explore the collection &darr;
+
+      </a>
+
+    </section>
+
+
+    <!-- =====================================================
+         CINTA INFINITA
+         ===================================================== -->
+
+    <div class="cinta"
+         aria-label="Official festival merchandise">
+
+      <div class="cinta-pista">
+
+        <p class="cinta-grupo">
+
+          TUTTIFRUTTI · SOUND GOOD · LOOK BETTER · OFFICIAL MERCH ·
+          TUTTIFRUTTI · SOUND GOOD · LOOK BETTER · OFFICIAL MERCH ·&nbsp;
+
+        </p>
+
+        <p class="cinta-grupo" aria-hidden="true">
+
+          TUTTIFRUTTI · SOUND GOOD · LOOK BETTER · OFFICIAL MERCH ·
+          TUTTIFRUTTI · SOUND GOOD · LOOK BETTER · OFFICIAL MERCH ·&nbsp;
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         COLECCIÓN INTERACTIVA 3D
+         ===================================================== -->
+
+    <section id="coleccion"
+             class="px-4 py-16 md:px-10 md:py-24"
+             aria-labelledby="titulo-coleccion">
+
+      <div class="merch-revelar mb-8 md:mb-12">
+
+        <h2 id="titulo-coleccion"
+            class="font-titulo uppercase leading-none text-[clamp(3rem,9vw,9rem)]">
+
+          THE COLLECTION.
+
+        </h2>
+
+      </div>
+
+
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14">
+
+
+        <!-- =================================================
+             ESCAPARATE 3D
+             ================================================= -->
+
+        <div class="merch-escenario relative min-w-0 overflow-hidden">
+
+
+          <!-- SUPERFICIE EXCLUSIVA DEL MODELO 3D -->
+
+          <div class="merch-superficie relative min-h-[clamp(23rem,110vw,35rem)] lg:min-h-[max(42rem,80svh)]">
+
+
+            <!-- INDICADOR DE CARGA -->
+
+            <div id="merch-cargando"
+                 class="merch-cargando"
+                 role="status">
+
+              <span class="merch-spinner motion-reduce:animate-none"></span>
+
+              <span>Loading 3D model...</span>
 
             </div>
 
 
-            <div class="flex flex-col sm:flex-row
-                        gap-8 md:gap-14
-                        font-titulo uppercase text-lg md:text-xl">
+            <!-- MODEL VIEWER -->
 
-                <ul class="flex flex-col gap-4">
+            <model-viewer
+              id="visor-merch"
+              class="absolute inset-[5%] block w-[90%] h-[90%]"
 
-                    <li>
+              src="media/models/TUTTIFRUTTI_camiseta_DIA1_BLANCA.glb"
 
-                        <a class="enlace-footer"
-                           href="index.html">
+              alt="Modelo 3D de la camiseta Tuttifrutti del día 1"
 
-                            Home
+              camera-controls
+              touch-action="pan-y"
+              data-lenis-prevent
 
-                        </a>
+              disable-zoom
+              disable-pan
 
-                    </li>
+              tone-mapping="neutral"
+              shadow-intensity="0.8"
 
-                    <li>
+              camera-orbit="0deg 75deg 85%"
+              min-camera-orbit="auto auto 65%"
+              max-camera-orbit="auto auto 150%"
 
-                        <a class="enlace-footer"
-                           href="index.html#about">
+              field-of-view="30deg"
+              min-field-of-view="30deg"
+              max-field-of-view="30deg"
 
-                            About
+              auto-rotate-delay="0"
+              rotation-per-second="20deg"
 
-                        </a>
+              interaction-prompt="none"
 
-                    </li>
+              loading="lazy"
+              reveal="auto">
 
-                    <li>
+              <div slot="progress-bar"></div>
 
-                        <a class="enlace-footer"
-                           href="index.html#lineup">
+            </model-viewer>
 
-                            Lineup
+          </div>
 
-                        </a>
 
-                    </li>
+          <!--
+            CONTROLES INDEPENDIENTES DEL VISOR.
 
-                    <li>
+            En móvil están debajo del modelo.
+            En escritorio conservan la posición anterior.
+          -->
 
-                        <a class="enlace-footer"
-                           href="merch.html">
+          <div class="merch-controles-visor relative z-30 grid grid-cols-[1fr_1fr_1.5fr] gap-2 px-3 pb-5 pt-4 lg:absolute lg:bottom-6 lg:left-0 lg:right-0 lg:flex lg:justify-center lg:p-0">
 
-                            Merch
+            <button type="button"
+                    class="merch-control merch-vista activo"
+                    data-vista="frontal"
+                    aria-pressed="true"
+                    disabled>
 
-                        </a>
+              Front
 
-                    </li>
+            </button>
 
-                </ul>
 
-                <div class="flex flex-col gap-4">
+            <button type="button"
+                    class="merch-control merch-vista"
+                    data-vista="trasera"
+                    aria-pressed="false"
+                    disabled>
 
-                    <a class="enlace-footer break-all"
-                       href="mailto:hello@tuttifruttifest.com">
+              Back
 
-                        hello@tuttifruttifest.com
+            </button>
 
-                    </a>
 
-                </div>
+            <button type="button"
+                    id="merch-girar"
+                    class="merch-control motion-reduce:hidden"
+                    aria-pressed="false"
+                    disabled>
 
-            </div>
+              Rotate 360°
+
+            </button>
+
+          </div>
 
         </div>
 
 
-        <!-- BANDA TRICOLOR DEL FOOTER -->
+        <!-- =================================================
+             INFORMACIÓN DEL PRODUCTO
+             ================================================= -->
 
-        <div class="footer-banda" aria-hidden="true">
+        <div class="merch-informacion flex flex-col justify-center py-4 min-w-0">
 
-            <span class="bg-verde"></span>
-            <span class="bg-lima"></span>
-            <span class="bg-rojo"></span>
+          <h3 id="merch-nombre"
+              class="font-titulo uppercase leading-none text-[clamp(3rem,6vw,6.5rem)]">
 
-            <p class="footer-logo">
+            DAY 01 TEE
 
-                TUTTIFRUTTI
+          </h3>
+
+
+          <p id="merch-artistas"
+             class="mt-4 mb-8 text-sm md:text-base leading-relaxed">
+
+            Becky G · ADÉLA · Gorillaz · Calvin Harris · BTS
+
+          </p>
+
+
+          <!-- DÍA -->
+
+          <div class="merch-opciones">
+
+            <p class="merch-etiqueta">
+
+              Choose your edition
 
             </p>
 
+            <div class="grid grid-cols-3 gap-2">
+
+              <button type="button"
+                      class="merch-dia activo"
+                      data-dia="1"
+                      aria-pressed="true">
+
+                Day 01
+
+              </button>
+
+              <button type="button"
+                      class="merch-dia"
+                      data-dia="2"
+                      aria-pressed="false">
+
+                Day 02
+
+              </button>
+
+              <button type="button"
+                      class="merch-dia"
+                      data-dia="3"
+                      aria-pressed="false">
+
+                Day 03
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- COLORES -->
+
+          <div class="merch-opciones">
+
+            <p class="merch-etiqueta">
+
+              Colour:
+
+              <span id="merch-color-nombre">White</span>
+
+            </p>
+
+            <div class="flex gap-4">
+
+              <button type="button"
+                      class="merch-color merch-color-blanco activo"
+                      data-color="BLANCA"
+                      aria-label="White"
+                      aria-pressed="true">
+              </button>
+
+              <button type="button"
+                      class="merch-color merch-color-negro"
+                      data-color="NEGRA"
+                      aria-label="Black"
+                      aria-pressed="false">
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- TALLAS -->
+
+          <div class="merch-opciones">
+
+            <p class="merch-etiqueta">
+
+              Select size
+
+            </p>
+
+            <div class="grid grid-cols-5 gap-2">
+
+              <button type="button"
+                      class="merch-talla"
+                      data-talla="XS"
+                      aria-pressed="false">XS</button>
+
+              <button type="button"
+                      class="merch-talla"
+                      data-talla="S"
+                      aria-pressed="false">S</button>
+
+              <button type="button"
+                      class="merch-talla"
+                      data-talla="M"
+                      aria-pressed="false">M</button>
+
+              <button type="button"
+                      class="merch-talla"
+                      data-talla="L"
+                      aria-pressed="false">L</button>
+
+              <button type="button"
+                      class="merch-talla"
+                      data-talla="XL"
+                      aria-pressed="false">XL</button>
+
+            </div>
+
+          </div>
+
+
+          <!-- CESTA -->
+
+          <button type="button"
+                  id="merch-anadir"
+                  class="merch-anadir w-full mt-4">
+
+            Add to bag &gt;
+
+          </button>
+
+          <p id="merch-mensaje"
+             class="min-h-12 mt-3 text-sm"
+             role="status"
+             aria-live="polite">
+          </p>
+
+          <p class="merch-bolsa mt-2 text-sm">
+
+            Your bag:
+
+            <span id="merch-bolsa-total">0</span>
+
+            items
+
+          </p>
+
         </div>
 
-        <div class="pt-6 text-xs">
+      </div>
 
-            <p>TUTTIFRUTTI FESTIVAL 2027 ©</p>
+    </section>
+
+
+    <!-- =====================================================
+         CATÁLOGO DE CAMISETAS
+         ===================================================== -->
+
+    <section id="merch-catalogo"
+             class="border-t-2 border-negro px-4 py-16 md:px-10 md:py-24"
+             aria-labelledby="titulo-catalogo">
+
+      <h2 id="titulo-catalogo"
+          class="merch-revelar font-titulo uppercase leading-none text-[clamp(3rem,8vw,8rem)] mb-10 md:mb-16">
+
+        SHOP THE DROP.
+
+      </h2>
+
+
+      <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+
+
+        <!-- =================================================
+             CAMISETA DÍA 1
+             ================================================= -->
+
+        <article class="merch-producto merch-revelar"
+                 data-producto="1"
+                 data-variante="BLANCA">
+
+
+          <!-- CARRUSEL DE IMÁGENES -->
+
+          <div class="merch-miniatura" data-miniatura="1">
+
+            <div class="merch-pista-imagenes group relative flex overflow-x-auto snap-x snap-mandatory lg:block lg:overflow-hidden lg:snap-none"
+                 data-lenis-prevent-horizontal
+                 role="region"
+                 aria-label="Day 01 Tee, vistas frontal y trasera">
+
+              <!-- FRONTAL -->
+
+              <button type="button"
+                      class="merch-slide snap-start transition-opacity duration-300 motion-reduce:transition-none lg:group-hover:opacity-0 lg:group-focus-within:opacity-0"
+                      data-elegir="1"
+                      aria-label="Ver Day 01 Tee en 3D">
+
+                <img class="merch-frontal"
+                     src="media/merch/TUTTIFRUTTI_camiseta_DIA1_BLANCA_FRONTAL.webp"
+                     alt="Day 01 Tee, vista frontal"
+                     loading="lazy"
+                     draggable="false">
+
+              </button>
+
+
+              <!-- TRASERA -->
+
+              <button type="button"
+                      class="merch-slide snap-start transition-opacity duration-300 motion-reduce:transition-none lg:absolute lg:inset-0 lg:opacity-0 lg:pointer-events-none lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
+                      data-elegir="1"
+                      aria-label="Ver Day 01 Tee en 3D">
+
+                <img class="merch-trasera"
+                     src="media/merch/TUTTIFRUTTI_camiseta_DIA1_BLANCA_TRASERA.webp"
+                     alt="Day 01 Tee, vista trasera"
+                     loading="lazy"
+                     draggable="false">
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- PUNTOS DEL CARRUSEL MÓVIL -->
+
+          <div class="merch-indicadores flex justify-center items-center lg:hidden">
+
+            <button type="button"
+                    class="merch-punto activo"
+                    data-slide="0"
+                    aria-label="Mostrar parte frontal"
+                    aria-pressed="true">
+            </button>
+
+            <button type="button"
+                    class="merch-punto"
+                    data-slide="1"
+                    aria-label="Mostrar parte trasera"
+                    aria-pressed="false">
+            </button>
+
+          </div>
+
+
+          <div class="flex justify-between items-center gap-3 mt-4">
+
+            <h3 class="font-titulo uppercase text-3xl md:text-4xl">
+
+              Day 01 Tee
+
+            </h3>
+
+            <div class="flex gap-2">
+
+              <button type="button"
+                      class="merch-color merch-color-blanco merch-color-pequeno activo"
+                      data-producto-color="BLANCA"
+                      aria-label="Day 1 White"
+                      aria-pressed="true">
+              </button>
+
+              <button type="button"
+                      class="merch-color merch-color-negro merch-color-pequeno"
+                      data-producto-color="NEGRA"
+                      aria-label="Day 1 Black"
+                      aria-pressed="false">
+              </button>
+
+            </div>
+
+          </div>
+
+          <button type="button"
+                  class="merch-producto-boton"
+                  data-elegir="1">
+
+            Explore in 3D &gt;
+
+          </button>
+
+        </article>
+
+
+        <!-- =================================================
+             CAMISETA DÍA 2
+             ================================================= -->
+
+        <article class="merch-producto merch-revelar"
+                 data-producto="2"
+                 data-variante="BLANCA">
+
+
+          <div class="merch-miniatura" data-miniatura="2">
+
+            <div class="merch-pista-imagenes group relative flex overflow-x-auto snap-x snap-mandatory lg:block lg:overflow-hidden lg:snap-none"
+                 data-lenis-prevent-horizontal
+                 role="region"
+                 aria-label="Day 02 Tee, vistas frontal y trasera">
+
+              <!-- FRONTAL -->
+
+              <button type="button"
+                      class="merch-slide snap-start transition-opacity duration-300 motion-reduce:transition-none lg:group-hover:opacity-0 lg:group-focus-within:opacity-0"
+                      data-elegir="2"
+                      aria-label="Ver Day 02 Tee en 3D">
+
+                <img class="merch-frontal"
+                     src="media/merch/TUTTIFRUTTI_camiseta_DIA2_BLANCA_FRONTAL.webp"
+                     alt="Day 02 Tee, vista frontal"
+                     loading="lazy"
+                     draggable="false">
+
+              </button>
+
+
+              <!-- TRASERA -->
+
+              <button type="button"
+                      class="merch-slide snap-start transition-opacity duration-300 motion-reduce:transition-none lg:absolute lg:inset-0 lg:opacity-0 lg:pointer-events-none lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
+                      data-elegir="2"
+                      aria-label="Ver Day 02 Tee en 3D">
+
+                <img class="merch-trasera"
+                     src="media/merch/TUTTIFRUTTI_camiseta_DIA2_BLANCA_TRASERA.webp"
+                     alt="Day 02 Tee, vista trasera"
+                     loading="lazy"
+                     draggable="false">
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- PUNTOS DEL CARRUSEL -->
+
+          <div class="merch-indicadores flex justify-center items-center lg:hidden">
+
+            <button type="button"
+                    class="merch-punto activo"
+                    data-slide="0"
+                    aria-label="Mostrar parte frontal"
+                    aria-pressed="true">
+            </button>
+
+            <button type="button"
+                    class="merch-punto"
+                    data-slide="1"
+                    aria-label="Mostrar parte trasera"
+                    aria-pressed="false">
+            </button>
+
+          </div>
+
+
+          <div class="flex justify-between items-center gap-3 mt-4">
+
+            <h3 class="font-titulo uppercase text-3xl md:text-4xl">
+
+              Day 02 Tee
+
+            </h3>
+
+            <div class="flex gap-2">
+
+              <button type="button"
+                      class="merch-color merch-color-blanco merch-color-pequeno activo"
+                      data-producto-color="BLANCA"
+                      aria-label="Day 2 White"
+                      aria-pressed="true">
+              </button>
+
+              <button type="button"
+                      class="merch-color merch-color-negro merch-color-pequeno"
+                      data-producto-color="NEGRA"
+                      aria-label="Day 2 Black"
+                      aria-pressed="false">
+              </button>
+
+            </div>
+
+          </div>
+
+          <button type="button"
+                  class="merch-producto-boton"
+                  data-elegir="2">
+
+            Explore in 3D &gt;
+
+          </button>
+
+        </article>
+
+
+        <!-- =================================================
+             CAMISETA DÍA 3
+             ================================================= -->
+
+        <article class="merch-producto merch-revelar"
+                 data-producto="3"
+                 data-variante="BLANCA">
+
+
+          <div class="merch-miniatura" data-miniatura="3">
+
+            <div class="merch-pista-imagenes group relative flex overflow-x-auto snap-x snap-mandatory lg:block lg:overflow-hidden lg:snap-none"
+                 data-lenis-prevent-horizontal
+                 role="region"
+                 aria-label="Day 03 Tee, vistas frontal y trasera">
+
+              <!-- FRONTAL -->
+
+              <button type="button"
+                      class="merch-slide snap-start transition-opacity duration-300 motion-reduce:transition-none lg:group-hover:opacity-0 lg:group-focus-within:opacity-0"
+                      data-elegir="3"
+                      aria-label="Ver Day 03 Tee en 3D">
+
+                <img class="merch-frontal"
+                     src="media/merch/TUTTIFRUTTI_camiseta_DIA3_BLANCA_FRONTAL.webp"
+                     alt="Day 03 Tee, vista frontal"
+                     loading="lazy"
+                     draggable="false">
+
+              </button>
+
+
+              <!-- TRASERA -->
+
+              <button type="button"
+                      class="merch-slide snap-start transition-opacity duration-300 motion-reduce:transition-none lg:absolute lg:inset-0 lg:opacity-0 lg:pointer-events-none lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
+                      data-elegir="3"
+                      aria-label="Ver Day 03 Tee en 3D">
+
+                <img class="merch-trasera"
+                     src="media/merch/TUTTIFRUTTI_camiseta_DIA3_BLANCA_TRASERA.webp"
+                     alt="Day 03 Tee, vista trasera"
+                     loading="lazy"
+                     draggable="false">
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- PUNTOS DEL CARRUSEL -->
+
+          <div class="merch-indicadores flex justify-center items-center lg:hidden">
+
+            <button type="button"
+                    class="merch-punto activo"
+                    data-slide="0"
+                    aria-label="Mostrar parte frontal"
+                    aria-pressed="true">
+            </button>
+
+            <button type="button"
+                    class="merch-punto"
+                    data-slide="1"
+                    aria-label="Mostrar parte trasera"
+                    aria-pressed="false">
+            </button>
+
+          </div>
+
+
+          <div class="flex justify-between items-center gap-3 mt-4">
+
+            <h3 class="font-titulo uppercase text-3xl md:text-4xl">
+
+              Day 03 Tee
+
+            </h3>
+
+            <div class="flex gap-2">
+
+              <button type="button"
+                      class="merch-color merch-color-blanco merch-color-pequeno activo"
+                      data-producto-color="BLANCA"
+                      aria-label="Day 3 White"
+                      aria-pressed="true">
+              </button>
+
+              <button type="button"
+                      class="merch-color merch-color-negro merch-color-pequeno"
+                      data-producto-color="NEGRA"
+                      aria-label="Day 3 Black"
+                      aria-pressed="false">
+              </button>
+
+            </div>
+
+          </div>
+
+          <button type="button"
+                  class="merch-producto-boton"
+                  data-elegir="3">
+
+            Explore in 3D &gt;
+
+          </button>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+
+  <footer class="footer">
+
+    <div class="flex flex-col gap-12 lg:flex-row lg:justify-between">
+
+      <div class="flex flex-wrap items-end gap-6">
+
+        <h2 class="font-titulo uppercase leading-[0.9] text-[clamp(3rem,7.5vw,6.5rem)]">
+
+          Don't miss<br>your place
+
+        </h2>
+
+        <button class="boton merch-ticket-btn mb-2"
+                type="button"
+                disabled>
+
+          Tickets &gt;
+
+        </button>
+
+      </div>
+
+
+      <div class="flex flex-wrap gap-10 md:gap-14 font-titulo uppercase text-lg md:text-xl">
+
+        <ul class="flex flex-col gap-4">
+
+          <li>
+            <a class="enlace-footer" href="index.html">Home</a>
+          </li>
+
+          <li>
+            <a class="enlace-footer" href="index.html#about">About</a>
+          </li>
+
+          <li>
+            <a class="enlace-footer" href="index.html#lineup">Lineup</a>
+          </li>
+
+          <li>
+            <a class="enlace-footer" href="merch.html">Merch</a>
+          </li>
+
+        </ul>
+
+        <div class="flex flex-col gap-4">
+
+          <a class="enlace-footer"
+             href="mailto:hello@tuttifruttifest.com">
+
+            hello@tuttifruttifest.com
+
+          </a>
 
         </div>
 
-    </footer>
+      </div>
+
+    </div>
 
 
-    <!-- =======================================
-         LIBRERÍAS Y JAVASCRIPT GENERAL
-         ======================================= -->
+    <div class="footer-banda" aria-hidden="true">
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+      <span class="bg-verde"></span>
+      <span class="bg-lima"></span>
+      <span class="bg-rojo"></span>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+      <p class="footer-logo">TUTTIFRUTTI</p>
 
-    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+    </div>
 
-    <script src="js/main.js"></script>
+
+    <div class="flex flex-col gap-2 text-xs md:flex-row md:justify-between pt-6">
+
+      <p>TUTTIFRUTTI FESTIVAL 2027 ©</p>
+
+      <p>
+
+        3D base model:
+
+        <a class="underline"
+           href="https://sketchfab.com/3d-models/tshirt-5a21282b2e454d1696547148f617d3d0"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Tabbuso · Sketchfab
+
+        </a>
+
+        · CC BY 4.0 · Modified textures
+
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================================
+       LIBRERÍAS
+       ===================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+
+  <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+
+  <!-- JAVASCRIPT GENERAL -->
+
+  <script src="js/main.js"></script>
 
 </body>
 

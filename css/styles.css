@@ -557,510 +557,781 @@
 }
 
 
-
 /* =========================================================
-   TUTTIFRUTTI FESTIVAL
-   PÁGINA MERCH
+   TUTTIFRUTTI FESTIVAL · PÁGINA MERCH
    ========================================================= */
 
 @layer components {
 
 
-    /* -----------------------------------------------------
-       NAVEGACIÓN
-       ----------------------------------------------------- */
+  /* ---------------------------------------------------------
+     1. NAVEGACIÓN
+     --------------------------------------------------------- */
 
-    [data-merch-page] .enlace-nav[aria-current="page"] {
+  [data-merch-page] .merch-logo {
 
-        color: var(--color-rojo);
+    display: block;
 
-    }
+    min-width: 0;
 
-    [data-merch-page] .enlace-nav[aria-current="page"]::after {
+    font-family: var(--font-titulo);
 
-        transform: scaleX(1);
+    font-size: clamp(1.05rem, 5.2vw, 2rem);
 
-    }
+    font-weight: 400;
 
-    [data-merch-page] [hidden] {
+    line-height: 1;
 
-        display: none !important;
+    letter-spacing: -0.035em;
 
-    }
+    text-transform: uppercase;
 
-    [data-merch-page] button:disabled {
+    white-space: nowrap;
 
-        opacity: .5;
-        cursor: not-allowed;
+  }
 
-    }
 
+  [data-merch-page] .merch-nav-activo {
 
-    /* -----------------------------------------------------
-       PORTADA
-       ----------------------------------------------------- */
+    color: var(--color-rojo);
 
-    .merch-portada {
+  }
 
-        position: relative;
 
-        isolation: isolate;
+  /* Tickets no puede dividirse en dos líneas */
 
-    }
+  [data-merch-page] .merch-ticket-btn {
 
-    .merch-portada-imagen {
+    display: inline-flex;
 
-        transform-origin: center;
+    align-items: center;
+    justify-content: center;
 
-    }
+    flex-shrink: 0;
 
-    .merch-boton-oscuro {
+    padding: .75rem .65rem;
 
-        background: var(--color-negro);
+    font-family: var(--font-titulo);
 
-        color: var(--color-blanco);
+    font-size: clamp(.85rem, 3.8vw, 1.15rem);
 
-    }
+    line-height: 1;
 
-    .merch-boton-oscuro:hover,
-    .merch-boton-oscuro:focus-visible {
+    white-space: nowrap;
 
-        background: var(--color-rojo);
+  }
 
-        color: var(--color-blanco);
 
-    }
+  /* ---------------------------------------------------------
+     2. PORTADA
+     --------------------------------------------------------- */
 
+  [data-merch-page] .merch-portada {
 
-    /* -----------------------------------------------------
-       MINIATURAS DE CAMISETAS
+    background-color: var(--color-blanco);
 
-       Los PNG contienen seis vistas:
-       tres columnas y dos filas.
-       ----------------------------------------------------- */
+  }
 
-    .merch-miniatura {
 
-        aspect-ratio: 1 / 1;
+  [data-merch-page] .merch-titulo-portada {
 
-        background-color: #767676;
+    font-size: clamp(3rem, 11vw, 10rem);
 
-        background-repeat: no-repeat;
+    letter-spacing: -0.035em;
 
-        background-size: 300% 200%;
+  }
 
-        background-position: 0 0;
 
-    }
+  [data-merch-page] .merch-linea {
 
+    transform-origin: center;
 
-    /* Al pasar el ratón, muestra la parte posterior */
+  }
 
-    .merch-producto:hover .merch-miniatura,
-    .merch-producto:focus-visible .merch-miniatura {
 
-        background-position: 50% 0;
+  [data-merch-page] .merch-portada-camisetas {
 
-    }
+    margin-top: clamp(1rem, 2vw, 2rem);
 
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 
-    /* -----------------------------------------------------
-       SELECTOR DE DÍAS
-       ----------------------------------------------------- */
+    padding-block: clamp(.5rem, 3vw, 2rem);
 
-    .merch-dia {
+  }
 
-        padding: .8rem .25rem;
 
-        border: 2px solid var(--color-negro);
+  [data-merch-page] .merch-portada-imagen {
 
-        font-family: var(--font-titulo);
+    position: relative;
 
-        font-size: clamp(1.1rem, 3vw, 2rem);
+    width: min(112%, 42rem, 65svh);
 
-        text-transform: uppercase;
+    aspect-ratio: 1 / 1;
 
-        cursor: pointer;
+    justify-self: center;
 
-        transition:
-            background-color .25s,
-            color .25s;
+    transform-origin: center;
 
-    }
+    /* Las camisetas empiezan rectas */
 
-    .merch-dia:hover {
+    transform: rotate(0deg);
 
-        background-color: var(--color-lima);
+    will-change: transform;
 
-    }
+  }
 
-    .merch-dia[aria-pressed="true"] {
 
-        background-color: var(--color-negro);
+  [data-merch-page] .merch-portada-imagen img {
 
-        color: var(--color-blanco);
+    display: block;
 
-    }
+    width: 100%;
+    height: 100%;
 
+    object-fit: contain;
 
-    /* -----------------------------------------------------
-       ESCENARIO 3D
-       ----------------------------------------------------- */
+    filter: drop-shadow(0 1.2rem 1rem rgb(0 0 0 / 15%));
 
-    .merch-escenario {
+    pointer-events: none;
 
-        isolation: isolate;
+    user-select: none;
 
-        background: radial-gradient(
-            ellipse at center,
-            var(--color-blanco),
-            color-mix(
-                in srgb,
-                var(--color-blanco) 87%,
-                var(--color-negro)
-            )
-        );
+  }
 
-    }
 
-    #visor-merch {
+  /* ---------------------------------------------------------
+     3. ESCAPARATE 3D
+     --------------------------------------------------------- */
 
-        --poster-color: transparent;
+  [data-merch-page] #coleccion {
 
-        cursor: grab;
+    scroll-margin-top: 1rem;
 
-    }
+  }
 
-    #visor-merch:active {
 
-        cursor: grabbing;
+  [data-merch-page] .merch-escenario {
 
-    }
+    background-color: color-mix(
+      in srgb,
+      var(--color-blanco) 95%,
+      var(--color-negro)
+    );
 
+    isolation: isolate;
 
-    /* -----------------------------------------------------
-       INDICADOR DE INTERACTIVIDAD
-       ----------------------------------------------------- */
+  }
 
-    .merch-etiqueta {
 
-        display: flex;
+  /* Superficie exclusiva de Model Viewer */
 
-        align-items: center;
+  [data-merch-page] .merch-superficie {
 
-        gap: .5rem;
+    width: 100%;
 
-        padding: .5rem .85rem;
+    position: relative;
 
-        background: var(--color-negro);
+    overflow: hidden;
 
-        color: var(--color-blanco);
+  }
 
-        font-family: var(--font-titulo);
 
-        text-transform: uppercase;
+  /* Se conserva la reducción del tamaño al 90% */
 
-        font-size: .85rem;
+  [data-merch-page] #visor-merch {
 
-        pointer-events: none;
+    position: absolute;
 
-    }
+    top: 5%;
+    left: 5%;
 
-    .merch-punto {
+    width: 90%;
+    height: 90%;
 
-        width: .55rem;
-        height: .55rem;
+    background: transparent;
 
-        background: var(--color-lima);
+    cursor: grab;
 
-        border-radius: 50%;
+    --poster-color: transparent;
 
-        animation: merch-pulso 2s infinite;
+  }
 
-    }
 
+  [data-merch-page] #visor-merch:active {
 
-    /* -----------------------------------------------------
-       PANTALLA DE CARGA DEL MODELO 3D
-       ----------------------------------------------------- */
+    cursor: grabbing;
 
-    .merch-carga {
+  }
 
-        background: color-mix(
-            in srgb,
-            var(--color-blanco) 95%,
-            var(--color-negro)
-        );
 
-    }
+  /* ---------------------------------------------------------
+     4. CARGA DEL MODELO 3D
+     --------------------------------------------------------- */
 
-    .merch-spinner {
+  [data-merch-page] .merch-cargando {
 
-        width: 4.5rem;
-        height: 4.5rem;
+    position: absolute;
 
-        border: 8px solid var(--color-verde);
+    inset: 0;
 
-        border-right-color: var(--color-lima);
+    z-index: 20;
 
-        border-bottom-color: var(--color-rojo);
+    display: flex;
 
-        border-radius: 50%;
+    flex-direction: column;
 
-        animation: merch-cargando .9s linear infinite;
+    align-items: center;
+    justify-content: center;
 
-    }
+    gap: 1rem;
 
-    .merch-progreso {
+    padding: 1.5rem;
 
-        width: min(75%, 15rem);
-        height: .5rem;
+    background-color: color-mix(
+      in srgb,
+      var(--color-blanco) 95%,
+      var(--color-negro)
+    );
 
-        appearance: none;
+    font-family: var(--font-titulo);
 
-        border: 0;
+    font-size: 1rem;
 
-        background: var(--color-blanco);
+    text-align: center;
+    text-transform: uppercase;
 
-        accent-color: var(--color-verde);
+    pointer-events: none;
 
-    }
+    transition:
+      opacity .25s ease,
+      visibility .25s ease;
 
-    .merch-progreso::-webkit-progress-bar {
+  }
 
-        background: var(--color-blanco);
 
-    }
+  [data-merch-page] .merch-cargando.oculto {
 
-    .merch-progreso::-webkit-progress-value {
+    opacity: 0;
 
-        background: var(--color-verde);
+    visibility: hidden;
 
-    }
+  }
 
-    .merch-progreso::-moz-progress-bar {
 
-        background: var(--color-verde);
+  [data-merch-page] .merch-spinner {
 
-    }
+    width: 2rem;
+    height: 2rem;
 
+    border: 3px solid transparent;
 
-    /* -----------------------------------------------------
-       SELECTORES DE COLOR
-       ----------------------------------------------------- */
+    border-top-color: var(--color-verde);
 
-    .merch-color {
+    border-right-color: var(--color-lima);
 
-        display: grid;
+    border-radius: 50%;
 
-        place-items: center;
+    animation: merch-loading .7s linear infinite;
 
-        width: 2.75rem;
-        height: 2.75rem;
+  }
 
-        padding: .25rem;
 
-        border: 2px solid transparent;
+  [data-merch-page] .merch-cargando.error .merch-spinner {
 
-        border-radius: 50%;
+    display: none;
 
-        cursor: pointer;
+  }
 
-        transition:
-            transform .2s,
-            border-color .2s;
 
-    }
-
-    .merch-color span {
-
-        display: block;
-
-        width: 100%;
-        height: 100%;
-
-        border: 1px solid var(--color-negro);
-
-        border-radius: 50%;
-
-    }
-
-    .merch-color:hover {
-
-        transform: scale(1.1);
-
-    }
-
-    .merch-color[aria-pressed="true"] {
-
-        border-color: var(--color-verde);
-
-    }
-
-
-    /* -----------------------------------------------------
-       BOTONES DE VISTAS Y TALLAS
-       ----------------------------------------------------- */
-
-    .merch-vista,
-    .merch-talla {
-
-        border: 2px solid var(--color-negro);
-
-        padding: .65rem .25rem;
-
-        font-family: var(--font-titulo);
-
-        font-size: 1rem;
-
-        text-align: center;
-
-        text-transform: uppercase;
-
-        cursor: pointer;
-
-        transition:
-            background-color .2s,
-            color .2s;
-
-    }
-
-    .merch-vista:not(:disabled):hover,
-    .merch-talla:hover {
-
-        background: var(--color-lima);
-
-    }
-
-    .merch-vista[aria-pressed="true"],
-    .merch-talla[aria-pressed="true"] {
-
-        background: var(--color-negro);
-
-        color: var(--color-blanco);
-
-    }
-
-
-    /* -----------------------------------------------------
-       BOTÓN AÑADIR A LA BOLSA
-       ----------------------------------------------------- */
-
-    .merch-anadir {
-
-        padding: 1rem;
-
-        border: 2px solid var(--color-negro);
-
-        font-size: 1.35rem;
-
-        cursor: pointer;
-
-    }
-
-    #merch-mensaje {
-
-        color: var(--color-negro);
-
-    }
-
-
-    /* -----------------------------------------------------
-       TARJETAS DE CATÁLOGO
-       ----------------------------------------------------- */
-
-    .merch-tarjeta {
-
-        background: var(--color-blanco);
-
-        color: var(--color-negro);
-
-        overflow: hidden;
-
-        transition: transform .3s ease;
-
-    }
-
-    .merch-producto {
-
-        cursor: pointer;
-
-    }
-
-    .merch-tarjeta:hover {
-
-        transform: translateY(-5px);
-
-    }
-
-
-}
-
-
-/* =========================================================
-   ANIMACIONES CSS
-   ========================================================= */
-
-@keyframes merch-cargando {
+  @keyframes merch-loading {
 
     to {
 
-        transform: rotate(360deg);
+      transform: rotate(360deg);
 
     }
 
+  }
+
+
+  /* ---------------------------------------------------------
+     5. CONTROLES DEL MODELO 3D
+     --------------------------------------------------------- */
+
+  [data-merch-page] .merch-controles-visor {
+
+    width: 100%;
+
+  }
+
+
+  [data-merch-page] .merch-control {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    min-height: 2.75rem;
+
+    padding: .65rem .6rem;
+
+    border: 1px solid var(--color-negro);
+
+    font-family: var(--font-titulo);
+
+    font-size: clamp(.8rem, 3vw, 1.1rem);
+
+    line-height: 1;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    background-color: var(--color-blanco);
+
+    color: var(--color-negro);
+
+    cursor: pointer;
+
+    transition:
+      background-color .2s ease,
+      color .2s ease,
+      transform .2s ease;
+
+  }
+
+
+  [data-merch-page] .merch-control:hover:not(:disabled) {
+
+    background-color: var(--color-lima);
+
+    transform: translateY(-2px);
+
+  }
+
+
+  [data-merch-page] .merch-control.activo {
+
+    background-color: var(--color-negro);
+
+    color: var(--color-blanco);
+
+  }
+
+
+  [data-merch-page] .merch-control:disabled {
+
+    opacity: .4;
+
+    cursor: not-allowed;
+
+  }
+
+
+  /* ---------------------------------------------------------
+     6. INFORMACIÓN Y SELECTORES
+     --------------------------------------------------------- */
+
+  [data-merch-page] .merch-opciones {
+
+    padding: 1.5rem 0;
+
+    border-top: 1px solid color-mix(
+      in srgb,
+      var(--color-negro) 25%,
+      transparent
+    );
+
+  }
+
+
+  [data-merch-page] .merch-etiqueta {
+
+    margin-bottom: 1rem;
+
+    font-family: var(--font-titulo);
+
+    font-size: 1.1rem;
+
+    text-transform: uppercase;
+
+  }
+
+
+  [data-merch-page] #merch-color-nombre {
+
+    font-family: var(--font-texto);
+
+    font-size: .85rem;
+
+  }
+
+
+  /* DÍAS Y TALLAS */
+
+  [data-merch-page] .merch-dia,
+  [data-merch-page] .merch-talla {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    min-height: 3.2rem;
+
+    padding: .55rem .25rem;
+
+    border: 1px solid var(--color-negro);
+
+    font-family: var(--font-titulo);
+
+    font-size: clamp(.9rem, 2vw, 1.1rem);
+
+    text-transform: uppercase;
+
+    background-color: var(--color-blanco);
+
+    cursor: pointer;
+
+    transition:
+      background-color .2s ease,
+      color .2s ease;
+
+  }
+
+
+  [data-merch-page] .merch-dia:hover,
+  [data-merch-page] .merch-talla:hover {
+
+    background-color: var(--color-lima);
+
+    color: var(--color-negro);
+
+  }
+
+
+  [data-merch-page] .merch-dia.activo,
+  [data-merch-page] .merch-talla.activo {
+
+    background-color: var(--color-negro);
+
+    color: var(--color-blanco);
+
+  }
+
+
+  /* COLORES */
+
+  [data-merch-page] .merch-color {
+
+    display: inline-block;
+
+    width: 2.6rem;
+    height: 2.6rem;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--color-negro);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition:
+      transform .2s ease,
+      outline-color .2s ease;
+
+  }
+
+
+  [data-merch-page] .merch-color:hover {
+
+    transform: scale(1.08);
+
+  }
+
+
+  [data-merch-page] .merch-color-blanco {
+
+    background-color: var(--color-blanco);
+
+  }
+
+
+  [data-merch-page] .merch-color-negro {
+
+    background-color: var(--color-negro);
+
+  }
+
+
+  [data-merch-page] .merch-color.activo {
+
+    outline: 2px solid var(--color-verde);
+
+    outline-offset: 4px;
+
+  }
+
+
+  [data-merch-page] .merch-color-pequeno {
+
+    width: 1.45rem;
+    height: 1.45rem;
+
+  }
+
+
+  /* ---------------------------------------------------------
+     7. BOTÓN DE COMPRA
+     --------------------------------------------------------- */
+
+  [data-merch-page] .merch-anadir {
+
+    display: block;
+
+    padding: 1.3rem 1rem;
+
+    border: 2px solid var(--color-negro);
+
+    background-color: var(--color-lima);
+
+    color: var(--color-negro);
+
+    font-family: var(--font-titulo);
+
+    font-size: clamp(1.5rem, 3vw, 2rem);
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+      background-color .25s ease,
+      color .25s ease;
+
+  }
+
+
+  [data-merch-page] .merch-anadir:hover {
+
+    background-color: var(--color-negro);
+
+    color: var(--color-lima);
+
+  }
+
+
+  [data-merch-page] #merch-mensaje {
+
+    color: var(--color-negro);
+
+  }
+
+
+  [data-merch-page] #merch-mensaje.error {
+
+    color: var(--color-rojo);
+
+  }
+
+
+  /* ---------------------------------------------------------
+     8. CATÁLOGO DE CAMISETAS
+     --------------------------------------------------------- */
+
+  [data-merch-page] .merch-producto {
+
+    min-width: 0;
+
+  }
+
+
+  [data-merch-page] .merch-miniatura {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    background-color: color-mix(
+      in srgb,
+      var(--color-blanco) 95%,
+      var(--color-negro)
+    );
+
+  }
+
+
+  /* ---------------------------------------------------------
+     9. CARRUSEL HORIZONTAL
+     --------------------------------------------------------- */
+
+  [data-merch-page] .merch-pista-imagenes {
+
+    width: 100%;
+
+    height: 100%;
+
+    scrollbar-width: none;
+
+    overscroll-behavior-x: contain;
+
+  }
+
+
+  /* Ocultar barra de desplazamiento en Safari y Chrome */
+
+  [data-merch-page] .merch-pista-imagenes::-webkit-scrollbar {
+
+    display: none;
+
+  }
+
+
+  /* Cada imagen ocupa todo el ancho del carrusel */
+
+  [data-merch-page] .merch-slide {
+
+    position: relative;
+
+    display: block;
+
+    flex: 0 0 100%;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    scroll-snap-align: start;
+
+    scroll-snap-stop: always;
+
+    cursor: pointer;
+
+    user-select: none;
+
+  }
+
+
+  [data-merch-page] .merch-slide img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    user-select: none;
+
+  }
+
+
+/* ---------------------------------------------------------
+   10. PUNTOS INDICADORES DEL CARRUSEL
+   --------------------------------------------------------- */
+
+[data-merch-page] .merch-indicadores {
+  margin-top: .25rem;
+  gap: 0;
 }
 
+[data-merch-page] .merch-punto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-@keyframes merch-pulso {
+  width: 20px;
+  height: 32px;
 
-    0%, 100% {
+  border: 0;
+  background-color: transparent;
 
-        opacity: 1;
-
-    }
-
-    50% {
-
-        opacity: .35;
-
-    }
-
+  cursor: pointer;
 }
 
+[data-merch-page] .merch-punto::after {
+  content: "";
+  display: block;
 
-/* =========================================================
-   ACCESIBILIDAD: MOVIMIENTO REDUCIDO
-   ========================================================= */
+  width: 11px;
+  height: 11px;
 
-@layer components {
+  border-radius: 50%;
+  background-color: #B5B5B5;
 
-    @media (prefers-reduced-motion: reduce) {
+  transition: background-color .2s ease;
+}
 
-        [data-merch-page] .merch-spinner,
-        [data-merch-page] .merch-punto {
+/* PUNTO ACTIVO */
 
-            animation: none;
+[data-merch-page] .merch-punto.activo::after {
+  background-color: var(--color-verde);
+}
 
-        }
+  /* ---------------------------------------------------------
+     11. BOTÓN DE CATÁLOGO
+     --------------------------------------------------------- */
 
-        [data-merch-page] .merch-tarjeta,
-        [data-merch-page] .merch-dia,
-        [data-merch-page] .merch-color,
-        [data-merch-page] .merch-vista,
-        [data-merch-page] .merch-talla {
+  [data-merch-page] .merch-producto-boton {
 
-            transition: none;
+    display: block;
 
-        }
+    width: 100%;
 
-        [data-merch-page] .merch-tarjeta:hover,
-        [data-merch-page] .merch-color:hover {
+    margin-top: 1rem;
 
-            transform: none;
+    padding: .8rem 0;
 
-        }
+    border-top: 1px solid var(--color-negro);
 
-    }
+    border-bottom: 1px solid var(--color-negro);
+
+    font-family: var(--font-titulo);
+
+    font-size: 1.2rem;
+
+    text-align: left;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+      background-color .25s ease,
+      padding .25s ease;
+
+  }
+
+
+  [data-merch-page] .merch-producto-boton:hover {
+
+    background-color: var(--color-lima);
+
+    padding-left: .75rem;
+
+  }
+
+
+  /* ---------------------------------------------------------
+     12. ANIMACIONES
+     --------------------------------------------------------- */
+
+  [data-merch-page] .merch-revelar {
+
+    will-change: transform, opacity;
+
+  }
 
 }
