@@ -792,7 +792,7 @@ if (document.querySelector("[data-merch-page]")) {
 
     const distancia = pantallaGrande.matches
 
-      ? "85%"
+      ? "100%"
 
       : "92%";
 
