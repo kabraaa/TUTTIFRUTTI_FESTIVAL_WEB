@@ -2029,7 +2029,7 @@ const playlists = [
         iframe.dataset.track = song[2];
 
         iframe.setAttribute('width', '100%');
-        iframe.setAttribute('height', '152');
+        iframe.setAttribute('height', '80');
         iframe.setAttribute('frameborder', '0');
         iframe.setAttribute('allowfullscreen', '');
 
@@ -2074,7 +2074,7 @@ const playlists = [
                 const options = {
 
                     width: '100%',
-                    height: 152,
+                    height: 80,
 
                     uri: `spotify:track:${selectedTrack[2]}`
 
@@ -2891,31 +2891,82 @@ const playlists = [
     }
 
 
-    /* =====================================================
-       9.11. INICIALIZACIÓN
-       ===================================================== */
+    
+/* =====================================================
+   9.11. RELOJ DEL TELÉFONO
+   Hora local del dispositivo del visitante.
+   ===================================================== */
 
-    filters.forEach(button => {
+const phoneClock = stage.querySelector(
+    '.phone-status > span:first-child'
+);
 
-        button.addEventListener('click', () => {
+function updatePhoneClock() {
 
-            setDay(button.dataset.playlistDay);
+    if (!phoneClock) return;
 
-        });
+    const now = new Date();
+
+    const hours = String(
+        now.getHours()
+    ).padStart(2, '0');
+
+    const minutes = String(
+        now.getMinutes()
+    ).padStart(2, '0');
+
+    phoneClock.textContent = `${hours}:${minutes}`;
+
+}
+
+if (phoneClock) {
+
+    // Mostrar la hora inmediatamente.
+    updatePhoneClock();
+
+    // Actualizar el reloj cada segundo.
+    setInterval(updatePhoneClock, 1000);
+
+    // Actualizar al volver a la pestaña.
+    document.addEventListener(
+        'visibilitychange',
+        updatePhoneClock
+    );
+
+    window.addEventListener(
+        'pageshow',
+        updatePhoneClock
+    );
+
+}
+
+
+/* =====================================================
+   9.12. INICIALIZACIÓN
+   ===================================================== */
+
+filters.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        setDay(button.dataset.playlistDay);
 
     });
 
-    setDay('all');
+});
 
-    updateSelection();
+setDay('all');
 
-    initSpotify();
+updateSelection();
 
-    initShader();
+initSpotify();
 
-    desktopShader.addEventListener?.(
-        'change',
-        initShader
-    );
+initShader();
+
+desktopShader.addEventListener?.(
+    'change',
+    initShader
+);
 
 })();
+

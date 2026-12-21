@@ -1998,19 +1998,20 @@
 }
 
 
-/* ---------- SPOTIFY: ESPACIO FIJO ---------- */
+
+/* ---------- SPOTIFY: REPRODUCTOR COMPACTO ---------- */
 
 #playlist .phone-player {
     position: relative;
 
-    flex: 0 0 238px;
+    flex: 0 0 166px;
 
     width: 100%;
     min-width: 0;
 
-    height: 238px;
-    min-height: 238px;
-    max-height: 238px;
+    height: 166px;
+    min-height: 166px;
+    max-height: 166px;
 
     padding: 7px 8px 5px;
 
@@ -2024,11 +2025,11 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 10px;
+    padding: 8px;
 
     width: 100%;
-    height: 152px;
-    min-height: 152px;
+    height: 80px;
+    min-height: 80px;
 }
 
 #playlist .phone-player-icon {
@@ -2059,7 +2060,7 @@
 }
 
 
-/* Dimensiones oficiales del reproductor compacto */
+/* Reproductor compacto de Spotify */
 
 #playlist .phone-embed {
     display: block;
@@ -2067,9 +2068,9 @@
     width: 100%;
     min-width: 0;
 
-    height: 152px;
-    min-height: 152px;
-    max-height: 152px;
+    height: 80px;
+    min-height: 80px;
+    max-height: 80px;
 
     overflow: hidden;
     border-radius: 10px;
@@ -2080,7 +2081,7 @@
 
     width: 100% !important;
     max-width: 100% !important;
-    height: 152px !important;
+    height: 80px !important;
 
     border: 0;
     border-radius: 10px;
