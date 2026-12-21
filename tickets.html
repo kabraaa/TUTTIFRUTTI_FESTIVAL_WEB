@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuttifrutti Festival 2027</title>
+    <meta name="description" content="Tuttifrutti Festival: three days, different worlds, one frequency.">
+
+    <!-- Marca que hay JavaScript (para el telón y evitar parpadeos) -->
+    <script>document.documentElement.classList.add("js");</script>
+
+    <!-- Tipografías: Anton + Poppins Medium (+ 3 similares para el título que cambia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Asimovian&family=Bebas+Neue&family=Felipa&family=Imperial+Script&family=League+Gothic&family=New+Rocker&family=Poppins:wght@500&family=Zen+Dots&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v4 (Play CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme static {
+        /* Solo los 5 colores del sistema de diseño */
+        --color-*: initial;
+        --color-negro: #000000;
+        --color-blanco: #ffffff;
+        --color-lima: #AAEE39;
+        --color-verde: #3DCC3D;
+        --color-rojo: #E6170F;
+
+        --font-titulo: "Anton", sans-serif;
+        --font-texto: "Poppins", sans-serif;
+      }
+    </style>
+
+    <!-- CSS de Lenis, antes del tuyo -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+    <!-- Tu hoja de estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-blanco font-texto text-negro antialiased leading-relaxed">
+
+  <!-- Estela del ratón -->
+  <canvas id="estela" class="estela" aria-hidden="true"></canvas>
+
+  <header class="cabecera">
+      <div class="h-2.5 bg-rojo"></div>
+      <nav class="border-b-2 border-rojo px-5 md:px-10" aria-label="Navegación principal">
+        <div class="flex items-center justify-between py-3 md:grid md:grid-cols-3">
+          <!-- Botón menú (móvil) -->
+          <button id="boton-menu" class="boton-menu md:hidden" type="button"
+                  aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+          </button>
+          <span class="hidden md:block" aria-hidden="true"></span>
+
+          <!-- Enlaces (escritorio) -->
+          <ul class="hidden md:flex justify-center gap-12 font-titulo text-lg uppercase">
+            <li><a class="enlace-nav" href="#index">About</a></li>
+            <li><a class="enlace-nav" href="#lineup">Lineup</a></li>
+            <li><a class="enlace-nav" href="#merch">Merch</a></li>
+          </ul>
+
+          <div class="flex justify-end">
+            <!-- ENLACE: entradas -->
+            <a class="boton" href="tickets.html">Tickets &gt;</a>
+          </div>
+        </div>
+
+        <!-- Menú desplegable (móvil) -->
+        <div id="menu-movil" class="menu-movil md:hidden">
+          <ul class="font-titulo text-3xl uppercase">
+            <li><a class="enlace-nav block py-2" href="#about">About</a></li>
+            <li><a class="enlace-nav block py-2" href="#lineup">Lineup</a></li>
+            <li><a class="enlace-nav block py-2" href="#merch">Merch</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ===================== PORTADA ===================== -->
+      <section id="inicio" class="px-4 md:px-8 pt-10 md:pt-14 pb-12 text-center" aria-labelledby="titulo-festival">
+        
+        <h1 id="titulo-festival" class="titulo-hero-wrap">
+          <span class="titulo-hero fuente-titulo">TICKETS</span>
+        </h1>
+
+        <p class="font-titulo uppercase text-base md:text-4xl mt-6 md:mt-15">The countdown is on, we'll save you a spot.</p>
+
+        <p class="font-texto uppercase text-base md:text-s mt-6 md:mt-2">
+          Three stages ·  Endless energy ·  One unforgettable weekend
+        </p>
+
+        <div class="cuenta mt-10 md:mt-16" role="timer" aria-label="Cuenta atrás para el festival">
+          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="dias">98</span><span class="cuenta-label">Days</span></div>
+          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="horas">19</span><span class="cuenta-label">Hours</span></div>
+          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="minutos">04</span><span class="cuenta-label">Minutes</span></div>
+          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="segundos">29</span><span class="cuenta-label">Seconds</span></div>
+        </div>
+      </section>
+
+      <!-- ===================== CINTA INFINITA ===================== -->
+      <div class="cinta" role="marquee" aria-label="The noise, just sound, three days, four stages, feel the vibe">
+        <div class="cinta-pista">
+          <p class="cinta-grupo">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
+          <p class="cinta-grupo" aria-hidden="true">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
+        </div>
+      </div>
+
+      <!-- ============ ENTRADAS ============ -->
+  <main id="entradas" class="mx-auto grid max-w-6xl items-start gap-10 px-6 pb-24 pt-4 lg:grid-cols-[1fr_360px]">
+
+    <section aria-labelledby="tickets-title">
+      <div>
+        <p class="mb-2 mt-10 text-base font-texto uppercase text-negro">tickets</p>
+        <h2 id="tickets-title" class="font-titulo text-5xl uppercase leading-none tracking-wide sm:text-6xl">Get your tickets</h2>
+        <p class="mb-7 mt-3 text-muted">Up to 8 tickets per ticket type. All prices include VAT.</p>
+      </div>
+  
+  </main>
+
+  
+  
+
+
+
+
+
+
+
+
+
+       <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
+        <div class="flex flex-wrap items-end gap-6 md:gap-8">
+          <h2 class="font-titulo uppercase leading-[0.9] text-[clamp(3rem,7.5vw,6.5rem)]">Don’t miss<br>your place</h2>
+          <!-- ENLACE -->
+          <a class="boton mb-2" href="#">Tickets &gt;</a>
+        </div>
+
+        <div class="flex gap-10 md:gap-14 font-titulo uppercase text-lg md:text-xl">
+          <ul class="flex flex-col gap-4">
+            <li><a class="enlace-footer" href="#about">About</a></li>
+            <li><a class="enlace-footer" href="#lineup">Lineup</a></li>
+            <li><a class="enlace-footer" href="index.html">Merch</a></li>
+            <!-- ENLACE -->
+            <li><a class="enlace-footer" href="#">Info</a></li>
+          </ul>
+          <div class="flex flex-col gap-4">
+            <!-- ENLACE: email -->
+            <a class="enlace-footer" href="mailto:hello@tuttifruttifest.com">hello@tuttifruttifest.com</a>
+            <p class="enlace-footer self-start">Social media</p>
+            <ul class="flex gap-3">
+              <!-- ENLACES: redes -->
+              <li>
+                <a class="red-social" href="#" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="red-social" href="#" aria-label="TikTok">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M13 6.5v8.2a2.6 2.6 0 1 1-2.6-2.6"/><path d="M13 6.5c.4 1.7 1.7 3 3.5 3.2"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banda tricolor con el logo -->
+      <div class="footer-banda" aria-hidden="true">
+        <span class="bg-verde"></span><span class="bg-lima"></span><span class="bg-rojo"></span>
+        <p class="footer-logo">TUTTIFRUTTI</p>
+      </div>
+
+      <div class="flex flex-col gap-2 text-xs md:flex-row md:justify-between pt-6">
+        <!-- ENLACES legales -->
+        <a class="enlace-legal" href="#">Política de privacidad</a>
+        <a class="enlace-legal" href="#">Cookies</a>
+        <p>TUTTIFRUTTI FESTIVAL 2026 ©</p>
+      </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -349,3 +349,4 @@ if (canvas && !reducirMovimiento && window.matchMedia("(pointer: fine)").matches
   }
   requestAnimationFrame(dibujarEstela);
 }
+
