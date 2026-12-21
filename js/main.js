@@ -1722,3 +1722,1200 @@ if (document.querySelector("[data-merch-page]")) {
   });
 
 }
+
+
+/* =========================================================
+   9. HOME · FIND YOUR PLAYLIST
+   Spotify iFrame API + Playlist + Shader WebGL
+   ========================================================= */
+
+(() => {
+
+    const stage = document.querySelector('[data-playlist-stage]');
+
+    if (!stage) return;
+
+
+   
+/* =====================================================
+   9.1. CANCIONES DEL FESTIVAL
+   ===================================================== */
+
+const playlists = [
+
+    {
+        day: '1',
+        date: 'FRIDAY · 26 MARCH',
+        title: 'Day 01',
+        color: [170, 238, 57],
+
+        artists: [
+            'Becky G',
+            'ADÉLA',
+            'Gorillaz',
+            'Calvin Harris',
+            'BTS'
+        ],
+
+        songs: [
+            ['Shower', 'Becky G', '3DmW6y7wTEYHJZlLo1r6XJ'],
+            ["Can't Stop Dancin'", 'Becky G', '5NetSTs4dgiR6GLrZOQcwJ'],
+
+            ["Ain't In LA", 'ADÉLA', '02HyFYmpzt02VJ8k0CqxKj'],
+            ['Nicole Kidman', 'ADÉLA', '70cHKK8bHAfJrOGVnfRG9J'],
+
+            ['Feel Good Inc.', 'Gorillaz', '79N7kFK6aDK3IhPQwBWcDO'],
+            ['Clint Eastwood', 'Gorillaz', '2WaRNBcDda9Km3mOJDnk3P'],
+
+            ['Summer', 'Calvin Harris', '0lqhMKjlzihcdA9LRt17xR'],
+            ['Feel So Close (Radio Edit)', 'Calvin Harris', '1j2D7VDmQGZrwUwr3HjvIW'],
+
+            ['IDOL', 'BTS', '2YNr0DZEdeEiuIAYEQSJUp'],
+            ['Dynamite', 'BTS', '5QDLhrAOJJdNAmCTJ8xMyW']
+        ]
+    },
+
+    {
+        day: '2',
+        date: 'SATURDAY · 27 MARCH',
+        title: 'Day 02',
+        color: [230, 23, 15],
+
+        artists: [
+            'KAROL G',
+            'LISA',
+            'Tyla',
+            'Twenty One Pilots',
+            'Bruno Mars'
+        ],
+
+        songs: [
+            ['PROVENZA', 'KAROL G', '59oIcituBMC5qNjiF8db4Q'],
+            ['TQG', 'KAROL G · Shakira', '4CWPU0xd2eLB5LHYzwEkFk'],
+
+            ['MONEY', 'LISA', '7hU3IHwjX150XLoTVmjD0q'],
+            ['SaWaDiKa', 'LISA', '1VWiDyYTrqQhhmnWANWkFa'],
+
+            ['Water', 'Tyla', '7GCWRttwjX6vlMLlQesNd9'],
+            ['PUSH 2 START', 'Tyla', '6XODwIPXQmVJS1tRabXDiS'],
+
+            ['Stressed Out', 'Twenty One Pilots', '18fBaleXDx2WiKnpPWuOqv'],
+            ['Ride', 'Twenty One Pilots', '6o2o4eg5Ap61hVnZIu2SWS'],
+
+            ['24K Magic', 'Bruno Mars', '6b8Be6ljOzmkOmFslEb23P'],
+            ['Locked Out of Heaven', 'Bruno Mars', '0rJSeK3nJfvPLybSI7VFaQ']
+        ]
+    },
+
+    {
+        day: '3',
+        date: 'SUNDAY · 28 MARCH',
+        title: 'Day 03',
+        color: [61, 204, 61],
+
+        artists: [
+            'Harry Styles',
+            'Sabrina Carpenter',
+            'Doja Cat',
+            'Dua Lipa',
+            'Pitbull'
+        ],
+
+        songs: [
+            ['As It Was', 'Harry Styles', '4Dvkj6JhhA12EX05fT7y2e'],
+            ['Watermelon Sugar', 'Harry Styles', '1e9oZCCiX42nJl0AcqriVo'],
+
+            ['Espresso', 'Sabrina Carpenter', '4Rb95OxMhBXRnCiFC843OR'],
+            ['Please Please Please', 'Sabrina Carpenter', '0lBwoEOqZNwm07Pd8Hwj3L'],
+
+            ['Say So', 'Doja Cat', '3Dv1eDb0MEgF93GpLXlucZ'],
+            ['Paint The Town Red', 'Doja Cat', '7DlZH8EiVDgQXNoj3dnyZC'],
+
+            ['Physical', 'Dua Lipa', '5UncbfPKpWlxsWWyhmM87l'],
+            ['Levitating', 'Dua Lipa', '39LLxExYz6ewLAcYrzQQyP'],
+
+            ['Fireball', 'Pitbull · John Ryan', '49eplIHvgCLY8HAgcaWrUb'],
+            ['Timber', 'Pitbull · Kesha', '6PPHlaDp3notMiyPcYN90n']
+        ]
+    }
+
+];
+
+    /* =====================================================
+       9.2. ELEMENTOS DEL TELÉFONO
+       ===================================================== */
+
+    const all = {
+        day: 'all',
+        date: '26 — 28 MARCH',
+        title: 'Festival selection',
+        color: [170, 238, 57],
+
+        songs: playlists.flatMap(playlist => playlist.songs),
+        artists: playlists.flatMap(playlist => playlist.artists)
+    };
+
+    const groups = new Map(
+        [all, ...playlists].map(playlist => [
+            playlist.day,
+            playlist
+        ])
+    );
+
+    const trackList = stage.querySelector('[data-playlist-tracks]');
+
+    const scrollList = stage.querySelector('[data-playlist-scroll]');
+
+    const filters = [
+        ...stage.querySelectorAll('[data-playlist-day]')
+    ];
+
+    const player = stage.querySelector('[data-spotify-player]');
+
+    const placeholder = stage.querySelector('[data-player-placeholder]');
+
+    const spotifyLink = stage.querySelector('[data-spotify-link]');
+
+    const playerStatus = stage.querySelector('[data-player-status]');
+
+    if (!trackList || !scrollList || !player || !spotifyLink) {
+        return;
+    }
+
+    let playerNotice = stage.querySelector(
+        '[data-player-notice], .phone-player-notice'
+    );
+
+    if (!playerNotice) {
+
+        playerNotice = document.createElement('p');
+
+        playerNotice.className = 'phone-player-notice';
+
+        spotifyLink.insertAdjacentElement(
+            'afterend',
+            playerNotice
+        );
+
+    }
+
+    playerNotice.classList.add('phone-player-notice');
+
+    playerNotice.hidden = false;
+
+    scrollList.setAttribute('data-lenis-prevent', '');
+
+    player.setAttribute('data-lenis-prevent', '');
+
+
+    /* =====================================================
+       9.3. ESTADO DEL REPRODUCTOR
+       ===================================================== */
+
+    let selectedTrack = all.songs[0];
+
+    let spotifyController = null;
+
+    let playerMode = 'loading';
+
+    let fallbackTimer = 0;
+
+    let shadeTarget = all.color.map(value => value / 255);
+
+    let drawStaticShader = null;
+
+
+    function updateText(selector, value) {
+
+        const element = stage.querySelector(selector);
+
+        if (element) {
+            element.textContent = value;
+        }
+
+    }
+
+
+    function updateSelection() {
+
+        trackList
+            .querySelectorAll('[data-track-id]')
+            .forEach(button => {
+
+                button.setAttribute(
+                    'aria-pressed',
+                    String(
+                        button.dataset.trackId === selectedTrack[2]
+                    )
+                );
+
+            });
+
+        spotifyLink.href =
+            `https://open.spotify.com/track/${selectedTrack[2]}`;
+
+        spotifyLink.hidden = false;
+
+        if (playerStatus) {
+
+            playerStatus.textContent =
+                `Selected: ${selectedTrack[0]} — ${selectedTrack[1]}`;
+
+        }
+
+    }
+
+
+    function showPlayer() {
+
+        if (placeholder) {
+            placeholder.hidden = true;
+        }
+
+        player.hidden = false;
+
+        updateSelection();
+
+        playerNotice.textContent =
+            'Tap play in Spotify if playback does not start.';
+
+    }
+
+
+    /* =====================================================
+       9.4. REPRODUCTOR ALTERNATIVO
+       Si falla la API, utiliza el iframe oficial.
+       ===================================================== */
+
+    function directEmbed(song) {
+
+        clearTimeout(fallbackTimer);
+
+        playerMode = 'direct';
+
+        const previousController = spotifyController;
+
+        spotifyController = null;
+
+        if (previousController) {
+
+            try {
+                previousController.destroy();
+            } catch (error) {
+                console.warn('Spotify controller:', error);
+            }
+
+        }
+
+        showPlayer();
+
+        const currentIframe = player.querySelector('iframe');
+
+        if (
+            currentIframe &&
+            currentIframe.dataset.track === song[2]
+        ) {
+            return;
+        }
+
+        const iframe = document.createElement('iframe');
+
+        iframe.src =
+            `https://open.spotify.com/embed/track/${song[2]}?theme=0`;
+
+        iframe.title =
+            `${song[0]} — ${song[1]} | Spotify`;
+
+        iframe.dataset.track = song[2];
+
+        iframe.setAttribute('width', '100%');
+        iframe.setAttribute('height', '152');
+        iframe.setAttribute('frameborder', '0');
+        iframe.setAttribute('allowfullscreen', '');
+
+        iframe.setAttribute(
+            'allow',
+            'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
+        );
+
+        iframe.setAttribute(
+            'referrerpolicy',
+            'strict-origin-when-cross-origin'
+        );
+
+        player.replaceChildren(iframe);
+
+        playerNotice.textContent =
+            'Press play in the Spotify player to listen.';
+
+    }
+
+
+    /* =====================================================
+       9.5. API OFICIAL DE SPOTIFY
+       ===================================================== */
+
+    function initSpotify() {
+
+        window.onSpotifyIframeApiReady = function (IFrameAPI) {
+
+            if (playerMode !== 'loading') {
+                return;
+            }
+
+            try {
+
+                showPlayer();
+
+                const mount = document.createElement('div');
+
+                player.replaceChildren(mount);
+
+                const options = {
+
+                    width: '100%',
+                    height: 152,
+
+                    uri: `spotify:track:${selectedTrack[2]}`
+
+                };
+
+                IFrameAPI.createController(
+                    mount,
+                    options,
+                    controller => {
+
+                        if (playerMode !== 'loading') {
+
+                            try {
+                                controller.destroy();
+                            } catch (error) {}
+
+                            return;
+
+                        }
+
+                        spotifyController = controller;
+
+                        controller.addListener('ready', () => {
+
+                            if (playerMode !== 'loading') {
+                                return;
+                            }
+
+                            clearTimeout(fallbackTimer);
+
+                            playerMode = 'api';
+
+                            showPlayer();
+
+                        });
+
+                        controller.addListener(
+                            'playback_update',
+                            event => {
+
+                                if (playerMode !== 'api') {
+                                    return;
+                                }
+
+                                const data = event.data;
+
+                                if (
+                                    data &&
+                                    data.isPaused === false &&
+                                    data.isBuffering !== true
+                                ) {
+
+                                    playerNotice.textContent =
+                                        'Playing on Spotify';
+
+                                } else {
+
+                                    playerNotice.textContent =
+                                        'Tap play in the Spotify player.';
+
+                                }
+
+                            }
+                        );
+
+                    }
+                );
+
+            } catch (error) {
+
+                console.warn('Spotify API:', error);
+
+                directEmbed(selectedTrack);
+
+            }
+
+        };
+
+        fallbackTimer = setTimeout(() => {
+
+            if (playerMode === 'loading') {
+                directEmbed(selectedTrack);
+            }
+
+        }, 8000);
+
+        const script = document.createElement('script');
+
+        script.src =
+            'https://open.spotify.com/embed/iframe-api/v1';
+
+        script.async = true;
+
+        script.addEventListener('error', () => {
+            directEmbed(selectedTrack);
+        });
+
+        document.body.appendChild(script);
+
+    }
+
+
+    /* =====================================================
+       9.6. SELECCIONAR Y REPRODUCIR UNA CANCIÓN
+       ===================================================== */
+
+    function selectTrack(song) {
+
+        const sameTrack = selectedTrack[2] === song[2];
+
+        selectedTrack = song;
+
+        updateSelection();
+
+        showPlayer();
+
+        if (
+            playerMode === 'api' &&
+            spotifyController
+        ) {
+
+            try {
+
+                if (!sameTrack) {
+
+                    const uri = `spotify:track:${song[2]}`;
+
+                    if (
+                        typeof spotifyController.loadEntity === 'function'
+                    ) {
+
+                        spotifyController.loadEntity(uri);
+
+                    } else {
+
+                        spotifyController.loadUri(uri);
+
+                    }
+
+                }
+
+                // Solicita la reproducción tras el clic del usuario.
+
+                spotifyController.play();
+
+                return;
+
+            } catch (error) {
+
+                console.warn('Spotify playback:', error);
+
+            }
+
+        }
+
+        // También funciona si la API todavía no está disponible.
+
+        directEmbed(song);
+
+    }
+
+
+    /* =====================================================
+       9.7. GENERAR LISTA DE CANCIONES
+       ===================================================== */
+
+    function renderTracks(group) {
+
+        const fragment = document.createDocumentFragment();
+
+        group.songs.forEach((song, index) => {
+
+            const li = document.createElement('li');
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+
+            button.className = 'phone-track-button';
+
+            button.dataset.trackId = song[2];
+
+            button.setAttribute(
+                'aria-pressed',
+                String(song[2] === selectedTrack[2])
+            );
+
+            button.setAttribute(
+                'aria-label',
+                `Play ${song[0]} by ${song[1]}`
+            );
+
+            const number = document.createElement('span');
+
+            number.className = 'phone-track-number';
+
+            number.textContent =
+                String(index + 1).padStart(2, '0');
+
+            const info = document.createElement('span');
+
+            info.className = 'phone-track-text';
+
+            const title = document.createElement('span');
+
+            title.className = 'phone-track-title';
+
+            title.textContent = song[0];
+
+            const artist = document.createElement('span');
+
+            artist.className = 'phone-track-artist';
+
+            artist.textContent = song[1];
+
+            info.append(title, artist);
+
+            const icon = document.createElementNS(
+                'http://www.w3.org/2000/svg',
+                'svg'
+            );
+
+            icon.setAttribute('class', 'phone-track-play');
+
+            icon.setAttribute('viewBox', '0 0 16 16');
+
+            icon.setAttribute('aria-hidden', 'true');
+
+            const path = document.createElementNS(
+                'http://www.w3.org/2000/svg',
+                'path'
+            );
+
+            path.setAttribute('d', 'M5 3.2v9.6L13 8z');
+
+            path.setAttribute('fill', 'currentColor');
+
+            icon.appendChild(path);
+
+            button.append(number, info, icon);
+
+            button.addEventListener('click', () => {
+
+                selectTrack(song);
+
+            });
+
+            li.appendChild(button);
+
+            fragment.appendChild(li);
+
+        });
+
+        trackList.replaceChildren(fragment);
+
+        scrollList.scrollTop = 0;
+
+    }
+
+
+    /* =====================================================
+       9.8. CAMBIAR ENTRE LOS DÍAS DEL FESTIVAL
+       ===================================================== */
+
+    function setDay(day) {
+
+        const group = groups.get(day);
+
+        if (!group) return;
+
+        stage.dataset.day = day;
+
+        shadeTarget = group.color.map(value => value / 255);
+
+        filters.forEach(button => {
+
+            button.setAttribute(
+                'aria-pressed',
+                String(button.dataset.playlistDay === day)
+            );
+
+        });
+
+        updateText(
+            '[data-playlist-name]',
+            group.title
+        );
+
+        updateText(
+            '[data-playlist-count]',
+            `${group.songs.length} tracks`
+        );
+
+        updateText(
+            '[data-playlist-date]',
+            group.date
+        );
+
+        updateText(
+            '[data-playlist-editorial-title]',
+            group.title
+        );
+
+        updateText(
+            '[data-playlist-summary]',
+            `${group.artists.length} artists / ${group.songs.length} tracks`
+        );
+
+        updateText(
+            '[data-playlist-artists]',
+            group.artists.join(' · ')
+        );
+
+        updateText(
+            '[data-phone-cover-caption]',
+            day === 'all'
+                ? 'FESTIVAL\nPLAYLIST'
+                : `DAY 0${day}\nPLAYLIST`
+        );
+
+        renderTracks(group);
+
+        // Al cambiar de día no se reinicia Spotify.
+        // Tampoco se modifica el tamaño del teléfono.
+
+        if (drawStaticShader) {
+            drawStaticShader();
+        }
+
+        if (window.ScrollTrigger) {
+            requestAnimationFrame(() => {
+                window.ScrollTrigger.refresh();
+            });
+        }
+
+    }
+
+
+    /* =====================================================
+       9.9. ANIMACIÓN DE ENTRADA GSAP
+       Solo en escritorio.
+       ===================================================== */
+
+    if (window.gsap && window.ScrollTrigger) {
+
+        const entranceMedia = window.gsap.matchMedia();
+
+        entranceMedia.add(
+            '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+            () => {
+
+                const entrance = stage.querySelector(
+                    '[data-phone-entrada]'
+                );
+
+                if (!entrance) return;
+
+                window.gsap.from(entrance, {
+
+                    y: 58,
+                    rotation: -5,
+                    scale: .94,
+                    autoAlpha: 0,
+                    duration: 1.15,
+
+                    ease: 'power3.out',
+
+                    scrollTrigger: {
+
+                        trigger: stage,
+
+                        start: 'top 80%',
+
+                        toggleActions: 'play none none none'
+
+                    }
+
+                });
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       9.10. SHADER WEBGL
+       Fondo de frecuencias y halftone.
+       ===================================================== */
+
+    const canvas = stage.querySelector('.playlist-shader');
+
+    const desktopShader = window.matchMedia(
+        '(min-width: 1024px) and (prefers-reduced-motion: no-preference)'
+    );
+
+    let shaderInitialized = false;
+
+
+    function initShader() {
+
+        if (
+            !canvas ||
+            !desktopShader.matches ||
+            shaderInitialized
+        ) {
+            return;
+        }
+
+        shaderInitialized = true;
+
+        let gl;
+
+        try {
+
+            gl = canvas.getContext('webgl', {
+                alpha: true,
+                antialias: false,
+                powerPreference: 'low-power'
+            });
+
+        } catch (error) {
+
+            return;
+
+        }
+
+        if (!gl) return;
+
+
+        /* ---------- Vertex Shader ---------- */
+
+        const vertexSrc = `
+            attribute vec2 a_position;
+
+            void main() {
+                gl_Position = vec4(a_position, 0.0, 1.0);
+            }
+        `;
+
+
+        /* ---------- Fragment Shader ---------- */
+
+        const fragmentSrc = `
+            precision mediump float;
+
+            uniform vec2 u_resolution;
+            uniform float u_time;
+            uniform vec3 u_color;
+
+            void main() {
+
+                vec2 uv = gl_FragCoord.xy / u_resolution;
+
+                vec2 p = uv - 0.5;
+
+                p.x *= u_resolution.x / u_resolution.y;
+
+                float t = u_time * 0.16;
+
+                float glow =
+                    exp(-dot(p, p) * 3.2) * 0.27;
+
+                float wave =
+                    p.y
+                    + 0.12 * sin(p.x * 3.0 + t)
+                    + 0.06 * sin(p.x * 6.0 - t * 1.25);
+
+                float ribbon = exp(-abs(wave) * 9.0);
+
+                float lines = pow(
+                    0.5 + 0.5 * sin(wave * 79.0 + t * 2.0),
+                    18.0
+                ) * ribbon;
+
+                vec2 dots =
+                    fract(gl_FragCoord.xy / 10.0) - 0.5;
+
+                float dotMask = 1.0 - smoothstep(
+                    0.08,
+                    0.22 + 0.1 * ribbon,
+                    length(dots)
+                );
+
+                float edge = smoothstep(
+                    0.15,
+                    0.85,
+                    abs(p.x)
+                );
+
+                float vignette = 1.0 - smoothstep(
+                    0.42,
+                    1.35,
+                    length(p)
+                );
+
+                vec3 col = vec3(0.035) + u_color * (
+                    glow
+                    + ribbon * 0.08
+                    + lines * 0.12
+                    + dotMask * edge * ribbon * 0.23
+                ) * vignette;
+
+                gl_FragColor = vec4(col, 1.0);
+
+            }
+        `;
+
+
+        function compile(type, source) {
+
+            const shader = gl.createShader(type);
+
+            gl.shaderSource(shader, source);
+
+            gl.compileShader(shader);
+
+            if (
+                !gl.getShaderParameter(
+                    shader,
+                    gl.COMPILE_STATUS
+                )
+            ) {
+
+                gl.deleteShader(shader);
+
+                return null;
+
+            }
+
+            return shader;
+
+        }
+
+        const vs = compile(gl.VERTEX_SHADER, vertexSrc);
+
+        const fs = compile(gl.FRAGMENT_SHADER, fragmentSrc);
+
+        if (!vs || !fs) return;
+
+        const program = gl.createProgram();
+
+        gl.attachShader(program, vs);
+
+        gl.attachShader(program, fs);
+
+        gl.linkProgram(program);
+
+        gl.deleteShader(vs);
+
+        gl.deleteShader(fs);
+
+        if (
+            !gl.getProgramParameter(
+                program,
+                gl.LINK_STATUS
+            )
+        ) {
+            return;
+        }
+
+        gl.useProgram(program);
+
+        const buffer = gl.createBuffer();
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+
+        gl.bufferData(
+            gl.ARRAY_BUFFER,
+            new Float32Array([
+                -1, -1,
+                 1, -1,
+                -1,  1,
+                -1,  1,
+                 1, -1,
+                 1,  1
+            ]),
+            gl.STATIC_DRAW
+        );
+
+        const position = gl.getAttribLocation(
+            program,
+            'a_position'
+        );
+
+        gl.enableVertexAttribArray(position);
+
+        gl.vertexAttribPointer(
+            position,
+            2,
+            gl.FLOAT,
+            false,
+            0,
+            0
+        );
+
+        const locResolution = gl.getUniformLocation(
+            program,
+            'u_resolution'
+        );
+
+        const locTime = gl.getUniformLocation(
+            program,
+            'u_time'
+        );
+
+        const locColor = gl.getUniformLocation(
+            program,
+            'u_color'
+        );
+
+        let color = shadeTarget.slice();
+
+        let visible = false;
+
+        let failed = false;
+
+        let raf = 0;
+
+        let time = 0;
+
+        let last = 0;
+
+
+        function render() {
+
+            if (failed || gl.isContextLost()) return;
+
+            gl.uniform2f(
+                locResolution,
+                canvas.width,
+                canvas.height
+            );
+
+            gl.uniform1f(locTime, time);
+
+            gl.uniform3fv(locColor, color);
+
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        }
+
+
+        function resize() {
+
+            const rect = stage.getBoundingClientRect();
+
+            const ratio = Math.min(
+                1,
+                900 / Math.max(rect.width, rect.height, 1)
+            ) * .8;
+
+            canvas.width = Math.max(
+                1,
+                Math.round(rect.width * ratio)
+            );
+
+            canvas.height = Math.max(
+                1,
+                Math.round(rect.height * ratio)
+            );
+
+            gl.viewport(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            render();
+
+        }
+
+
+        function canAnimate() {
+
+            return (
+                visible &&
+                desktopShader.matches &&
+                !document.hidden &&
+                !failed
+            );
+
+        }
+
+
+        function tick(now) {
+
+            raf = 0;
+
+            if (!canAnimate()) return;
+
+            const dt = last
+                ? Math.min((now - last) / 1000, .06)
+                : 0;
+
+            time += dt;
+
+            last = now;
+
+            color = color.map((value, index) => {
+
+                return value +
+                    (shadeTarget[index] - value) *
+                    Math.min(1, dt * 4);
+
+            });
+
+            render();
+
+            raf = requestAnimationFrame(tick);
+
+        }
+
+
+        function syncLoop() {
+
+            if (raf) {
+                cancelAnimationFrame(raf);
+            }
+
+            raf = 0;
+            last = 0;
+
+            if (canAnimate()) {
+
+                raf = requestAnimationFrame(tick);
+
+            } else if (!failed) {
+
+                color = shadeTarget.slice();
+
+                render();
+
+            }
+
+        }
+
+
+        drawStaticShader = () => {
+
+            if (!raf && !failed) {
+
+                color = shadeTarget.slice();
+
+                render();
+
+            }
+
+        };
+
+
+        if ('ResizeObserver' in window) {
+
+            new ResizeObserver(resize).observe(stage);
+
+        } else {
+
+            window.addEventListener('resize', resize);
+
+        }
+
+
+        if ('IntersectionObserver' in window) {
+
+            new IntersectionObserver(entries => {
+
+                visible = entries[0].isIntersecting;
+
+                syncLoop();
+
+            }, {
+                rootMargin: '40px'
+            }).observe(stage);
+
+        } else {
+
+            visible = true;
+
+            syncLoop();
+
+        }
+
+
+        document.addEventListener(
+            'visibilitychange',
+            syncLoop
+        );
+
+        desktopShader.addEventListener?.(
+            'change',
+            syncLoop
+        );
+
+
+        canvas.addEventListener('webglcontextlost', event => {
+
+            event.preventDefault();
+
+            failed = true;
+
+            if (raf) {
+                cancelAnimationFrame(raf);
+            }
+
+            raf = 0;
+
+            canvas.style.visibility = 'hidden';
+
+        });
+
+        resize();
+
+    }
+
+
+    /* =====================================================
+       9.11. INICIALIZACIÓN
+       ===================================================== */
+
+    filters.forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            setDay(button.dataset.playlistDay);
+
+        });
+
+    });
+
+    setDay('all');
+
+    updateSelection();
+
+    initSpotify();
+
+    initShader();
+
+    desktopShader.addEventListener?.(
+        'change',
+        initShader
+    );
+
+})();
