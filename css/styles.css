@@ -191,15 +191,20 @@
   .titulo-hero.fuente-8 { font-family: "Poppins"; font-weight: 500; font-size: var(--tam-8, 18vw); }
   .titulo-hero.fuente-9 { font-family: "Asimovian"; font-weight: 400; font-size: var(--tam-9, 18vw); }
 
-  .titulo-medidor {
-    position: absolute;
-    top: 0; left: 0;
+.titulo-medidor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+
+    width: max-content;
     visibility: hidden;
     pointer-events: none;
+
     white-space: nowrap;
     line-height: 1;
     font-size: 100px;
-  }
+}
 
   /* ---------- Cuenta atrás ---------- */
   .cuenta {
@@ -311,53 +316,440 @@
     font-size: clamp(1rem, 1.6vw, 1.15rem);
     line-height: 1.15;
   }
+/* =========================================================
+   16. HOME · LINEUP HORIZONTAL
+   BTS · BRUNO MARS · PITBULL
+   ========================================================= */
 
-  /* ---------- Lineup horizontal ---------- */
-  .artistas {
+
+/* ---------- CONTENEDOR GENERAL ---------- */
+
+#lineup.artistas {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
     height: 100svh;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+
+}
+
+
+/* GSAP controla el desplazamiento horizontal */
+
+#lineup.lineup-is-animated {
+
     overflow: hidden;
-  }
-  .artistas-pista {
+
+    scroll-snap-type: none;
+
+}
+
+
+/* ---------- PISTA HORIZONTAL ---------- */
+
+#lineup .artistas-pista {
+
     display: flex;
+
+    flex-direction: row;
+
+    width: 100%;
+
     height: 100%;
-    width: max-content;
-  }
-  .panel-artista {
+
+    min-width: 0;
+
+}
+
+
+/* ---------- PANEL DE CADA ARTISTA ---------- */
+
+#lineup .panel-artista {
+
     display: flex;
-    flex-direction: column;
-    width: 100vw;
+
+    flex-direction: row;
+
+    flex: 0 0 100%;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    min-width: 0;
+
     height: 100%;
-    flex-shrink: 0;
-  }
-  .panel-info {
+
+    overflow: hidden;
+
+    scroll-snap-align: start;
+
+}
+
+
+/* ---------- INFORMACIÓN DEL ARTISTA ---------- */
+
+#lineup .panel-info {
+
     display: flex;
+
     flex-direction: column;
+
     justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    height: 55%;
-  }
-  .panel-foto { height: 45%; overflow: hidden; }
-  .panel-foto img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-  .artista-nombre {
+    box-sizing: border-box;
+
+    width: 50%;
+
+    height: 100%;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    padding: clamp(24px, 3.5vw, 64px);
+
+    gap: 24px;
+
+    overflow: hidden;
+
+}
+
+
+#lineup .artista-texto {
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+#lineup .artista-nombre {
+
     font-family: var(--font-titulo);
-    text-transform: uppercase;
-    line-height: 0.9;
-    font-size: clamp(3.5rem, 11vw, 9.5rem);
-    margin-top: 0.3rem;
-  }
 
-  .spotify-code {
+    font-size: clamp(3.25rem, 10.5vw, 9.5rem);
+
+    font-weight: 400;
+
+    line-height: 0.9;
+
+    text-transform: uppercase;
+
+    margin-top: 12px;
+
+    overflow-wrap: break-word;
+
+}
+
+
+/* ---------- FOTOGRAFÍA DEL ARTISTA ---------- */
+
+#lineup .panel-foto {
+
+    position: relative;
+
+    width: 50%;
+
+    height: 100%;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    margin: 0;
+
+    overflow: hidden;
+
+}
+
+
+#lineup .panel-foto img {
+
     display: block;
-    width: min(16rem, 70%);
-    padding: 0.4rem 1rem;
-    border-radius: 999px;
-    background: var(--color-negro);
-    transition: transform .25s;
-  }
-  .spotify-code:hover,
-  .spotify-code:focus-visible { transform: scale(1.05); }
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+}
+
+
+/* ---------- BOTÓN SPOTIFY ---------- */
+
+#lineup .spotify-code {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    width: min(260px, 100%);
+
+    max-width: 100%;
+
+    flex-shrink: 0;
+
+    min-height: 48px;
+
+    padding: 8px 14px;
+
+    border-radius: 100px;
+
+    background-color: var(--color-negro);
+
+    cursor: pointer;
+
+    transition: transform .25s ease;
+
+}
+
+
+#lineup .spotify-code img {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    height: auto;
+
+}
+
+
+#lineup .spotify-code:hover {
+
+    transform: scale(1.05);
+
+}
+
+
+#lineup .spotify-code:focus-visible {
+
+    outline: 3px solid currentColor;
+
+    outline-offset: 5px;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE · TABLET Y MÓVIL
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    #lineup.artistas {
+
+        width: 100%;
+
+        height: 100svh;
+
+        max-width: 100%;
+
+    }
+
+
+    #lineup .panel-artista {
+
+        flex-direction: column;
+
+        flex: 0 0 100%;
+
+        width: 100%;
+
+        min-width: 0;
+
+    }
+
+
+    #lineup .panel-info {
+
+        width: 100%;
+
+        height: 55%;
+
+        padding: 20px;
+
+        gap: 12px;
+
+    }
+
+
+    #lineup .panel-foto {
+
+        width: 100%;
+
+        height: 45%;
+
+    }
+
+
+    #lineup .artista-nombre {
+
+        font-size: clamp(3.25rem, 13vw, 6rem);
+
+        line-height: .9;
+
+        margin-top: 10px;
+
+    }
+
+
+    #lineup .spotify-code {
+
+        width: min(210px, 100%);
+
+        padding: 6px 12px;
+
+    }
+
+}
+
+
+/* ---------- MÓVILES PEQUEÑOS ---------- */
+
+@media (max-width: 360px) {
+
+    #lineup .panel-info {
+
+        padding: 16px;
+
+        gap: 10px;
+
+    }
+
+
+    #lineup .artista-nombre {
+
+        font-size: clamp(2.8rem, 13vw, 4rem);
+
+    }
+
+
+    #lineup .spotify-code {
+
+        width: 180px;
+
+        max-width: 100%;
+
+    }
+
+}
+
+
+/* ---------- PANTALLAS HORIZONTALES DE POCA ALTURA ---------- */
+
+@media (max-height: 560px) and (orientation: landscape) {
+
+    #lineup .panel-artista {
+
+        flex-direction: row;
+
+    }
+
+
+    #lineup .panel-info,
+    #lineup .panel-foto {
+
+        width: 50%;
+
+        height: 100%;
+
+    }
+
+
+    #lineup .panel-info {
+
+        padding: 16px;
+
+        gap: 8px;
+
+    }
+
+
+    #lineup .artista-nombre {
+
+        font-size: clamp(2.5rem, 7vw, 5rem);
+
+    }
+
+
+    #lineup .spotify-code {
+
+        width: min(180px, 100%);
+
+    }
+
+}
+
+
+/* ---------- ACCESIBILIDAD · MOVIMIENTO REDUCIDO ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #lineup.artistas,
+    #lineup.lineup-is-animated {
+
+        height: auto;
+
+        overflow: visible;
+
+        scroll-snap-type: none;
+
+    }
+
+
+    #lineup .artistas-pista {
+
+        flex-direction: column;
+
+        width: 100%;
+
+        height: auto;
+
+        transform: none !important;
+
+    }
+
+
+    #lineup .panel-artista {
+
+        flex: 0 0 auto;
+
+        width: 100%;
+
+        height: 100svh;
+
+    }
+
+
+    #lineup .spotify-code {
+
+        transition: none;
+
+    }
+
+}
 
   /* ---------- Playlist ---------- */
   .playlist-foto { aspect-ratio: 4 / 3; overflow: hidden; }
@@ -2304,4 +2696,1114 @@
         transform: none;
     }
 
+}
+
+
+/* =========================================================
+   14. HOME · CORRECCIÓN GENERAL RESPONSIVE
+   ========================================================= */
+
+
+/* ---------- DIMENSIONES GENERALES ---------- */
+
+html.home-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    /* Evitar desplazamiento horizontal de la página */
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+.home-page body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+.home-page body,
+.home-page body *,
+.home-page body *::before,
+.home-page body *::after {
+    box-sizing: border-box;
+}
+
+.home-page main,
+.home-page .cabecera,
+.home-page .footer {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.home-page main > section {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ---------- MEDIDOR INVISIBLE DEL TÍTULO ---------- */
+
+.home-page .titulo-medidor {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    transform: translateX(-100%);
+
+    width: max-content;
+    max-width: none;
+
+    visibility: hidden;
+    pointer-events: none;
+
+    white-space: nowrap;
+    line-height: 1;
+    font-size: 100px;
+}
+
+
+/* ---------- CONTENEDORES DE GSAP ---------- */
+
+/*
+   Limitamos los contenedores externos de ScrollTrigger,
+   pero conservamos el ancho de las pistas horizontales.
+*/
+
+.home-page main > .pin-spacer {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.home-page .tres-dias,
+.home-page .artistas,
+.home-page .merch {
+    min-width: 0;
+    max-width: 100% !important;
+    overflow: hidden;
+}
+
+
+/* ---------- PLAYLIST ---------- */
+
+.home-page #playlist,
+.home-page #playlist .playlist-stage,
+.home-page #playlist .playlist-phone-perspectiva,
+.home-page #playlist .playlist-phone,
+.home-page #playlist .playlist-phone-screen,
+.home-page #playlist .phone-player,
+.home-page #playlist .phone-embed {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.home-page #playlist .phone-embed iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.home-page #playlist .phone-track-text {
+    min-width: 0;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   TABLET Y MÓVIL
+   ========================================================= */
+
+@media (max-width: 1023px) {
+
+    /* ---------- Composición vertical del teléfono ---------- */
+
+    .home-page #playlist .playlist-editorial {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        justify-items: center;
+        align-items: center;
+    }
+
+    .home-page #playlist .playlist-editorial > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .home-page #playlist .playlist-phone-entrada {
+        width: min(390px, 100%);
+        min-width: 0;
+        max-width: 100%;
+
+        margin-inline: auto;
+    }
+
+    .home-page #playlist .playlist-phone-perspectiva,
+    .home-page #playlist .playlist-phone,
+    .home-page #playlist .playlist-phone-screen {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .home-page #playlist .playlist-phone {
+        transform: none !important;
+    }
+
+    .home-page #playlist .playlist-presentacion,
+    .home-page #playlist .playlist-info {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        text-align: center;
+    }
+
+    .home-page #playlist .playlist-info-title {
+        white-space: normal;
+        overflow-wrap: break-word;
+        text-wrap: balance;
+    }
+
+    .home-page #playlist .playlist-artists {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE · MÓVIL
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    /* ---------- Cabecera ---------- */
+
+    .home-page .cabecera,
+    .home-page .cabecera nav {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+
+    /* ---------- Portada ---------- */
+
+    .home-page #inicio {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        overflow-x: clip;
+    }
+
+    .home-page .titulo-hero-wrap {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+
+    /* ---------- Cuenta atrás ---------- */
+
+    .home-page .cuenta {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+    .home-page .cuenta-celda {
+        min-width: 0;
+        padding-inline: 3px;
+    }
+
+    .home-page .cuenta-num {
+        font-size: clamp(1.8rem, 8vw, 2.8rem);
+    }
+
+    .home-page .cuenta-label {
+        font-size: clamp(.65rem, 2.4vw, .85rem);
+    }
+
+
+    /* ---------- Three Days ---------- */
+
+    .home-page .titulo-seccion {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        font-size: clamp(2rem, 8.5vw, 3rem);
+    }
+
+    .home-page .texto-intro {
+        width: 100%;
+        max-width: 23rem;
+
+        overflow-wrap: break-word;
+    }
+
+
+    /* ---------- Lineup ---------- */
+
+    .home-page .panel-artista {
+        flex: 0 0 100vw;
+        width: 100vw;
+        min-width: 0;
+    }
+
+    .home-page .panel-info,
+    .home-page .panel-foto {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .home-page .artista-nombre {
+        overflow-wrap: break-word;
+    }
+
+
+    /* ---------- Find Your Playlist ---------- */
+
+    .home-page #titulo-playlist {
+        min-width: 0;
+        max-width: 100%;
+
+        font-size: clamp(2.5rem, 10.5vw, 4rem);
+
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+    .home-page #playlist .playlist-info-title {
+        font-size: clamp(2rem, 8.5vw, 2.8rem);
+    }
+
+
+    /* ---------- Merchandising ---------- */
+
+    .home-page .merch-panel {
+        flex: 0 0 100vw;
+        width: 100vw;
+        min-width: 0;
+    }
+
+
+    /* ---------- Cifras ---------- */
+
+    .home-page .cifras {
+        width: 100%;
+        max-width: 100%;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .home-page .cifra {
+        min-width: 0;
+    }
+
+
+    /* ---------- Footer ---------- */
+
+    .home-page .footer {
+        overflow-x: clip;
+    }
+
+}
+
+
+/* =========================================================
+   MÓVILES PEQUEÑOS
+   ========================================================= */
+
+@media (max-width: 639px) {
+
+    .home-page #playlist .playlist-editorial {
+        padding-inline: 6px;
+    }
+
+    .home-page #playlist .playlist-phone {
+        padding: 5px;
+    }
+
+    .home-page #playlist .playlist-phone-screen {
+        border-width: 3px;
+    }
+
+    .home-page #playlist .phone-player {
+        padding-inline: 4px;
+    }
+
+    .home-page #playlist .phone-filter {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+    .home-page #playlist .phone-filter button {
+        min-width: 0;
+    }
+
+}
+
+
+/* =========================================================
+   15. HOME · MERCH SCROLL EXPERIENCE 3D + CTA
+   ========================================================= */
+
+/* Escaparate independiente del merch horizontal anterior. */
+#merch.home-merch-scroll {
+    --merch-background: #AAEE39;
+    --merch-foreground: #000;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+#merch.home-merch-scroll[data-day="1"] {
+    --merch-background: #AAEE39;
+    --merch-foreground: #000;
+}
+
+#merch.home-merch-scroll[data-day="2"] {
+    --merch-background: #E6170F;
+    --merch-foreground: #fff;
+}
+
+#merch.home-merch-scroll[data-day="3"] {
+    --merch-background: #3DCC3D;
+    --merch-foreground: #000;
+}
+
+/* El JS activa esta clase cuando el scroll 3D está disponible. */
+#merch.home-merch-scroll.is-scroll-enabled {
+    height: 450svh;
+}
+
+#merch .merch-scroll-stage {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    padding: clamp(16px, 3vw, 48px);
+    overflow: hidden;
+    background-color: var(--merch-background);
+    color: var(--merch-foreground);
+    transition: background-color .45s ease, color .3s ease;
+}
+
+#merch.is-scroll-enabled .merch-scroll-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    max-height: 100svh;
+}
+
+#merch .merch-scroll-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(currentColor 1px, transparent 1px);
+    background-size: 16px 16px;
+    mask-image: radial-gradient(ellipse at center, transparent 20%, #000 100%);
+    opacity: .14;
+    pointer-events: none;
+}
+
+#merch .merch-scroll-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(10px, 2vw, 24px);
+    width: 100%;
+    max-width: 1600px;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    margin-inline: auto;
+}
+
+#merch .merch-scroll-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+
+#merch .merch-scroll-title {
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+    font-family: var(--font-titulo, "Anton", sans-serif);
+    font-size: clamp(2.2rem, 5.2vw, 6rem);
+    line-height: .96;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+}
+
+#merch .merch-scroll-day {
+    flex-shrink: 0;
+    max-width: 100%;
+    text-align: right;
+}
+
+#merch [data-merch-scroll-name] {
+    margin: 0;
+    font-family: var(--font-titulo, "Anton", sans-serif);
+    font-size: clamp(3rem, 6.5vw, 8rem);
+    line-height: .95;
+    text-transform: uppercase;
+}
+
+#merch [data-merch-scroll-date] {
+    margin: 8px 0 0;
+    font-family: var(--font-texto, "Poppins", sans-serif);
+    font-size: clamp(.65rem, 1vw, .9rem);
+    line-height: 1.2;
+}
+
+/* Modelo 3D e imagen de reserva: dimensiones idénticas. */
+#merch .merch-scroll-visual {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: clamp(270px, 58svh, 650px);
+    min-height: 0;
+    margin-inline: auto;
+}
+
+#merch.is-scroll-enabled .merch-scroll-visual {
+    height: 100%;
+    min-height: 0;
+}
+
+#merch .merch-scroll-poster,
+#merch .merch-scroll-model {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    pointer-events: none;
+}
+
+#merch .merch-scroll-poster {
+    object-fit: contain;
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .18));
+}
+
+#merch .merch-scroll-model {
+    background: transparent;
+    opacity: 0;
+    touch-action: pan-y;
+    --poster-color: transparent;
+    --progress-bar-color: transparent;
+}
+
+/* Las tres camisetas conservan su propio visor y su propia reserva.
+   Solo son visibles las que intervienen en el tramo del scroll. */
+#merch .merch-scroll-item {
+    position: absolute;
+    inset: 0;
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform-origin: center;
+    pointer-events: none;
+}
+
+#merch .merch-scroll-item:first-child {
+    opacity: 1;
+    visibility: visible;
+}
+
+#merch .merch-scroll-poster,
+#merch .merch-scroll-model {
+    transition: opacity .22s ease;
+}
+
+#merch .merch-scroll-item[data-ready="true"] .merch-scroll-model {
+    opacity: 1;
+}
+
+#merch .merch-scroll-item[data-ready="true"] .merch-scroll-poster {
+    opacity: 0;
+}
+
+#merch .merch-scroll-model::part(default-progress-bar) {
+    display: none;
+}
+
+#merch .merch-scroll-loading {
+    position: absolute;
+    z-index: 5;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 95%;
+    margin: 0;
+    font-size: .65rem;
+    text-align: center;
+    pointer-events: none;
+}
+
+#merch .merch-scroll-loading[hidden] {
+    display: none;
+}
+
+/* Navegación por día y progreso del scroll. */
+#merch .merch-scroll-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+#merch .merch-scroll-navigation {
+    min-width: 0;
+    max-width: 100%;
+}
+
+#merch .merch-scroll-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+#merch .merch-scroll-days button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-family: var(--font-titulo, "Anton", sans-serif);
+    font-size: .95rem;
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+#merch .merch-scroll-days button[aria-pressed="true"] {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+#merch .merch-scroll-days button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+#merch .merch-scroll-progress {
+    width: 100%;
+    height: 3px;
+    margin-top: 8px;
+    background: color-mix(in srgb, currentColor 22%, transparent);
+    overflow: hidden;
+}
+
+#merch .merch-scroll-progress > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+/* CTA · SHOP THE DROP: no depende de la capa del modelo. */
+#merch .merch-scroll-shop {
+    position: relative;
+    z-index: 20;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 16px 28px;
+    border: 2px solid #000;
+    background: #000;
+    color: #fff;
+    font-family: var(--font-titulo, "Anton", sans-serif);
+    font-size: 1.25rem;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: normal;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+#merch .merch-scroll-shop:hover,
+#merch .merch-scroll-shop:focus-visible {
+    background: #fff;
+    color: #000;
+    transform: none;
+}
+
+#merch .merch-scroll-shop:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
+
+
+/* ESCRITORIO: columna central a toda altura, sin invadir titulo ni CTA. */
+@media (min-width: 1024px) and (min-height: 561px) and (prefers-reduced-motion: no-preference) {
+    #merch.is-scroll-enabled .merch-scroll-content {
+        max-width: none;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: clamp(8px, 1vw, 20px);
+        row-gap: 0;
+    }
+
+    #merch.is-scroll-enabled .merch-scroll-header,
+    #merch.is-scroll-enabled .merch-scroll-footer {
+        display: contents;
+    }
+
+    #merch.is-scroll-enabled .merch-scroll-title {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        font-size: clamp(2.2rem, 4.5vw, 6rem);
+        z-index: 2;
+    }
+
+    #merch.is-scroll-enabled .merch-scroll-day {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+        justify-self: end;
+        z-index: 2;
+    }
+
+    #merch.is-scroll-enabled .merch-scroll-visual {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+    }
+
+    #merch.is-scroll-enabled .merch-scroll-navigation {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: end;
+        justify-self: start;
+        position: relative;
+        z-index: 5;
+    }
+
+    #merch.is-scroll-enabled .merch-scroll-shop {
+        grid-column: 3;
+        grid-row: 2;
+        align-self: end;
+        justify-self: end;
+    }
+}
+
+/* Responsive: sin desbordamientos ni CTA fuera de pantalla. */
+@media (max-width: 767px) {
+    #merch.home-merch-scroll.is-scroll-enabled {
+        height: 380svh;
+    }
+
+    #merch .merch-scroll-stage {
+        padding: 18px 12px;
+    }
+
+    #merch .merch-scroll-content {
+        gap: 12px;
+    }
+
+    #merch .merch-scroll-header {
+        gap: 8px;
+    }
+
+    #merch .merch-scroll-title {
+        font-size: clamp(1.8rem, 7.5vw, 3rem);
+    }
+
+    #merch [data-merch-scroll-name] {
+        font-size: clamp(2rem, 9.5vw, 3.5rem);
+    }
+
+    #merch [data-merch-scroll-date] {
+        margin-top: 5px;
+        font-size: .6rem;
+    }
+
+    #merch .merch-scroll-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    #merch .merch-scroll-navigation {
+        width: 100%;
+    }
+
+    #merch .merch-scroll-days {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    #merch .merch-scroll-days button {
+        min-width: 0;
+        padding-inline: 5px;
+        font-size: .8rem;
+    }
+
+    #merch .merch-scroll-shop {
+        width: 100%;
+        min-height: 48px;
+        padding: 14px 12px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    #merch .merch-scroll-stage {
+        padding-inline: 10px;
+    }
+
+    #merch .merch-scroll-title {
+        font-size: 1.7rem;
+    }
+
+    #merch [data-merch-scroll-name] {
+        font-size: 2rem;
+    }
+}
+
+/* En pantallas bajas, la navegación por botones sigue disponible. */
+@media (max-height: 560px), (prefers-reduced-motion: reduce) {
+    #merch.home-merch-scroll.is-scroll-enabled {
+        height: auto;
+    }
+
+    #merch.is-scroll-enabled .merch-scroll-stage {
+        position: relative;
+        height: auto;
+        max-height: none;
+    }
+
+    #merch .merch-scroll-visual,
+    #merch.is-scroll-enabled .merch-scroll-visual {
+        height: clamp(240px, 55svh, 520px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #merch .merch-scroll-stage,
+    #merch .merch-scroll-shop,
+    #merch .merch-scroll-poster,
+    #merch .merch-scroll-model {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   17. HOME · AJUSTE TIPOGRAFICO RESPONSIVE
+   Solo home: no modifica merch.html ni la logica Spotify.
+   ========================================================= */
+
+/* Las palabras permanecen en sus tres lineas originales en desktop. */
+@media (max-width: 767px) {
+    /* THREE DAYS: seis lineas y sandias de mayor diametro. */
+    .home-page #about {
+        padding-inline: 0;
+    }
+
+    .home-page #about .circulo-sandia {
+        --tam: min(82vw, 66svh, 34rem);
+        pointer-events: none;
+    }
+
+    .home-page #about .circulo-izq {
+        left: calc(var(--tam) * -0.80);
+    }
+
+    .home-page #about .circulo-der {
+        right: calc(var(--tam) * -0.80);
+    }
+
+    .home-page #titulo-tres-dias {
+        width: 52%;
+        max-width: 22rem;
+        min-width: 0;
+        font-size: clamp(1.7rem, 8.8vw, 3.8rem);
+        line-height: .96;
+        margin: 0;
+    }
+
+    .home-page #titulo-tres-dias .about-word {
+        display: block;
+        white-space: nowrap;
+    }
+
+    /* Tipografia de la home: conservar Anton y Poppins. */
+    .home-page body {
+        font-size: 1.0625rem;
+        line-height: 1.5;
+    }
+
+    .home-page #inicio > p {
+        font-size: 1.125rem;
+    }
+
+    .home-page .cuenta-label {
+        font-size: clamp(.8rem, 3.2vw, .95rem);
+        line-height: 1.15;
+    }
+
+    .home-page .texto-intro {
+        font-size: 1.125rem;
+        line-height: 1.55;
+        max-width: 27rem;
+    }
+
+    .home-page #lineup .artista-texto > p:last-child {
+        font-size: 1.125rem;
+        line-height: 1.35;
+    }
+
+    .home-page #titulo-cifras {
+        font-size: clamp(2.5rem, 10.5vw, 3.5rem);
+    }
+
+    .home-page .cifra-label {
+        font-size: 1.125rem;
+        line-height: 1.15;
+    }
+
+    .home-page .footer > div:last-child {
+        font-size: .875rem;
+        line-height: 1.5;
+    }
+
+    .home-page .footer a[href^="mailto:"] {
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+    .home-page .footer > div:first-child > div:nth-child(2) {
+        min-width: 0;
+        gap: clamp(12px, 5vw, 32px);
+    }
+
+    /* PLAYLIST: cuerpo editorial de 17-18px, con jerarquia propia. */
+    .home-page #playlist .playlist-kicker {
+        font-size: .875rem;
+        line-height: 1.35;
+    }
+
+    .home-page #playlist .playlist-descripcion {
+        max-width: 29rem;
+        font-size: 1.125rem;
+        line-height: 1.5;
+    }
+
+    .home-page #playlist .playlist-artist-count {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    .home-page #playlist .playlist-artists {
+        font-size: 1.0625rem;
+        line-height: 1.55;
+    }
+
+    .home-page #playlist .playlist-info-inner {
+        max-width: 29rem;
+    }
+
+    /* El dispositivo ocupa el ancho disponible y mantiene la misma altura
+       al cambiar de filtro o cancion. Solo cambia con la anchura del viewport. */
+    .home-page #playlist .playlist-phone-entrada {
+        width: min(100%, 430px);
+        max-width: 100%;
+    }
+
+    .home-page #playlist .playlist-phone-screen {
+        --phone-screen-height: clamp(42.5rem, 190vw, 47.5rem);
+        height: var(--phone-screen-height);
+        min-height: var(--phone-screen-height);
+        max-height: var(--phone-screen-height);
+    }
+
+    .home-page #playlist .phone-status {
+        font-size: .8125rem;
+    }
+
+    .home-page #playlist .phone-app-brand {
+        font-size: 1.5rem;
+    }
+
+    .home-page #playlist .phone-app-label {
+        font-size: .6875rem;
+        letter-spacing: .04em;
+    }
+
+    .home-page #playlist .phone-cover-caption {
+        font-size: clamp(1.3rem, 5.85vw, 1.7rem);
+    }
+
+    .home-page #playlist .phone-filter button {
+        font-size: .9375rem;
+        line-height: 1.1;
+    }
+
+    .home-page #playlist .phone-list-heading {
+        flex: 0 0 42px;
+        gap: 5px;
+        padding-inline: 10px;
+    }
+
+    .home-page #playlist .phone-list-heading h3 {
+        font-size: 1.125rem;
+    }
+
+    .home-page #playlist .phone-list-heading span {
+        font-size: .8125rem;
+        line-height: 1.2;
+    }
+
+    .home-page #playlist .phone-track-button {
+        min-height: 53px;
+        grid-template-columns: 23px minmax(0, 1fr) 18px;
+        gap: 7px;
+        padding-block: 6px;
+    }
+
+    .home-page #playlist .phone-track-number {
+        font-size: .8125rem;
+    }
+
+    .home-page #playlist .phone-track-title {
+        font-size: 1rem;
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-overflow: clip;
+    }
+
+    .home-page #playlist .phone-track-artist {
+        font-size: .875rem;
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-overflow: clip;
+    }
+
+    .home-page #playlist .phone-track-play {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* El iframe oficial conserva sus 80px y su funcionamiento.
+       Solo se ajusta el espacio reservado a los textos externos. */
+    .home-page #playlist .phone-player {
+        flex: 0 0 184px;
+        height: 184px;
+        min-height: 184px;
+        max-height: 184px;
+    }
+
+    .home-page #playlist .phone-player-placeholder p {
+        font-size: 1rem;
+        line-height: 1.2;
+    }
+
+    .home-page #playlist .phone-player-placeholder div > span {
+        font-size: .875rem;
+        line-height: 1.3;
+    }
+
+    .home-page #playlist .phone-spotify-link {
+        font-size: .875rem;
+        line-height: 1.2;
+    }
+
+    .home-page #playlist .phone-player-notice {
+        height: 43px;
+        font-size: .8125rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .home-page #merch [data-merch-scroll-date] {
+        font-size: .875rem;
+    }
+
+    .home-page #merch .merch-scroll-days button {
+        font-size: 1rem;
+    }
+
+    .home-page #merch .merch-scroll-loading {
+        font-size: .8125rem;
+    }
+}
+
+/* En movil apaisado bajo se mantiene la lectura en tres lineas. */
+@media (max-width: 767px) and (max-height: 500px) and (orientation: landscape) {
+    .home-page #titulo-tres-dias {
+        width: 62%;
+        max-width: none;
+        font-size: clamp(1.75rem, 5vw, 2.7rem);
+    }
+
+    .home-page #titulo-tres-dias .about-word {
+        display: inline;
+        white-space: normal;
+    }
 }

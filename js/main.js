@@ -213,58 +213,111 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     .from(".linea-texto", { yPercent: 110, stagger: 0.12, ease: "power3.out", duration: 0.6 }, 0.45);
 
 
-  /* 6.2 · LINEUP: scroll horizontal fijado (no se sigue hasta ver los 3) */
-  const pistaArtistas = document.querySelector(".artistas-pista");
-  const recorridoArtistas = () => pistaArtistas.scrollWidth - window.innerWidth;
+ /* =========================================================
+   6.2 · LINEUP · SCROLL HORIZONTAL
+   BTS · BRUNO MARS · PITBULL
+   ========================================================= */
 
-  const horizontalArtistas = gsap.to(pistaArtistas, {
-    x: () => -recorridoArtistas(),
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".artistas",
-      start: "top top",
-      end: () => "+=" + recorridoArtistas(),
-      pin: true,
-      scrub: 1,
-      invalidateOnRefresh: true
+{
+
+    const lineup = document.querySelector("#lineup");
+
+    const pistaArtistas = lineup?.querySelector(".artistas-pista");
+
+
+    if (lineup && pistaArtistas) {
+
+        lineup.classList.add("lineup-is-animated");
+
+
+        /* ---------- CALCULAR RECORRIDO ---------- */
+
+        const recorridoArtistas = () => {
+
+            return Math.max(
+                0,
+                pistaArtistas.scrollWidth - lineup.clientWidth
+            );
+
+        };
+
+
+        /* ---------- SCROLL HORIZONTAL ---------- */
+
+        const horizontalArtistas = gsap.to(pistaArtistas, {
+
+            x: () => -recorridoArtistas(),
+
+            ease: "none",
+
+            scrollTrigger: {
+
+                trigger: lineup,
+
+                start: "top top",
+
+                end: () => "+=" + Math.max(1, recorridoArtistas()),
+
+                pin: true,
+
+                scrub: 1,
+
+                invalidateOnRefresh: true
+
+            }
+
+        });
+
+
+        /* ---------- ANIMACIÓN DEL TEXTO ---------- */
+
+        const paneles = gsap.utils.toArray(
+            "#lineup .panel-artista"
+        );
+
+
+        paneles.slice(1).forEach((panel) => {
+
+            const texto = panel.querySelector(".artista-texto");
+
+            if (!texto) return;
+
+
+            gsap.from(texto, {
+
+                x: 120,
+
+                autoAlpha: 0,
+
+                ease: "none",
+
+                scrollTrigger: {
+
+                    trigger: panel,
+
+                    containerAnimation: horizontalArtistas,
+
+                    start: "left 85%",
+
+                    end: "left 30%",
+
+                    scrub: true
+
+                }
+
+            });
+
+        });
+
     }
-  });
 
-  // El nombre de cada artista entra cuando su panel aparece
-  gsap.utils.toArray(".panel-artista").slice(1).forEach((panel) => {
-    gsap.from(panel.querySelector(".artista-texto"), {
-      x: 120,
-      autoAlpha: 0,
-      ease: "none",
-      scrollTrigger: {
-        trigger: panel,
-        containerAnimation: horizontalArtistas,
-        start: "left 85%",
-        end: "left 30%",
-        scrub: true
-      }
-    });
-  });
+}
 
 
-  /* 6.3 · MERCH: el fondo se desplaza en horizontal y la camiseta se queda */
-  const botonMerch = document.querySelector(".merch-boton");
-
-  gsap.timeline({
-    scrollTrigger: {
-      trigger: ".merch",
-      start: "top top",
-      end: () => "+=" + window.innerWidth,
-      pin: true,
-      scrub: 1,
-      invalidateOnRefresh: true,
-      // Botón lima sobre blanco → blanco sobre lima
-      onUpdate: (self) => botonMerch.classList.toggle("boton-blanco", self.progress > 0.5)
-    }
-  })
-    .to(".merch-pista", { xPercent: -50, ease: "none" }, 0)
-    .fromTo(".merch-camiseta", { rotation: -4 }, { rotation: 4, ease: "none" }, 0);
-
+/* 6.3 · MERCH
+   Animación trasladada al apartado 10:
+   MERCH SCROLL EXPERIENCE 3D.
+*/
 
   /* 6.4 · Entradas al aparecer en pantalla (toggleActions) */
   gsap.utils.toArray(".revelar").forEach((elemento) => {
@@ -2970,3 +3023,262 @@ desktopShader.addEventListener?.(
 
 })();
 
+/* =========================================================
+   10. HOME · MERCH SCROLL EXPERIENCE 3D
+   Giro progresivo, fundidos reversibles y Lenis
+   ========================================================= */
+
+(() => {
+    const section = document.querySelector('[data-merch-scroll]');
+    if (!section) return;
+
+    const visual = section.querySelector('[data-merch-scroll-visual]');
+    const dayName = section.querySelector('[data-merch-scroll-name]');
+    const dayDate = section.querySelector('[data-merch-scroll-date]');
+    const loading = section.querySelector('[data-merch-scroll-loading]');
+    const progressBar = section.querySelector('[data-merch-scroll-progress]');
+    const buttons = [...section.querySelectorAll('[data-merch-scroll-button]')];
+    const layers = [...section.querySelectorAll('[data-merch-item]')].map((element, index) => ({
+        element,
+        viewer: element.querySelector('[data-merch-scroll-model]'),
+        poster: element.querySelector('[data-merch-scroll-poster]'),
+        day: String(index + 1),
+        name: `DAY 0${index + 1}`,
+        date: `${26 + index} MARCH 2027`,
+        prepared: false,
+        failed: false,
+        lastOrbit: '',
+        visible: false
+    }));
+    if (!visual || layers.length !== 3 || layers.some(layer => !layer.viewer || !layer.poster)) return;
+
+    const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+
+    // Curva quintica: velocidad cero al principio y al final; reversible.
+    const smooth = value => {
+        const t = clamp(value);
+        return t * t * t * (t * (t * 6 - 15) + 10);
+    };
+
+    // El fundido ocupa el 24% de un tramo (12% a cada lado del cambio).
+    const transition = 0.12;
+    const wide = window.matchMedia('(min-width: 1024px)');
+    let currentIndex = -1;
+    let scrollAnimation = null;
+    let nearSection = false;
+    let libraryMissing = false;
+    let lastProgress = 0;
+
+    function updateStatus() {
+        if (!loading || currentIndex < 0) return;
+        const active = layers[currentIndex];
+        loading.hidden = active.element.dataset.ready === 'true';
+        loading.textContent = libraryMissing || active.failed
+            ? '3D preview unavailable'
+            : 'Loading 3D model...';
+    }
+
+    function setDay(index) {
+        if (index === currentIndex) return;
+        currentIndex = index;
+        const active = layers[index];
+        section.dataset.day = active.day;
+        if (dayName) dayName.textContent = active.name;
+        if (dayDate) dayDate.textContent = active.date;
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+        layers.forEach((layer, i) => layer.element.setAttribute('aria-hidden', String(i !== index)));
+        updateStatus();
+    }
+
+    // Los GLB conservan su propio visor: no se sustituye el src en cada cambio.
+    // La carga es anticipada únicamente al acercarse a la sección.
+    function prepare(index) {
+        const layer = layers[index];
+        if (!layer || layer.prepared) return;
+        layer.prepared = true;
+        layer.poster.loading = 'eager';
+        layer.viewer.setAttribute('loading', 'eager');
+        if (!layer.viewer.getAttribute('src')) {
+            layer.viewer.setAttribute('src', layer.viewer.dataset.modelSrc);
+        }
+        if (layer.viewer.loaded) ready(layer);
+    }
+
+    function ready(layer) {
+        layer.failed = false;
+        layer.element.dataset.ready = 'true';
+        layer.poster.setAttribute('aria-hidden', 'true');
+        layer.viewer.removeAttribute('aria-hidden');
+        // Aplicar la posición actual al cargar, sin reiniciar el giro.
+        if (layer.viewer.loaded && typeof layer.viewer.jumpCameraToGoal === 'function') {
+            layer.viewer.jumpCameraToGoal();
+        }
+        updateStatus();
+    }
+
+    layers.forEach((layer, index) => {
+        layer.viewer.addEventListener('load', () => {
+            ready(layer);
+            // En escritorio anticipamos el siguiente GLB tras completar la carga.
+            if (nearSection && wide.matches) prepare(index + 1);
+        });
+        layer.viewer.addEventListener('error', () => {
+            layer.failed = true;
+            layer.element.dataset.ready = 'false';
+            layer.poster.removeAttribute('aria-hidden');
+            layer.viewer.setAttribute('aria-hidden', 'true');
+            updateStatus();
+        });
+    });
+
+    function render(progress) {
+        lastProgress = clamp(progress);
+        const position = lastProgress * layers.length;
+        const index = Math.min(Math.floor(position), layers.length - 1);
+        setDay(index);
+
+        if (nearSection) {
+            // En movil se prepara el dia siguiente con tiempo, sin cargar los
+            // tres GLB al iniciar la home. En desktop se anticipan al acercarse.
+            prepare(index);
+            prepare(index + 1);
+            if (wide.matches || position >= 0.65) prepare(2);
+        }
+
+        layers.forEach((layer, i) => {
+            const enter = i === 0 ? 1 : smooth((position - i + transition) / (transition * 2));
+            const exit = i === layers.length - 1 ? 1 : 1 - smooth((position - i - 1 + transition) / (transition * 2));
+            const alpha = clamp(enter * exit);
+            const visible = alpha > 0.0001;
+            // Un giro completo por dia, con aceleracion y frenado progresivos.
+            const angle = 360 * smooth(position - i);
+            const orbit = `${angle.toFixed(2)}deg 75deg 100%`;
+
+            layer.element.style.opacity = String(alpha);
+            layer.element.style.visibility = visible ? 'visible' : 'hidden';
+            layer.element.style.transform = `translateY(${((1 - enter) * 2.8 - (1 - exit) * 2.8).toFixed(2)}%) scale(${(0.965 + alpha * 0.035).toFixed(4)})`;
+
+            if (visible) {
+                // No se fuerza la camara en cada fotograma: se conserva su
+                // interpolacion, ademas del suavizado de Lenis/ScrollTrigger.
+                if (orbit !== layer.lastOrbit) {
+                    layer.viewer.setAttribute('camera-orbit', orbit);
+                    layer.lastOrbit = orbit;
+                }
+                if (!layer.visible && layer.viewer.loaded && typeof layer.viewer.jumpCameraToGoal === 'function') {
+                    layer.viewer.jumpCameraToGoal();
+                }
+            }
+            layer.visible = visible;
+        });
+        if (progressBar) progressBar.style.transform = `scaleX(${lastProgress})`;
+    }
+
+    function startPreloading() {
+        nearSection = true;
+        prepare(Math.max(0, currentIndex));
+        if (scrollAnimation) {
+            prepare(Math.min(layers.length - 1, Math.max(0, currentIndex) + 1));
+            if (wide.matches) prepare(2);
+        }
+    }
+
+    // Evita descargar los modelos de merch mientras el usuario ve la portada.
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                startPreloading();
+                observer.disconnect();
+            }
+        }, { rootMargin: '1000px 0px', threshold: 0 });
+        observer.observe(section);
+    } else {
+        startPreloading();
+    }
+
+    function showStatic(index) {
+        lastProgress = index / (layers.length - 1);
+        setDay(index);
+        prepare(index);
+        layers.forEach((layer, i) => {
+            const selected = i === index;
+            layer.element.style.opacity = selected ? '1' : '0';
+            layer.element.style.visibility = selected ? 'visible' : 'hidden';
+            layer.element.style.transform = 'none';
+            layer.visible = selected;
+            if (selected) {
+                layer.lastOrbit = '0deg 75deg 100%';
+                layer.viewer.setAttribute('camera-orbit', layer.lastOrbit);
+                if (layer.viewer.loaded && typeof layer.viewer.jumpCameraToGoal === 'function') layer.viewer.jumpCameraToGoal();
+            }
+        });
+        if (progressBar) progressBar.style.transform = `scaleX(${lastProgress})`;
+    }
+
+    // ScrollTrigger usa el mismo scroll y reloj de Lenis de toda la pagina.
+    // No se crea otro Lenis, no se hace snap y no se bloquea el gesto del usuario.
+    const media = gsap.matchMedia();
+    media.add('(min-height: 561px) and (prefers-reduced-motion: no-preference)', () => {
+        section.classList.add('is-scroll-enabled');
+        const playhead = { progress: 0 };
+
+        const animation = gsap.fromTo(playhead, { progress: 0 }, {
+            progress: 1,
+            duration: 1,
+            ease: 'none',
+            onUpdate: () => render(playhead.progress),
+            scrollTrigger: {
+                trigger: section,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.4
+            }
+        });
+
+        scrollAnimation = animation.scrollTrigger;
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+
+        return () => {
+            scrollAnimation = null;
+            section.classList.remove('is-scroll-enabled');
+            if (nearSection) showStatic(Math.max(0, currentIndex));
+        };
+    });
+
+    buttons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            startPreloading();
+            prepare(index);
+            if (!scrollAnimation) {
+                showStatic(index);
+                return;
+            }
+
+            // Saltar a un punto donde el nuevo modelo ya ha entrado por completo.
+            const fraction = index === 0 ? 0.015 : (index + transition + 0.025) / layers.length;
+            const target = scrollAnimation.start + (scrollAnimation.end - scrollAnimation.start) * fraction;
+            if (typeof lenis !== 'undefined' && lenis) {
+                lenis.scrollTo(target, {
+                    duration: 1.15,
+                    easing: t => 1 - Math.pow(1 - t, 4),
+                    lock: false
+                });
+            } else {
+                window.scrollTo({ top: target, behavior: 'smooth' });
+            }
+        });
+    });
+
+    if (currentIndex === -1) render(0);
+    customElements.whenDefined('model-viewer').then(() => {
+        libraryMissing = false;
+        layers.forEach(layer => { if (layer.viewer.loaded) ready(layer); });
+        updateStatus();
+    });
+    setTimeout(() => {
+        if (!customElements.get('model-viewer')) {
+            libraryMissing = true;
+            updateStatus();
+        }
+    }, 10000);
+})();
