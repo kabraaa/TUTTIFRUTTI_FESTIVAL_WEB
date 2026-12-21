@@ -117,9 +117,326 @@
         <h2 id="tickets-title" class="font-titulo text-5xl uppercase leading-none tracking-wide sm:text-6xl">Get your tickets</h2>
         <p class="mb-7 mt-3 text-muted">Up to 8 tickets per ticket type. All prices include VAT.</p>
       </div>
-  
   </main>
 
+
+  <section class="font-body text-[1.05rem] leading-normal text-ink bg-size-[22px_22px]">
+        <main class="mx-auto w-full max-w-[1100px] px-6 pt-12 pb-16 max-[480px]:px-4 max-[480px]:pt-10 max-[480px]:pb-12">
+
+            <!-- ============ COMPONENTE DE COMPRA ============ -->
+            <form
+                class="flex items-start gap-8 max-[860px]:flex-col max-[860px]:items-stretch"
+                id="formulario-compra"
+                novalidate>
+                <div class="flex flex-auto flex-col gap-8">
+                    <!-- ---------- 1. Tipos de entrada ---------- -->
+                    <fieldset
+                        class="flex flex-col gap-[1.2rem] p-6 bg-arena border-3 border-ink rounded-nb shadow-nb max-[480px]:p-[1.2rem]">
+                        <legend
+                            class="flex items-center gap-[0.6rem] mb-[0.4rem] pr-[0.6rem] font-display text-2xl leading-normal">
+                            <span
+                                class="inline-flex size-[2.2rem] items-center justify-center rounded-full bg-ink text-[1.1rem] text-crema">
+                                1
+                            </span>
+                            Elige tus entradas
+                        </legend>
+
+                        <!-- Cada entrada guarda su precio en data-precio. El JavaScript lo lee.
+                             Las clases "entrada", "contador__*" y "is-seleccionada" NO tienen CSS:
+                             son los "ganchos" que usa main.js para encontrar y marcar elementos.
+                             El color de cada tarjeta se cambia con la variable [--acento:...]. -->
+                        <article
+                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [--acento:var(--color-yellow)] [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-(--acento) [&.is-seleccionada]:shadow-nb"
+                            data-precio="25"
+                            data-nombre="Entrada de día">
+                            <div class="flex-[1_1_260px]">
+                                <h2 class="mb-[0.3rem] font-display font-normal leading-[1.1] text-[1.75rem]">
+                                    Entrada de día
+                                </h2>
+                                <p class="mb-[0.6rem] text-2xl leading-normal text-muted group-[.is-seleccionada]:text-ink">
+                                    Un día a elegir: conciertos, mercadillo y zona de adopción.
+                                </p>
+                                <p
+                                    class="inline-block px-[0.6rem] py-[0.1rem] font-display text-[1.1rem] bg-(--acento) border-3 border-ink rounded-nb group-[.is-seleccionada]:bg-white">
+                                    25,00 €
+                                </p>
+                            </div>
+                            <div
+                                class="flex items-center overflow-hidden bg-white border-3 border-ink rounded-nb">
+                                <button
+                                    type="button"
+                                    class="contador__boton--menos size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Quitar una entrada de día">
+                                    −
+                                </button>
+                                <span
+                                    class="contador__cantidad min-w-12 border-x-3 border-ink text-center font-display text-[1.3rem] leading-[2.8rem]"
+                                    aria-live="polite">
+                                    0
+                                </span>
+                                <button
+                                    type="button"
+                                    class="contador__boton--mas size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Añadir una entrada de día">
+                                    +
+                                </button>
+                            </div>
+                            <p
+                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-ink text-[0.95rem]">
+                                Subtotal: <strong>0,00 €</strong>
+                            </p>
+                        </article>
+
+                        <article
+                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [--acento:var(--color-blue)] [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-(--acento) [&.is-seleccionada]:shadow-nb"
+                            data-precio="60"
+                            data-nombre="Abono 3 días">
+                            <div class="flex-[1_1_260px]">
+                                <h2 class="mb-[0.3rem] font-display font-normal leading-[1.1] text-[1.75rem]">
+                                    Abono 3 días
+                                </h2>
+                                <p class="mb-[0.6rem] text-2xl leading-normal text-muted group-[.is-seleccionada]:text-ink">
+                                    Los tres días del festival, con acceso a todos los escenarios.
+                                </p>
+                                <p
+                                    class="inline-block px-[0.6rem] py-[0.1rem] font-display text-[1.1rem] bg-(--acento) border-3 border-ink rounded-nb group-[.is-seleccionada]:bg-white">
+                                    60,00 €
+                                </p>
+                            </div>
+                            <div
+                                class="flex items-center overflow-hidden bg-white border-3 border-ink rounded-nb">
+                                <button
+                                    type="button"
+                                    class="contador__boton--menos size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Quitar un abono de 3 días">
+                                    −
+                                </button>
+                                <span
+                                    class="contador__cantidad min-w-12 border-x-3 border-ink text-center font-display text-[1.3rem] leading-[2.8rem]"
+                                    aria-live="polite">
+                                    0
+                                </span>
+                                <button
+                                    type="button"
+                                    class="contador__boton--mas size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Añadir un abono de 3 días">
+                                    +
+                                </button>
+                            </div>
+                            <p
+                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-ink text-[0.95rem]">
+                                Subtotal: <strong>0,00 €</strong>
+                            </p>
+                        </article>
+
+                        <article
+                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [--acento:var(--color-pink)] [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-(--acento) [&.is-seleccionada]:shadow-nb"
+                            data-precio="110"
+                            data-nombre="VIP Ronroneo">
+                            <span
+                                class="absolute -top-2.5 right-[18px] rotate-3 rounded-full border-3 border-ink bg-yellow px-[0.7rem] py-[0.1rem] text-[1.35rem] font-bold tracking-[0.06em] uppercase">
+                                Top ventas
+                            </span>
+                            <div class="flex-[1_1_260px]">
+                                <h2 class="mb-[0.3rem] font-display font-normal leading-[1.1] text-[1.75rem]">
+                                    VIP Ronroneo
+                                </h2>
+                                <p class="mb-[0.6rem] text-2xl leading-normal text-muted group-[.is-seleccionada]:text-ink">
+                                    Abono 3 días + zona lounge con gatos de terapia y merch
+                                    exclusivo.
+                                </p>
+                                <p
+                                    class="inline-block px-[0.6rem] py-[0.1rem] font-display text-[1.1rem] bg-(--acento) border-3 border-ink rounded-nb group-[.is-seleccionada]:bg-white">
+                                    110,00 €
+                                </p>
+                            </div>
+                            <div
+                                class="flex items-center overflow-hidden bg-white border-3 border-ink rounded-nb">
+                                <button
+                                    type="button"
+                                    class="contador__boton--menos size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Quitar una entrada VIP Ronroneo">
+                                    −
+                                </button>
+                                <span
+                                    class="contador__cantidad min-w-12 border-x-3 border-ink text-center font-display text-[1.3rem] leading-[2.8rem]"
+                                    aria-live="polite">
+                                    0
+                                </span>
+                                <button
+                                    type="button"
+                                    class="contador__boton--mas size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Añadir una entrada VIP Ronroneo">
+                                    +
+                                </button>
+                            </div>
+                            <p
+                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-ink text-[0.95rem]">
+                                Subtotal: <strong>0,00 €</strong>
+                            </p>
+                        </article>
+
+                        <article
+                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [--acento:var(--color-green)] [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-(--acento) [&.is-seleccionada]:shadow-nb"
+                            data-precio="8"
+                            data-nombre="Gatito (menores de 12)">
+                            <div class="flex-[1_1_260px]">
+                                <h2 class="mb-[0.3rem] font-display font-normal leading-[1.1] text-[1.75rem]">
+                                    Gatito <small class="font-body text-[0.9rem] font-bold">(menores de 12)</small>
+                                </h2>
+                                <p class="mb-[0.6rem] text-2xl leading-normal text-muted group-[.is-seleccionada]:text-ink">
+                                    Un día a elegir, siempre acompañado de un adulto.
+                                </p>
+                                <p
+                                    class="inline-block px-[0.6rem] py-[0.1rem] font-display text-[1.1rem] bg-(--acento) border-3 border-ink rounded-nb group-[.is-seleccionada]:bg-white">
+                                    8,00 €
+                                </p>
+                            </div>
+                            <div
+                                class="flex items-center overflow-hidden bg-white border-3 border-ink rounded-nb">
+                                <button
+                                    type="button"
+                                    class="contador__boton--menos size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Quitar una entrada infantil">
+                                    −
+                                </button>
+                                <span
+                                    class="contador__cantidad min-w-12 border-x-3 border-ink text-center font-display text-[1.3rem] leading-[2.8rem]"
+                                    aria-live="polite">
+                                    0
+                                </span>
+                                <button
+                                    type="button"
+                                    class="contador__boton--mas size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Añadir una entrada infantil">
+                                    +
+                                </button>
+                            </div>
+                            <p
+                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-ink text-[0.95rem]">
+                                Subtotal: <strong>0,00 €</strong>
+                            </p>
+                        </article>
+
+                        <p class="text-[0.9rem] text-muted">
+                            Máximo 10 entradas de cada tipo por compra.
+                        </p>
+                    </fieldset>
+
+                    <!-- ---------- 2. Datos de la compra ---------- -->
+                    <fieldset
+                        class="flex flex-col gap-[1.2rem] p-6 bg-arena border-3 border-ink rounded-nb shadow-nb max-[480px]:p-[1.2rem]">
+                        <legend
+                            class="flex items-center gap-[0.6rem] mb-[0.4rem] pr-[0.6rem] font-display text-2xl leading-normal">
+                            <span
+                                class="inline-flex size-[2.2rem] items-center justify-center rounded-full bg-ink text-[1.1rem] text-crema">
+                                2
+                            </span>
+                            Tus datos
+                        </legend>
+
+                        <div class="flex flex-wrap gap-[1.2rem]">
+                            <div class="flex flex-[1_1_240px] flex-col gap-[0.4rem]">
+                                <label
+                                    class="text-[0.9rem] font-bold tracking-[0.05em] uppercase"
+                                    for="nombre">
+                                    Nombre y apellidos
+                                </label>
+                                <input
+                                    class="px-4 py-[0.8rem] placeholder:text-[#757575] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[box-shadow,translate] duration-200 ease-in-out focus:outline-none focus:-translate-x-0.5 focus:-translate-y-0.5 focus:shadow-nb [&.is-error]:border-red [&.is-error]:shadow-nb-red [&.is-error]:focus:shadow-nb-red"
+                                    type="text"
+                                    id="nombre"
+                                    name="nombre"
+                                    placeholder="Ej. Pepita Bigotes"
+                                    autocomplete="name" />
+                            </div>
+                            <div class="flex flex-[1_1_240px] flex-col gap-[0.4rem]">
+                                <label
+                                    class="text-[0.9rem] font-bold tracking-[0.05em] uppercase"
+                                    for="email">
+                                    Email
+                                </label>
+                                <input
+                                    class="px-4 py-[0.8rem] placeholder:text-[#757575] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[box-shadow,translate] duration-200 ease-in-out focus:outline-none focus:-translate-x-0.5 focus:-translate-y-0.5 focus:shadow-nb [&.is-error]:border-red [&.is-error]:shadow-nb-red [&.is-error]:focus:shadow-nb-red"
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="tu@email.com"
+                                    autocomplete="email" />
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <!-- ---------- 3. Resumen y total ---------- -->
+                <aside
+                    class="sticky top-6 flex flex-[0_0_340px] flex-col gap-[1.2rem] p-6 bg-white border-3 border-ink rounded-nb shadow-nb-lg max-[860px]:static max-[860px]:basis-auto max-[480px]:p-[1.2rem]"
+                    aria-labelledby="resumen-titulo">
+                    <h2
+                        class="mb-[0.4rem] flex items-center gap-[0.6rem] pr-[0.6rem] font-display text-2xl font-normal leading-[1.1]"
+                        id="resumen-titulo">
+                        <span
+                            class="inline-flex size-[2.2rem] items-center justify-center rounded-full bg-ink text-[1.1rem] text-crema">
+                            3
+                        </span>
+                        Resumen
+                    </h2>
+
+                    <!-- El JavaScript rellena esta lista con las entradas elegidas -->
+                    <ul class="flex min-h-12 flex-col gap-2" id="resumen-lista">
+                        <li class="flex justify-between gap-4 text-[0.95rem] text-muted italic">
+                            Todavía no has elegido ninguna entrada.
+                        </li>
+                    </ul>
+
+                    <dl class="flex flex-col gap-[0.4rem] border-t-3 border-ink pt-4">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <dt>Entradas</dt>
+                            <dd class="font-bold whitespace-nowrap" id="total-entradas">0</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4">
+                            <dt>Subtotal</dt>
+                            <dd class="font-bold whitespace-nowrap" id="subtotal">0,00 €</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4">
+                            <dt>
+                                Gastos de gestión
+                                <small class="block text-[0.8rem] text-muted">(1,50 € por entrada)</small>
+                            </dt>
+                            <dd class="font-bold whitespace-nowrap" id="gastos">0,00 €</dd>
+                        </div>
+                        <div
+                            class="mt-[0.6rem] flex items-baseline justify-between gap-4 rounded-nb border-3 border-ink bg-yellow px-[0.8rem] py-[0.6rem] font-display text-[1.4rem]">
+                            <dt>Total</dt>
+                            <dd class="whitespace-nowrap" id="total">0,00 €</dd>
+                        </div>
+                    </dl>
+
+                    <button
+                        type="submit"
+                        class="w-full px-[1.4rem] py-[0.9rem] font-bold text-base uppercase tracking-[0.04em] bg-pink text-ink border-3 border-ink rounded-nb shadow-nb-sm cursor-pointer transition-[translate,box-shadow] duration-200 ease-in-out enabled:hover:-translate-x-0.5 enabled:hover:-translate-y-0.5 enabled:hover:shadow-nb enabled:active:translate-x-1 enabled:active:translate-y-1 enabled:active:shadow-[0_0_0_var(--color-ink)] disabled:cursor-not-allowed disabled:bg-arena disabled:opacity-60"
+                        id="boton-comprar"
+                        disabled>
+                        Comprar entradas
+                    </button>
+
+                    <!-- Aquí aparecen los avisos de error o de compra realizada.
+                         "empty:hidden" lo oculta mientras no tenga texto.
+                         El JS le añade el color (rojo / verde) según el caso. -->
+                    <p
+                        class="rounded-nb border-3 border-ink px-4 py-[0.8rem] font-bold empty:hidden"
+                        id="mensaje"
+                        role="status"
+                        aria-live="polite"></p>
+                </aside>
+            </form>
+        </main>
+
+    
+    </section>
+
+
+  
 
   <!-- ============ FAQ SECTION  ============ -->
 
