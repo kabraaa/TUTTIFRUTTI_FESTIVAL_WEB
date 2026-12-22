@@ -2390,7 +2390,6 @@
 }
 
 
-
 /* ---------- SPOTIFY: REPRODUCTOR COMPACTO ---------- */
 
 #playlist .phone-player {
@@ -3392,7 +3391,6 @@ html.home-page {
 }
 
 
-
 /* ESCRITORIO: columna central a toda altura, sin invadir titulo ni CTA. */
 @media (min-width: 1024px) and (min-height: 561px) and (prefers-reduced-motion: no-preference) {
     #merch.is-scroll-enabled .merch-scroll-content {
@@ -3750,15 +3748,6 @@ html.home-page {
         height: 18px;
     }
 
-    /* El iframe oficial conserva sus 80px y su funcionamiento.
-       Solo se ajusta el espacio reservado a los textos externos. */
-    .home-page #playlist .phone-player {
-        flex: 0 0 184px;
-        height: 184px;
-        min-height: 184px;
-        max-height: 184px;
-    }
-
     .home-page #playlist .phone-player-placeholder p {
         font-size: 1rem;
         line-height: 1.2;
@@ -4025,15 +4014,26 @@ html.home-page {
     }
 }
 
-
 /* =========================================================
-   19.2. TELÉFONO — SPOTIFY RESPONSIVE
-   Funciona con y sin movimiento reducido
+   19.2. TELÉFONO — SPOTIFY COMPACTO Y ACCESIBLE
    ========================================================= */
 
-@media (max-width: 1023px) {
+/* Evitar que Lenis desactive la interacción con Spotify */
 
-    /* Evitar problemas de interacción con elementos 3D */
+.home-page #playlist .phone-embed,
+.home-page #playlist .phone-embed iframe {
+    pointer-events: auto !important;
+    touch-action: auto;
+}
+
+.home-page #playlist .playlist-phone::after {
+    pointer-events: none !important;
+}
+
+
+/* MÓVIL Y TABLET */
+
+@media (max-width: 1023px) {
 
     .home-page #playlist .playlist-phone-perspectiva {
         perspective: none;
@@ -4043,25 +4043,26 @@ html.home-page {
         transform: none !important;
     }
 
-    /* Reproductor con espacio suficiente para sus controles */
+    /* Contenedor compacto */
 
     .home-page #playlist .phone-player {
         position: relative;
 
-        flex: 0 0 256px;
+        flex: 0 0 172px;
 
         width: 100%;
-        height: 256px;
-        min-height: 256px;
-        max-height: 256px;
+        height: 172px;
+        min-height: 172px;
+        max-height: 172px;
 
         padding: 6px 4px;
 
         pointer-events: auto;
         touch-action: auto;
+        box-sizing: border-box;
     }
 
-    /* Contenedor del reproductor oficial */
+    /* Reproductor oficial pequeño */
 
     .home-page #playlist .phone-embed {
         position: relative;
@@ -4070,18 +4071,16 @@ html.home-page {
         min-width: 0;
         max-width: 100%;
 
-        height: 152px;
-        min-height: 152px;
-        max-height: 152px;
+        height: 80px;
+        min-height: 80px;
+        max-height: 80px;
 
-        pointer-events: auto;
-        touch-action: auto;
-
-        border-radius: 12px;
         overflow: hidden;
-    }
+        border-radius: 10px;
 
-    /* Iframe oficial de Spotify */
+        pointer-events: auto !important;
+        touch-action: auto;
+    }
 
     .home-page #playlist .phone-embed iframe {
         display: block;
@@ -4089,17 +4088,19 @@ html.home-page {
         width: 100% !important;
         max-width: 100% !important;
 
-        height: 152px !important;
-        min-height: 152px !important;
+        height: 80px !important;
+        min-height: 80px !important;
+        max-height: 80px !important;
 
         border: 0;
+        border-radius: 10px;
 
-        transform: none;
-        pointer-events: auto;
+        transform: none !important;
+        pointer-events: auto !important;
         touch-action: auto;
     }
 
-    /* Lista independiente del scroll de la web */
+    /* Mantener el scroll independiente de las canciones */
 
     .home-page #playlist .phone-track-scroll {
         flex: 1 1 0;
@@ -4116,7 +4117,7 @@ html.home-page {
         touch-action: pan-y;
     }
 
-    /* Botones táctiles */
+    /* Botones táctiles de la lista */
 
     .home-page #playlist .phone-track-button {
         min-height: 53px;
@@ -4130,27 +4131,456 @@ html.home-page {
         pointer-events: auto;
     }
 
-    /* Enlace alternativo a Spotify */
+    /* Enlace alternativo */
 
     .home-page #playlist .phone-spotify-link {
         height: 44px;
         min-height: 44px;
 
         font-size: .875rem;
+        line-height: 1.2;
 
         touch-action: manipulation;
         pointer-events: auto;
     }
 
-    /* Instrucciones de reproducción */
-
     .home-page #playlist .phone-player-notice {
-        height: 40px;
-        min-height: 40px;
+        height: 32px;
+        min-height: 32px;
 
-        font-size: .8125rem;
+        padding: 0 3px;
+
+        font-size: .75rem;
         line-height: 1.3;
-
         text-align: center;
     }
+}
+
+
+/* Aprovechar el ancho en móviles pequeños */
+
+@media (max-width: 360px) {
+
+    .home-page #playlist .playlist-editorial {
+        padding-inline: 4px;
+    }
+
+    .home-page #playlist .phone-player {
+        padding-inline: 2px;
+    }
+}
+
+
+/* Compatibilidad con movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page #playlist .phone-player,
+    .home-page #playlist .phone-embed,
+    .home-page #playlist .phone-embed iframe {
+        animation: none !important;
+        transition: none !important;
+
+        pointer-events: auto !important;
+    }
+}
+
+/* =========================================================
+   20. TICKETS — ESTILOS EXCLUSIVOS
+   Añadir al final del styles.css compartido.
+   ========================================================= */
+
+.tickets-page,
+.tickets-page body {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.tickets-page #contenido,
+.tickets-page #contenido > section,
+.tickets-page #formulario-compra,
+.tickets-page #formulario-compra > *,
+.tickets-page #formulario-compra fieldset {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Portada de entradas: reutiliza .tres-dias y .cortina. */
+
+.tickets-page #tickets-hero {
+    min-height: 100svh;
+    height: auto;
+}
+
+.tickets-page #tickets-hero .cortina2-mitad {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 50%;
+    height: 100%;
+    min-width: 0;
+    background: var(--color-blanco);
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.tickets-page #tickets-hero .cortina2-txt {
+    position: static;
+    translate: none;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding-inline: clamp(8px, 2vw, 24px);
+    text-align: center;
+    font-family: var(--font-titulo);
+    font-size: clamp(3rem, 11vw, 11rem);
+    line-height: .9;
+    color: var(--color-negro);
+    overflow-wrap: anywhere;
+}
+
+.tickets-page #titulo-portada-tickets {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+/* Compra: conserva el layout Tailwind y sus dos columnas. */
+
+.tickets-page #formulario-compra fieldset {
+    min-inline-size: 0;
+}
+
+.tickets-page #formulario-compra legend {
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+.tickets-page #formulario-compra .entrada {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tickets-page #formulario-compra .entrada > div {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tickets-page #formulario-compra .entrada h2,
+.tickets-page #formulario-compra .entrada p,
+.tickets-page #resumen-lista li > span,
+.tickets-page #mensaje {
+    overflow-wrap: anywhere;
+}
+
+.tickets-page #formulario-compra input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tickets-page #formulario-compra input:focus-visible,
+.tickets-page #formulario-compra button:focus-visible,
+.tickets-page #faq button:focus-visible {
+    outline: 3px solid var(--color-negro);
+    outline-offset: 3px;
+}
+
+.tickets-page #formulario-compra input.is-error {
+    border-color: var(--color-rojo);
+    outline-color: var(--color-rojo);
+}
+
+.tickets-page #formulario-compra .entrada button {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+.tickets-page #resumen-lista li strong {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* FAQ: mantiene el acordeón original de Alpine. */
+
+.tickets-page #faq {
+    min-height: 100svh;
+    padding-block: clamp(32px, 5vw, 80px);
+}
+
+.tickets-page #faq button {
+    min-height: 44px;
+    touch-action: manipulation;
+    gap: 12px;
+}
+
+.tickets-page #faq button > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tickets-page #faq button > svg {
+    margin-left: 0;
+}
+
+.tickets-page #faq [role="region"] {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+/* En tablet, la cabecera compartida conserva su cuadrícula. */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .tickets-page .cabecera nav > div:first-child > ul {
+        gap: clamp(12px, 2.2vw, 24px);
+    }
+}
+
+/* Móvil: mismos elementos, sin recortes ni scroll lateral. */
+
+@media (max-width: 767px) {
+    .tickets-page #tickets-hero .cortina2-txt {
+        font-size: clamp(1.7rem, 8.5vw, 3.8rem);
+    }
+
+    .tickets-page #titulo-portada-tickets {
+        font-size: clamp(2.4rem, 10vw, 4.5rem);
+    }
+
+    .tickets-page #tickets-title {
+        font-size: clamp(2.8rem, 11vw, 5rem);
+    }
+
+    .tickets-page #faq-title {
+        font-size: clamp(3.2rem, 16vw, 7rem);
+    }
+
+    .tickets-page #faq .faq-cab-sub {
+        margin-bottom: 2rem;
+    }
+
+    .tickets-page #faq .faq-cabecera + div {
+        padding: clamp(16px, 4.5vw, 32px);
+    }
+
+    .tickets-page #faq [role="region"] {
+        font-size: 1rem;
+    }
+
+    .tickets-page .footer > div:first-child > div:nth-child(2) {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: clamp(20px, 5vw, 40px);
+    }
+
+    .tickets-page .footer a {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 480px) {
+    .tickets-page #formulario-compra {
+        margin-top: 2.5rem;
+    }
+
+    .tickets-page #formulario-compra .entrada {
+        padding: 1rem;
+    }
+
+    .tickets-page #formulario-compra .entrada > div:first-of-type {
+        flex-basis: 100%;
+    }
+
+    .tickets-page #formulario-compra .ticket-selling-badge {
+        position: static;
+        align-self: flex-start;
+        margin-bottom: .15rem;
+        max-width: 100%;
+        font-size: 1.1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .tickets-page #formulario-compra input {
+        font-size: 1rem;
+    }
+
+    .tickets-page #formulario-compra aside dt,
+    .tickets-page #formulario-compra aside dd {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .tickets-page #formulario-compra aside dd {
+        white-space: normal;
+    }
+}
+
+/* Accesibilidad: eliminar movimiento ornamental, conservar estados. */
+
+@media (prefers-reduced-motion: reduce) {
+    .tickets-page #tickets-hero .cortina,
+    .tickets-page .estela {
+        display: none !important;
+    }
+
+    .tickets-page .cinta-pista {
+        animation: none !important;
+    }
+
+    .tickets-page #contenido *,
+    .tickets-page .cabecera *,
+    .tickets-page .footer * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .tickets-page #tickets-hero .linea-texto,
+    .tickets-page .tickets-cab-titulo,
+    .tickets-page .tickets-cab-sub,
+    .tickets-page .faq-cab-titulo,
+    .tickets-page .faq-cab-sub {
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .tickets-page #formulario-compra .entrada,
+    .tickets-page #formulario-compra input,
+    .tickets-page #boton-comprar {
+        translate: none !important;
+    }
+
+    .tickets-page .boton,
+    .tickets-page .red-social {
+        transform: none !important;
+    }
+
+    /* La rotación del icono FAQ se mantiene: indica abierto/cerrado.
+       Solo se suprime su transición. */
+}
+
+/* =========================================================
+   21. TICKETS — AJUSTE VISUAL DE LA PORTADA
+   ========================================================= */
+
+.tickets-page #tickets-hero .cortina2-txt {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    min-height: 48svh;
+
+    padding-block: 2rem;
+    padding-inline: clamp(8px, 2vw, 24px);
+}
+
+
+/* MÓVIL — Mayor presencia de las franjas */
+
+@media (max-width: 767px) {
+
+    .tickets-page #tickets-hero .cortina2-txt {
+        min-height: 64svh;
+
+        padding-block: 1.5rem;
+        padding-inline: 8px;
+    }
+}
+
+
+/* Móvil en horizontal */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .tickets-page #tickets-hero .cortina2-txt {
+        min-height: 70svh;
+        padding-block: 12px;
+    }
+}
+
+
+/* =========================================================
+   22. TICKETS — UNIFICACIÓN DEL FOOTER CON LA HOME
+   ========================================================= */
+
+.tickets-page .footer {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    line-height: 1.5;
+}
+
+
+/* Responsive: misma adaptación que la Home */
+
+@media (max-width: 1023px) {
+
+    .tickets-page .footer {
+        overflow-x: clip;
+    }
+}
+
+
+/* Formato móvil */
+
+@media (max-width: 767px) {
+
+    .tickets-page .footer {
+        font-size: 1.0625rem;
+        line-height: 1.5;
+    }
+
+    /* Misma distribución y separación de los enlaces */
+
+    .tickets-page .footer > div:first-child > div:nth-child(2) {
+        min-width: 0;
+
+        flex-wrap: nowrap;
+        gap: clamp(12px, 5vw, 32px);
+    }
+
+    .tickets-page .footer a {
+        overflow-wrap: normal;
+    }
+
+    /* Correo electrónico */
+
+    .tickets-page .footer a[href^="mailto:"] {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Textos legales y copyright */
+
+    .tickets-page .footer > div:last-child {
+        font-size: .875rem;
+        line-height: 1.5;
+    }
+}
+
+
+/* =========================================================
+   23. TICKETS — TRANSICIÓN ENTRE FAQ Y FOOTER
+   ========================================================= */
+
+.tickets-page #faq {
+    padding-bottom: calc(clamp(32px, 5vw, 80px) + 2rem);
+}
+
+.tickets-page .footer {
+    position: relative;
+    margin-top: -2rem;
+
+    border-radius: 2rem 2rem 0 0;
+    background-color: var(--color-negro);
+
+    z-index: 1;
 }
