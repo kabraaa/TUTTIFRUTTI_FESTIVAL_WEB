@@ -3749,3 +3749,58 @@ desktopShader.addEventListener?.(
     actualizarTotal();
 
 })();
+
+/* =========================================================
+   12. MODO CLARO / OSCURO (SOL / LUNA)
+   ========================================================= */
+(() => {
+  const STORAGE_KEY = "tuttifrutti-tema";
+  const root = document.documentElement;
+  const botonesTema = [...document.querySelectorAll("[data-theme-toggle]")];
+  if (!botonesTema.length) return;
+
+  function aplicarTema(tema, guardar = true) {
+    const esOscuro = tema === "dark";
+    if (esOscuro) {
+      root.dataset.theme = "dark";
+    } else {
+      delete root.dataset.theme;
+    }
+
+    botonesTema.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(esOscuro));
+      btn.setAttribute(
+        "aria-label",
+        esOscuro ? "Activar modo claro" : "Activar modo oscuro"
+      );
+    });
+
+    if (guardar) {
+      try {
+        localStorage.setItem(STORAGE_KEY, esOscuro ? "dark" : "light");
+      } catch (e) {}
+    }
+
+    // Refresca el shader estático de playlist si está montado
+    window.dispatchEvent(new CustomEvent("tuttifrutti:themechange", { detail: { dark: esOscuro } }));
+  }
+
+  let inicial = "light";
+  try {
+    const guardado = localStorage.getItem(STORAGE_KEY);
+    if (guardado === "dark" || guardado === "light") {
+      inicial = guardado;
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      inicial = "dark";
+    }
+  } catch (e) {}
+
+  aplicarTema(inicial, false);
+
+  botonesTema.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const siguiente = root.dataset.theme === "dark" ? "light" : "dark";
+      aplicarTema(siguiente, true);
+    });
+  });
+})();
