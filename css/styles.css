@@ -522,20 +522,7 @@
     text-align: center;
     font-family: var(--font-titulo);
     font-size: clamp(3rem, 11vw, 11rem);
-    line-height: 1;
-    color: var(--color-negro);
-    /* white-space: nowrap; */
-  }
-
-  .cortina3-txt {
-    position: absolute;
-    top: 50%;
-    /* width: 10px */
-    translate: 0 -50%;
-    text-align: center;
-    font-family: var(--font-titulo);
-    font-size: clamp(3rem, 11vw, 11rem);
-    line-height: 1;
+    line-height: 0.90;
     color: var(--color-negro);
     /* white-space: nowrap; */
   }
