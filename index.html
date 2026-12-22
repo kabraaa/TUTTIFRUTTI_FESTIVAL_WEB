@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="home-page">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,9 +35,14 @@
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
     <!-- Tu hoja de estilos -->
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- MODEL VIEWER -->
+<script type="module"
+        src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+</script>
   </head>
 
-  <body class="bg-blanco text-negro font-texto">
+<body class="bg-blanco text-negro font-texto w-full min-w-0 max-w-full">
 
     <!-- ===================== TELÓN DE INICIO (rojo) ===================== -->
     <div id="telon" class="telon" aria-hidden="true">
@@ -84,7 +89,7 @@
       </nav>
     </header>
 
-    <main>
+<main class="w-full min-w-0 max-w-full">
 
       <!-- ===================== PORTADA ===================== -->
       <section id="inicio" class="px-4 md:px-8 pt-10 md:pt-14 pb-12 text-center" aria-labelledby="titulo-festival">
@@ -113,160 +118,824 @@
         </div>
       </div>
 
-      <!-- ===================== THREE DAYS (cortina blanca) ===================== -->
-      <section id="about" class="tres-dias" aria-labelledby="titulo-tres-dias">
-        <div class="cortina" aria-hidden="true">
-          <div class="cortina-mitad cortina-izq"></div>
-          <div class="cortina-mitad cortina-der"></div>
+      <!-- ===================== THREE DAYS (cortina verde + 3 TARJETAS) ===================== -->
+<section id="about" class="tres-dias" aria-labelledby="titulo-tres-dias">
+  <div class="cortina" aria-hidden="true">
+    <div class="cortina-mitad cortina-izq"></div>
+    <div class="cortina-mitad cortina-der"></div>
+  </div>
+
+  <span class="circulo-sandia circulo-izq" aria-hidden="true"></span>
+  <span class="circulo-sandia circulo-der" aria-hidden="true"></span>
+
+  <div class="about-contenido">
+    <h2 id="titulo-tres-dias" class="titulo-seccion relative z-[2]">
+      <span class="linea"><span class="linea-texto"><span class="about-word">Three</span> <span class="about-word">days,</span></span></span>
+      <span class="linea"><span class="linea-texto"><span class="about-word">different</span> <span class="about-word">worlds,</span></span></span>
+      <span class="linea"><span class="linea-texto"><span class="about-word">one</span> <span class="about-word">frequency</span></span></span>
+    </h2>
+
+    <!-- CONTENEDOR DE LAS 3 TARJETAS -->
+    <div class="about-tarjetas relative z-[3]">
+      <!-- TARJETA DÍA 01 -->
+      <article class="tarjeta-dia tarjeta-dia-1">
+        <div class="tarjeta-header">
+          <span class="dia-numero">01</span>
+          <span class="dia-etiqueta">Friday 26 March</span>
         </div>
+        <div class="tarjeta-cuerpo">
+          <h3 class="tarjeta-titulo">THE AWAKENING</h3>
+          <p class="tarjeta-desc">Electronic pioneers, hypnotic beats and global sounds opening the frequency.</p>
+        </div>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-headliner">BTS · CALVIN HARRIS · BECKY G</span>
+        </div>
+      </article>
 
-        <span class="circulo-sandia circulo-izq" aria-hidden="true"></span>
-        <span class="circulo-sandia circulo-der" aria-hidden="true"></span>
+      <!-- TARJETA DÍA 02 -->
+      <article class="tarjeta-dia tarjeta-dia-2">
+        <div class="tarjeta-header">
+          <span class="dia-numero">02</span>
+          <span class="dia-etiqueta">Saturday 27 March</span>
+        </div>
+        <div class="tarjeta-cuerpo">
+          <h3 class="tarjeta-titulo">NEON JUNGLE</h3>
+          <p class="tarjeta-desc">Urban explosion, pop icons and raw energy across four massive stages.</p>
+        </div>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-headliner">BRUNO MARS · KAROL G · LISA</span>
+        </div>
+      </article>
 
-        <h2 id="titulo-tres-dias" class="titulo-seccion relative z-[1]">
-          <span class="linea"><span class="linea-texto">Three days,</span></span>
-          <span class="linea"><span class="linea-texto">differnt worlds,</span></span>
-          <span class="linea"><span class="linea-texto">one frequency</span></span>
-        </h2>
-      </section>
+      <!-- TARJETA DÍA 03 -->
+      <article class="tarjeta-dia tarjeta-dia-3">
+        <div class="tarjeta-header">
+          <span class="dia-numero">03</span>
+          <span class="dia-etiqueta">Sunday 28 March</span>
+        </div>
+        <div class="tarjeta-cuerpo">
+          <h3 class="tarjeta-titulo">THE CLIMAX</h3>
+          <p class="tarjeta-desc">Unforgettable closing sets, legendary anthems and collective ecstasy.</p>
+        </div>
+        <div class="tarjeta-footer">
+          <span class="tarjeta-headliner">PITBULL · DUA LIPA · DOJA CAT</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <section class="px-6 py-20 md:py-28" aria-label="Sobre el festival">
-        <p class="texto-intro revelar">
-          Sound Fest brings together electronic music, emerging talent and international artist in a space where music and creativity meet
-        </p>
-      </section>
 
-      <!-- ===================== LINEUP (scroll horizontal) ===================== -->
-      <section id="lineup" class="artistas" aria-label="Lineup">
-        <div class="artistas-pista">
+<section class="px-6 pt-3 pb-10 md:pt-4 md:pb-14" aria-label="Sobre el festival">
+  <p class="texto-intro-suelto revelar">
+    SOUND FEST BRINGS TOGETHER ELECTRONIC MUSIC, EMERGING TALENT AND INTERNATIONAL ARTIST IN A SPACE WHERE MUSIC AND CREATIVITY MEET
+  </p>
+</section>
 
-          <!-- Panel 1 · Olivia Rodrigo -->
-          <article class="panel-artista">
+  <!-- Aquí conserva tu título, textos, visor 3D del .glb o lo que ya tengas -->
+
+  <div class="gallery">
+    <ul class="cards">
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-01.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-02.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-03.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-04.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-05.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-06.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-07.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-01.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-02.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-03.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-04.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-05.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-06.png)"></li>
+      <li style="background-image: url(https://assets.codepen.io/16327/portrait-number-07.png)"></li>
+    </ul>
+
+  </div>
+  <div class="drag-proxy"></div>
+</section>
+      <!-- ===================== LINEUP · SCROLL HORIZONTAL ===================== -->
+
+<section id="lineup" class="artistas" aria-label="Lineup">
+
+    <div class="artistas-pista">
+
+        <!-- DAY 01 · BTS -->
+
+        <article class="panel-artista">
+
             <div class="panel-info bg-lima text-negro">
-              <div class="artista-texto">
-                <p class="font-titulo text-x1 md:text-3xl uppercase">Friday 26th</p>
-                <h3 class="artista-nombre">Olivia<br>Rodrigo</h3>
-                <p class="text-base md:text-xl uppercase mt-3">22H - Main stage</p>
-              </div>
-              <!-- ENLACE + RUTA: código de Spotify -->
-              <a 
-                class="spotify-code" 
-                href="https://open.spotify.com/intl-es/artist/1McMsnEElThX1knmY4oliG?si=YcjQoeZdTVGqRv9pnMX5Cw"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Escuchar a Olivia Rodrigo en Spotify"
-              >
-                <img src="media/barras_spoty.webp" alt="Código de Spotify de Olivia Rodrigo">
-              </a>
-            </div>
-            <figure class="panel-foto">
-              <!-- RUTA: foto -->
-              <img src="media/olivia_rodrigo.webp" alt="Olivia Rodrigo" loading="lazy">
-            </figure>
-          </article>
 
-          <!-- Panel 2 · Doja Cat -->
-          <article class="panel-artista">
+                <div class="artista-texto">
+
+                    <p class="font-titulo text-xl md:text-3xl uppercase">
+                        Friday 26th
+                    </p>
+
+                    <h3 class="artista-nombre">
+                        BTS
+                    </h3>
+
+                    <p class="text-base md:text-xl uppercase mt-3">
+                        Closing act
+                    </p>
+
+                </div>
+
+                <a class="spotify-code"
+                   href="https://open.spotify.com/artist/3Nrfpe0tUJi4K4DXYWgMUX"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Escuchar a BTS en Spotify">
+
+                    <img
+                        src="https://scannables.scdn.co/uri/plain/png/000000/white/640/spotify:artist:3Nrfpe0tUJi4K4DXYWgMUX"
+                        alt="Código de Spotify de BTS">
+
+                </a>
+
+            </div>
+
+            <figure class="panel-foto">
+
+                <img
+                    src="media/bts_lineup.webp"
+                    alt="BTS · Tuttifrutti Festival Day 01"
+                    width="1254"
+                    height="1254"
+                    loading="lazy"
+                    decoding="async">
+
+            </figure>
+
+        </article>
+
+
+        <!-- DAY 02 · BRUNO MARS -->
+
+        <article class="panel-artista">
+
             <div class="panel-info bg-rojo text-blanco">
-              <div class="artista-texto">
-                <p class="font-titulo text-xl md:text-3xl uppercase">Saturday 27th</p>
-                <h3 class="artista-nombre">Doja<br>Cat</h3>
-                <p class="text-base md:text-xl uppercase mt-3">20H - Up stage</p>
-              </div>
-              <!-- ENLACE + RUTA: código de Spotify -->
-              <a 
-                class="spotify-code" 
-                href="https://open.spotify.com/intl-es/artist/5cj0lLjcoR7YOSnhnX0Po5?si=PR54zJLAQ7K9E19qhBAIJw"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Escuchar a Doja Cat en Spotify"
-              > 
-                <img src="media/barras_spoty.webp" alt="Código de Spotify de Doja Cat">
-              </a>
+
+                <div class="artista-texto">
+
+                    <p class="font-titulo text-xl md:text-3xl uppercase">
+                        Saturday 27th
+                    </p>
+
+                    <h3 class="artista-nombre">
+                        Bruno<br>Mars
+                    </h3>
+
+                    <p class="text-base md:text-xl uppercase mt-3">
+                        Closing act
+                    </p>
+
+                </div>
+
+                <a class="spotify-code"
+                   href="https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Escuchar a Bruno Mars en Spotify">
+
+                    <img
+                        src="https://scannables.scdn.co/uri/plain/png/000000/white/640/spotify:artist:0du5cEVh5yTK9QJze8zA0C"
+                        alt="Código de Spotify de Bruno Mars">
+
+                </a>
+
             </div>
+
             <figure class="panel-foto">
-              <img src="media/doja_cat.webp" alt="Doja Cat" loading="lazy">
-            </figure>
-          </article>
 
-          <!-- Panel 3 · BTS -->
-          <article class="panel-artista">
-            <div class="panel-info bg-verde text-blanco">
-              <div class="artista-texto">
-                <p class="font-titulo text-xl md:text-3xl uppercase">Sunday 28th</p>
-                <h3 class="artista-nombre">BTS</h3>
-                <p class="text-base md:text-xl uppercase mt-3">21H - Main stage</p>
-              </div>
-              <a 
-                class="spotify-code" 
-                href="https://open.spotify.com/intl-es/artist/3Nrfpe0tUJi4K4DXYWgMUX?si=s521ZlvkSBSG-qU8obNVGg"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Escuchar a BTS en Spotify"
-              > 
-                <img src="media/barras_spoty.webp" alt="Código de Spotify de BTS">
-              </a>
+                <img
+                    src="media/bruno_mars_lineup.webp"
+                    alt="Bruno Mars · Tuttifrutti Festival Day 02"
+                    width="1254"
+                    height="1254"
+                    loading="lazy"
+                    decoding="async">
+
+            </figure>
+
+        </article>
+
+
+        <!-- DAY 03 · PITBULL -->
+
+        <article class="panel-artista">
+
+            <div class="panel-info bg-verde text-negro">
+
+                <div class="artista-texto">
+
+                    <p class="font-titulo text-xl md:text-3xl uppercase">
+                        Sunday 28th
+                    </p>
+
+                    <h3 class="artista-nombre">
+                        Pitbull
+                    </h3>
+
+                    <p class="text-base md:text-xl uppercase mt-3">
+                        Closing act
+                    </p>
+
+                </div>
+
+                <a class="spotify-code"
+                   href="https://open.spotify.com/artist/0TnOYISbd1XYRBk9myaseg"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Escuchar a Pitbull en Spotify">
+
+                    <img
+                        src="https://scannables.scdn.co/uri/plain/png/000000/white/640/spotify:artist:0TnOYISbd1XYRBk9myaseg"
+                        alt="Código de Spotify de Pitbull">
+
+                </a>
+
             </div>
+
             <figure class="panel-foto">
-              <img src="media/bts.webp" alt="Conan Gray" loading="lazy">
+
+                <img
+                    src="media/pitbull_lineup.webp"
+                    alt="Pitbull · Tuttifrutti Festival Day 03"
+                    width="1254"
+                    height="1254"
+                    loading="lazy"
+                    decoding="async">
+
             </figure>
-          </article>
 
-        </div>
-      </section>
+        </article>
 
-      <!-- ===================== FIND YOUR PLAYLIST ===================== -->
-      <section class="pt-16 md:pt-24" aria-labelledby="titulo-playlist">
-        <div class="flex flex-wrap items-end justify-between gap-4 px-3 md:px-2 border-b-2 border-negro">
-          <h2 id="titulo-playlist" class="font-titulo uppercase leading-[0.85] text-[clamp(3rem,10.5vw,10rem)] revelar">Find your playlist</h2>
-          <!-- ENLACE -->
-          <a class="boton mb-4 md:mb-8 md:mr-4" href="#lineup">Lineup &gt;</a>
-        </div>
-        <figure class="playlist-foto">
-          <!-- RUTA: imagen de la playlist -->
-          <img src="img/playlist.jpg" alt="Móvil con una playlist del festival" loading="lazy">
-        </figure>
-      </section>
+    </div>
 
-      <!-- ===================== MERCH (scroll horizontal) ===================== -->
-      <section id="merch" class="merch" aria-label="Merch">
-        <div class="merch-pista" aria-hidden="true">
-          <!-- Panel 1 · SOUND GOOD (blanco) -->
-          <div class="merch-panel bg-blanco text-lima">
-            <div class="merch-columnas">
-              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
+</section>
+
+<!-- ===================== FIN LINEUP ===================== -->
+<!-- ===================== FIND YOUR PLAYLIST · V2 ===================== -->
+<section id="playlist"
+         class="pt-16 md:pt-24"
+         aria-labelledby="titulo-playlist">
+
+  <!-- TÍTULO DE LA SECCIÓN -->
+  <div class="flex flex-wrap items-end justify-between gap-4 px-3 md:px-2 border-b-2 border-negro">
+
+    <h2 id="titulo-playlist"
+        class="font-titulo uppercase leading-[0.85] text-[clamp(3rem,10.5vw,10rem)] revelar">
+      Find your playlist
+    </h2>
+
+    <a class="boton mb-4 md:mb-8 md:mr-4"
+       href="#lineup">
+      Lineup &gt;
+    </a>
+
+  </div>
+
+  <!-- ESCENARIO DEL TELÉFONO -->
+  <div class="playlist-stage relative isolate overflow-hidden"
+       data-playlist-stage
+       data-day="all">
+
+    <!-- SHADER WEBGL -->
+    <canvas class="playlist-shader"
+            aria-hidden="true">
+    </canvas>
+
+    <div class="playlist-editorial relative z-[1] mx-auto grid max-w-[100rem]
+                grid-cols-1 items-center gap-8 px-1.5 py-10 sm:px-5 md:px-8
+                lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10 lg:py-12">
+
+      <!-- TEXTO IZQUIERDO -->
+      <div class="playlist-presentacion min-w-0 px-3 text-center lg:px-0 lg:text-left">
+
+        <p class="playlist-kicker">
+          Tuttifrutti Festival · 2027
+        </p>
+
+        <p class="playlist-manifiesto font-titulo uppercase">
+          Turn it<br class="hidden lg:block">
+          up<span>.</span>
+        </p>
+
+        <p class="playlist-descripcion mx-auto lg:mx-0">
+          Three days, one frequency.
+          Pick your day and discover the music before the festival.
+        </p>
+
+      </div>
+
+      <!-- TELÉFONO INTERACTIVO -->
+      <div class="playlist-phone-entrada relative mx-auto"
+           data-phone-entrada>
+
+        <div class="playlist-phone-perspectiva">
+
+          <div class="playlist-phone" data-phone>
+
+            <!-- BOTONES FÍSICOS -->
+            <span class="phone-side phone-silent" aria-hidden="true"></span>
+            <span class="phone-side phone-volume-a" aria-hidden="true"></span>
+            <span class="phone-side phone-volume-b" aria-hidden="true"></span>
+            <span class="phone-side phone-power" aria-hidden="true"></span>
+
+            <!-- PANTALLA INTERACTIVA -->
+            <div class="playlist-phone-screen">
+
+              <!-- BARRA DE ESTADO -->
+              <div class="phone-status" aria-hidden="true">
+
+                <span>09:41</span>
+
+                <span class="phone-camera"></span>
+
+                <span class="phone-status-icons">
+
+                  <svg viewBox="0 0 16 12"
+                       width="13"
+                       height="10"
+                       fill="currentColor">
+
+                    <rect x="1" y="8" width="2" height="3" rx=".5"/>
+                    <rect x="5" y="5" width="2" height="6" rx=".5"/>
+                    <rect x="9" y="2" width="2" height="9" rx=".5"/>
+                    <rect x="13" y="0" width="2" height="11" rx=".5"/>
+
+                  </svg>
+
+                  <svg viewBox="0 0 24 12"
+                       width="18"
+                       height="10"
+                       fill="none">
+
+                    <rect x="1" y="1" width="20" height="10"
+                          rx="2" stroke="currentColor"/>
+
+                    <rect x="3" y="3" width="16" height="6"
+                          rx="1" fill="currentColor"/>
+
+                    <path d="M23 4v4"
+                          stroke="currentColor"
+                          stroke-linecap="round"/>
+
+                  </svg>
+
+                </span>
+
+              </div>
+
+              <!-- CABECERA DE LA APLICACIÓN -->
+              <div class="phone-app-header">
+
+                <span class="phone-app-brand">
+                  TUTTIFRUTTI<span>.</span>
+                </span>
+
+                <span class="phone-app-label">
+                  ON SPOTIFY
+                </span>
+
+              </div>
+
+              <!-- PORTADA DE LAS PLAYLISTS -->
+              <div class="phone-cover" aria-hidden="true">
+
+                <div class="phone-cover-shirts">
+
+                  <img data-cover-day="1"
+                       src="media/merch/TUTTIFRUTTI_camiseta_DIA1_BLANCA_TRASERA.webp"
+                       alt=""
+                       loading="lazy"
+                       decoding="async">
+
+                  <img data-cover-day="2"
+                       src="media/merch/TUTTIFRUTTI_camiseta_DIA2_BLANCA_TRASERA.webp"
+                       alt=""
+                       loading="lazy"
+                       decoding="async">
+
+                  <img data-cover-day="3"
+                       src="media/merch/TUTTIFRUTTI_camiseta_DIA3_BLANCA_TRASERA.webp"
+                       alt=""
+                       loading="lazy"
+                       decoding="async">
+
+                </div>
+
+                <span class="phone-cover-caption"
+                      data-phone-cover-caption>
+                  FESTIVAL<br>PLAYLIST
+                </span>
+
+              </div>
+
+              <!-- FILTROS DE DÍA -->
+              <div class="phone-filter"
+                   role="group"
+                   aria-label="Filter playlist by festival day">
+
+                <button type="button"
+                        data-playlist-day="all"
+                        aria-pressed="true">
+                  All
+                </button>
+
+                <button type="button"
+                        data-playlist-day="1"
+                        aria-pressed="false">
+                  Day 01
+                </button>
+
+                <button type="button"
+                        data-playlist-day="2"
+                        aria-pressed="false">
+                  Day 02
+                </button>
+
+                <button type="button"
+                        data-playlist-day="3"
+                        aria-pressed="false">
+                  Day 03
+                </button>
+
+              </div>
+
+              <!-- TÍTULO DE LA LISTA -->
+              <div class="phone-list-heading">
+
+                <h3 data-playlist-name>
+                  Festival selection
+                </h3>
+
+                <span data-playlist-count>
+                  30 tracks
+                </span>
+
+              </div>
+
+              <!-- SCROLL INTERNO: LENIS NO INTERFIERE -->
+              <div class="phone-track-scroll"
+                   data-playlist-scroll
+                   data-lenis-prevent
+                   tabindex="0"
+                   aria-label="Festival songs">
+
+                <ol class="phone-tracks"
+                    data-playlist-tracks>
+                </ol>
+
+                <noscript>
+                  <p class="phone-nojs">
+
+                    Enable JavaScript to choose a song.
+
+                    <a href="https://open.spotify.com/track/1ri9ZUkBJVFUdgwzCnfcYs"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                      Listen on Spotify
+                    </a>
+
+                  </p>
+                </noscript>
+
+              </div>
+
+              <!-- REPRODUCTOR OFICIAL DE SPOTIFY -->
+              <div class="phone-player" data-player-area>
+
+                <div class="phone-player-placeholder"
+                     data-player-placeholder>
+
+                  <span class="phone-player-icon"
+                        aria-hidden="true">
+                    ♪
+                  </span>
+
+                  <div>
+                    <p>Ready to listen?</p>
+                    <span>Tap any track to open the Spotify player.</span>
+                  </div>
+
+                </div>
+
+                <div class="phone-embed"
+                     data-spotify-player
+                     hidden>
+                </div>
+
+                <!-- ALTERNATIVA PARA ESCUCHAR EN SPOTIFY -->
+                <a class="phone-spotify-link"
+                   data-spotify-link
+                   href="https://open.spotify.com/track/1ri9ZUkBJVFUdgwzCnfcYs"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   hidden>
+
+                  Open in Spotify ↗
+
+                </a>
+
+                <p class="phone-player-notice"
+                   data-player-notice
+                   hidden>
+                </p>
+
+                <span class="phone-sr-only"
+                      role="status"
+                      data-player-status>
+                </span>
+
+              </div>
+
+              <!-- BARRA INFERIOR DEL DISPOSITIVO -->
+              <span class="phone-home-indicator"
+                    aria-hidden="true">
+              </span>
+
             </div>
-            <div class="merch-columnas">
-              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-              <span class="columna-vertical">SOUND GOOD SOUND GOOD</span>
-            </div>
+
           </div>
-          <!-- Panel 2 · LOOK BETTER (lima) -->
-          <div class="merch-panel bg-lima text-blanco">
-            <div class="merch-columnas">
-              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-            </div>
-            <div class="merch-columnas">
-              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-              <span class="columna-vertical">LOOK BETTER LOOK BETTER</span>
-            </div>
-          </div>
+
         </div>
 
-        <!-- La camiseta y el botón se quedan en el centro -->
-        <div class="merch-centro">
-          <!-- RUTA: camiseta (PNG con fondo transparente) -->
-          <img class="merch-camiseta" src="img/camiseta.png" alt="Camiseta negra del festival" loading="lazy">
-          <!-- ENLACE -->
-          <a class="boton merch-boton" href="#">Buy merch &gt;</a>
+      </div>
+
+      <!-- INFORMACIÓN DERECHA -->
+      <div class="playlist-info min-w-0 px-3 text-center lg:px-0 lg:text-left">
+
+        <div class="playlist-info-inner mx-auto lg:mx-0">
+
+          <p class="playlist-kicker" data-playlist-date>
+            26 — 28 March
+          </p>
+
+          <p class="playlist-info-title font-titulo uppercase"
+             data-playlist-editorial-title>
+            Festival selection
+          </p>
+
+          <p class="playlist-artist-count" data-playlist-summary>
+            15 artists / 30 tracks
+          </p>
+
+          <p class="playlist-artists"
+             data-playlist-artists>
+          </p>
+
+          <div class="playlist-frequency" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+
         </div>
-      </section>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===================== MERCH · 3D SCROLL EXPERIENCE ===================== -->
+
+<section id="merch"
+         class="home-merch-scroll"
+         data-merch-scroll
+         data-day="1"
+         aria-labelledby="titulo-home-merch">
+
+    <div class="merch-scroll-stage">
+
+        <div class="merch-scroll-content">
+
+            <!-- CABECERA -->
+
+            <div class="merch-scroll-header flex flex-wrap items-start justify-between">
+
+                <h2 id="titulo-home-merch"
+                    class="merch-scroll-title font-titulo uppercase">
+                    Sound good.<br>
+                    Look better.
+                </h2>
+
+                <div class="merch-scroll-day text-right">
+
+                    <p class="merch-scroll-day-name"
+                       data-merch-scroll-name>
+                        Day 01
+                    </p>
+
+                    <p class="merch-scroll-date"
+                       data-merch-scroll-date>
+                        26 March 2027
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODELO 3D DE LA CAMISETA -->
+
+            <div class="merch-scroll-visual" data-merch-scroll-visual>
+
+                <!-- DAY 01: visor propio y poster de reserva -->
+                <div class="merch-scroll-item"
+                     data-merch-item="0"
+                     data-ready="false"
+                     aria-hidden="false">
+
+                    <img class="merch-scroll-poster"
+                         data-merch-scroll-poster
+                         src="media/merch/TUTTIFRUTTI_camiseta_DIA1_BLANCA_FRONTAL.webp"
+                         alt="Camiseta oficial del día 1"
+                         width="1000"
+                         height="1000"
+                         loading="lazy"
+                         decoding="async">
+
+                    <model-viewer
+                        class="merch-scroll-model"
+                        data-merch-scroll-model
+                        data-model-src="media/models/TUTTIFRUTTI_camiseta_DIA1_BLANCA.glb"
+                        src="media/models/TUTTIFRUTTI_camiseta_DIA1_BLANCA.glb"
+                        poster="media/merch/TUTTIFRUTTI_camiseta_DIA1_BLANCA_FRONTAL.webp"
+                        alt="Modelo 3D de la camiseta del día 1"
+                        aria-hidden="true"
+                        camera-orbit="0deg 75deg 100%"
+                        field-of-view="30deg"
+                        min-field-of-view="30deg"
+                        max-field-of-view="30deg"
+                        tone-mapping="neutral"
+                        shadow-intensity="0.8"
+                        interpolation-decay="40"
+                        interaction-prompt="none"
+                        disable-zoom
+                        disable-pan
+                        touch-action="pan-y"
+                        loading="lazy"
+                        reveal="auto">
+                    </model-viewer>
+
+                </div>
+
+                <!-- DAY 02: visor propio y poster de reserva -->
+                <div class="merch-scroll-item"
+                     data-merch-item="1"
+                     data-ready="false"
+                     aria-hidden="true">
+
+                    <img class="merch-scroll-poster"
+                         data-merch-scroll-poster
+                         src="media/merch/TUTTIFRUTTI_camiseta_DIA2_BLANCA_FRONTAL.webp"
+                         alt="Camiseta oficial del día 2"
+                         width="1000"
+                         height="1000"
+                         loading="lazy"
+                         decoding="async">
+
+                    <model-viewer
+                        class="merch-scroll-model"
+                        data-merch-scroll-model
+                        data-model-src="media/models/TUTTIFRUTTI_camiseta_DIA2_BLANCA.glb"
+                        poster="media/merch/TUTTIFRUTTI_camiseta_DIA2_BLANCA_FRONTAL.webp"
+                        alt="Modelo 3D de la camiseta del día 2"
+                        aria-hidden="true"
+                        camera-orbit="0deg 75deg 100%"
+                        field-of-view="30deg"
+                        min-field-of-view="30deg"
+                        max-field-of-view="30deg"
+                        tone-mapping="neutral"
+                        shadow-intensity="0.8"
+                        interpolation-decay="40"
+                        interaction-prompt="none"
+                        disable-zoom
+                        disable-pan
+                        touch-action="pan-y"
+                        loading="lazy"
+                        reveal="auto">
+                    </model-viewer>
+
+                </div>
+
+                <!-- DAY 03: visor propio y poster de reserva -->
+                <div class="merch-scroll-item"
+                     data-merch-item="2"
+                     data-ready="false"
+                     aria-hidden="true">
+
+                    <img class="merch-scroll-poster"
+                         data-merch-scroll-poster
+                         src="media/merch/TUTTIFRUTTI_camiseta_DIA3_BLANCA_FRONTAL.webp"
+                         alt="Camiseta oficial del día 3"
+                         width="1000"
+                         height="1000"
+                         loading="lazy"
+                         decoding="async">
+
+                    <model-viewer
+                        class="merch-scroll-model"
+                        data-merch-scroll-model
+                        data-model-src="media/models/TUTTIFRUTTI_camiseta_DIA3_BLANCA.glb"
+                        poster="media/merch/TUTTIFRUTTI_camiseta_DIA3_BLANCA_FRONTAL.webp"
+                        alt="Modelo 3D de la camiseta del día 3"
+                        aria-hidden="true"
+                        camera-orbit="0deg 75deg 100%"
+                        field-of-view="30deg"
+                        min-field-of-view="30deg"
+                        max-field-of-view="30deg"
+                        tone-mapping="neutral"
+                        shadow-intensity="0.8"
+                        interpolation-decay="40"
+                        interaction-prompt="none"
+                        disable-zoom
+                        disable-pan
+                        touch-action="pan-y"
+                        loading="lazy"
+                        reveal="auto">
+                    </model-viewer>
+
+                </div>
+
+                <p class="merch-scroll-loading"
+                   data-merch-scroll-loading
+                   role="status">
+                    Loading 3D model...
+                </p>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN Y CTA -->
+
+            <div class="merch-scroll-footer flex flex-wrap items-center justify-between gap-4">
+
+                <div class="merch-scroll-navigation">
+
+                    <!-- Selector de días -->
+
+                    <div class="merch-scroll-days flex gap-2"
+                         role="group"
+                         aria-label="Seleccionar día del festival">
+
+                        <button type="button"
+                                data-merch-scroll-button="0"
+                                aria-pressed="true">
+                            Day 01
+                        </button>
+
+                        <button type="button"
+                                data-merch-scroll-button="1"
+                                aria-pressed="false">
+                            Day 02
+                        </button>
+
+                        <button type="button"
+                                data-merch-scroll-button="2"
+                                aria-pressed="false">
+                            Day 03
+                        </button>
+
+                    </div>
+
+                    <!-- Barra de progreso -->
+
+                    <div class="merch-scroll-progress"
+                         aria-hidden="true">
+
+                        <span data-merch-scroll-progress></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CTA · COMPRAR CAMISETAS -->
+
+                <a class="boton merch-scroll-shop"
+                   href="merch.html#coleccion">
+                    Shop the drop &gt;
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 
       <!-- ===================== THE NUMBERS ===================== -->
       <section class="px-5 py-24 md:py-32" aria-labelledby="titulo-cifras">
