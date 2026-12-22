@@ -806,6 +806,153 @@
 
 }
 
+/* =========================================================
+   TARJETAS THREE DAYS · RESPONSIVE Y ACCESIBILIDAD
+   ========================================================= */
+
+/* Base táctil y enfoque por teclado */
+#about .tarjeta-dia {
+  scroll-margin-top: 5rem;
+}
+
+#about .tarjeta-dia-inner:focus-within {
+  outline: 3px solid var(--color-negro);
+  outline-offset: 4px;
+}
+
+/* Tablet (entre móvil y escritorio) */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  #about.tres-dias {
+    height: auto;
+    min-height: 100svh;
+    padding-block: 3.5rem;
+  }
+
+  #about .about-tarjetas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding-inline: 0.5rem;
+  }
+
+  #about .tarjeta-dia-inner {
+    min-height: 14rem;
+    padding: 1.1rem;
+  }
+
+  #about .dia-numero {
+    font-size: 1.85rem;
+  }
+
+  #about .dia-etiqueta {
+    font-size: 0.78rem;
+  }
+}
+
+/* Móvil y tablet vertical */
+@media (max-width: 767px) {
+  #about.tres-dias {
+    height: auto;
+    min-height: 100svh;
+    align-content: center;
+    overflow: clip;
+    padding-block: 3rem;
+    padding-inline: 0.75rem;
+  }
+
+  #about .about-contenido {
+    gap: 1.25rem;
+  }
+
+  #about .titulo-seccion {
+    font-size: clamp(2rem, 10.5vw, 3.25rem);
+    line-height: 0.95;
+  }
+
+  #about .about-tarjetas {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-inline: 0.25rem;
+  }
+
+  #about .tarjeta-dia-inner {
+    min-height: auto;
+    padding: 1.15rem;
+    box-shadow: 4px 4px 0 var(--color-negro);
+  }
+
+  #about .tarjeta-header {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  #about .dia-numero {
+    font-size: 1.85rem;
+  }
+
+  #about .dia-etiqueta {
+    font-size: 0.8rem;
+  }
+
+  #about .circulo-sandia {
+    --tam: clamp(7rem, 26vw, 11rem);
+    opacity: 0.45;
+  }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 360px) {
+  #about .tarjeta-dia-inner {
+    padding: 0.95rem;
+  }
+
+  #about .tarjeta-titulo {
+    font-size: 1.1rem;
+  }
+
+  #about .tarjeta-desc,
+  #about .tarjeta-headliner {
+    font-size: 0.78rem;
+  }
+}
+
+/* Pantallas horizontales de poca altura */
+@media (max-height: 560px) and (orientation: landscape) {
+  #about.tres-dias {
+    height: auto;
+    min-height: 100svh;
+    padding-block: 2rem;
+  }
+
+  #about .about-tarjetas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  #about .tarjeta-dia-inner {
+    min-height: auto;
+    padding: 0.85rem;
+  }
+}
+
+/* Accesibilidad · movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  #about.tres-dias {
+    height: auto;
+    overflow: visible;
+  }
+
+  #about .cortina {
+    display: none;
+  }
+
+  #about .tarjeta-dia,
+  #about .tarjeta-dia-inner {
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none;
+  }
+}
 
 /* ---------- PANTALLAS HORIZONTALES DE POCA ALTURA ---------- */
 
