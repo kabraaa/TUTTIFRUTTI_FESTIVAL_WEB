@@ -44,6 +44,14 @@
   <!-- Estela del ratón -->
   <canvas id="estela" class="estela" aria-hidden="true"></canvas>
 
+  <!-- ===================== CINTA INFINITA ===================== -->
+      <div class="cinta" role="marquee" aria-label="The noise, just sound, three days, four stages, feel the vibe">
+        <div class="cinta-pista">
+          <p class="cinta-grupo">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
+          <p class="cinta-grupo" aria-hidden="true">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
+        </div>
+      </div>
+
   <header class="cabecera">
       <div class="h-2.5 bg-rojo"></div>
       <nav class="border-b-2 border-rojo px-5 md:px-10" aria-label="Navegación principal">
@@ -77,96 +85,96 @@
           </ul>
         </div>
       </nav>
-    </header>
+    </header>   
+    
 
-    <!-- ===================== PORTADA ===================== -->
-      <section id="inicio" class="px-4 md:px-8 pt-10 md:pt-14 pb-12 text-center" aria-labelledby="titulo-festival">
-        
-        <h1 id="titulo-festival" class="titulo-hero-wrap">
-          <span class="titulo-hero fuente-titulo">TICKETS</span>
-        </h1>
+   <!-- ============ PORTADA TICKETS ============ -->
 
-        <p class="font-titulo uppercase text-base md:text-4xl mt-6 md:mt-15">The countdown is on, we'll save you a spot.</p>
-
-        <p class="font-texto uppercase text-base md:text-s mt-6 md:mt-2">
-          Three stages ·  Endless energy ·  One unforgettable weekend
-        </p>
-
-        <div class="cuenta mt-10 md:mt-16" role="timer" aria-label="Cuenta atrás para el festival">
-          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="dias">98</span><span class="cuenta-label">Days</span></div>
-          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="horas">19</span><span class="cuenta-label">Hours</span></div>
-          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="minutos">04</span><span class="cuenta-label">Minutes</span></div>
-          <div class="cuenta-celda"><span class="cuenta-num" data-cuenta="segundos">29</span><span class="cuenta-label">Seconds</span></div>
-        </div>
-      </section>
-
-      <!-- ===================== CINTA INFINITA ===================== -->
-      <div class="cinta" role="marquee" aria-label="The noise, just sound, three days, four stages, feel the vibe">
-        <div class="cinta-pista">
-          <p class="cinta-grupo">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
-          <p class="cinta-grupo" aria-hidden="true">THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE · THE NOISE · JUST SOUND · THREE DAYS · FOUR STAGES · FEEL THE VIBE ·&nbsp;</p>
-        </div>
+   
+   
+   <section id="about" class="tres-dias" aria-labelledby="titulo-tres-dias">
+      <div class="cortina" aria-hidden="true">
+        <div class="cortina2-mitad cortina-izq"><p class="cortina2-txt bg-lima py-10 ">YOU HAVE WAITED</p></div>
+        <div class="cortina2-mitad cortina-der"><p class="cortina3-txt bg-rojo py-10">LONG ENOUGH</p></div>
       </div>
 
-      <!-- ============ ENTRADAS ============ -->
-  <main id="entradas" class="mx-auto text-center">
+      <span class="circulo-sandia circulo-izq" aria-hidden="true"></span>
+      <span class="circulo-sandia circulo-der" aria-hidden="true"></span>
+
+      <h2 id="titulo-tres-dias" class="titulo-seccion relative z-[1]">
+        <span class="linea"><span class="linea-texto">Now It's time,</span></span>
+        <span class="linea"><span class="linea-texto">to make it official!</span></span>
+
+      </h2>
+    </section>
+    
+    <!-- ============ ENTRADAS ============ -->
+
+
+
+  <section
+        class=" font-texto text-[1.05rem] leading-normal text-negro bg-blanco bg-size-[22px_22px]">
+        <main class="mx-auto w-full max-w-[1100px] px-6 pt-12 pb-16 max-[480px]:px-4 max-[480px]:pt-10 max-[480px]:pb-12">
+
+            <main id="entradas" class="mx-auto text-center">
 
     <section aria-labelledby="tickets-title">
-      <div>
-        <p class="mb-2 mt-10 text-base font-texto uppercase text-negro">tickets</p>
-        <h2 id="tickets-title" class="font-titulo text-5xl uppercase leading-none tracking-wide sm:text-6xl">Get your tickets</h2>
-        <p class="mb-7 mt-3 text-muted">Up to 8 tickets per ticket type. All prices include VAT.</p>
-      </div>
+      <div class="tickets-cab">
+  <h2 id="tickets-title" class="overflow-hidden pb-1 font-titulo text-5xl uppercase leading-none tracking-wide sm:text-9xl">
+    <span class="tickets-cab-titulo block">Get your tickets</span>
+  </h2>
+  <p class="tickets-cab-sub mb-7 mt-3 text-muted">Up to 10 tickets per ticket type. All prices include VAT.</p>
+</div>
   </main>
-
-
-  <section class="font-body text-[1.05rem] leading-normal text-ink bg-size-[22px_22px]">
-        <main class="mx-auto w-full max-w-[1100px] px-6 pt-12 pb-16 max-[480px]:px-4 max-[480px]:pt-10 max-[480px]:pb-12">
+           
 
             <!-- ============ COMPONENTE DE COMPRA ============ -->
             <form
-                class="flex items-start gap-8 max-[860px]:flex-col max-[860px]:items-stretch"
+                class="mt-20 flex items-start gap-8 max-[860px]:flex-col max-[860px]:items-stretch"
                 id="formulario-compra"
                 novalidate>
                 <div class="flex flex-auto flex-col gap-8">
                     <!-- ---------- 1. Tipos de entrada ---------- -->
                     <fieldset
-                        class="flex flex-col gap-[1.2rem] p-6 bg-arena border-3 border-ink rounded-nb shadow-nb max-[480px]:p-[1.2rem]">
+                        class="flex flex-col gap-[1.2rem] p-6 bg-blanco border-3 border-negro rounded-xl max-[480px]:p-[1.2rem]">
                         <legend
-                            class="flex items-center gap-[0.6rem] mb-[0.4rem] pr-[0.6rem] font-display text-2xl leading-normal">
+                            class="flex font-titulo uppercase items-center gap-[0.6rem] mb-[0.4rem] pr-[0.6rem] font-display text-2xl leading-normal">
                             <span
-                                class="inline-flex size-[2.2rem] items-center justify-center rounded-full bg-ink text-[1.1rem] text-crema">
-                                1
+                                class="inline-flex size-[2.2rem] items-center justify-center rounded-full border-3 border-negro bg-rojo text-blanco text-[1.1rem] font-titulo">
+                                01
                             </span>
-                            Elige tus entradas
+                            Pick your pass
                         </legend>
 
                         <!-- Cada entrada guarda su precio en data-precio. El JavaScript lo lee.
                              Las clases "entrada", "contador__*" y "is-seleccionada" NO tienen CSS:
                              son los "ganchos" que usa main.js para encontrar y marcar elementos.
                              El color de cada tarjeta se cambia con la variable [--acento:...]. -->
+
+
+                         <!-- ============ ENTRADA 01 ============ -->
                         <article
-                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [--acento:var(--color-yellow)] [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-(--acento) [&.is-seleccionada]:shadow-nb"
+                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-lima border-3 border-negro rounded-xl shadow-xl transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-lima [&.is-seleccionada]:shadow-nb"
                             data-precio="25"
-                            data-nombre="Entrada de día">
+                            data-nombre="Ground Pass">
                             <div class="flex-[1_1_260px]">
-                                <h2 class="mb-[0.3rem] font-display font-normal leading-[1.1] text-[1.75rem]">
-                                    Entrada de día
+                                <h2 class="mb-[0.3rem] font-titulo uppercase leading-[1.1] text-[1.75rem]">
+                                    Ground Pass
                                 </h2>
-                                <p class="mb-[0.6rem] text-2xl leading-normal text-muted group-[.is-seleccionada]:text-ink">
-                                    Un día a elegir: conciertos, mercadillo y zona de adopción.
+                                <p class="mb-[0.6rem] text-lg leading-normal font-texto group-[.is-seleccionada]:text-negro">
+                                    General admission with access to all main festival areas
                                 </p>
                                 <p
-                                    class="inline-block px-[0.6rem] py-[0.1rem] font-display text-[1.1rem] bg-(--acento) border-3 border-ink rounded-nb group-[.is-seleccionada]:bg-white">
+                                    class="inline-block px-[0.6rem] py-[0.1rem] font-titulo text-[1.1rem] bg-rojo text-blanco border-3 border-negro rounded-xl">
                                     25,00 €
                                 </p>
                             </div>
                             <div
-                                class="flex items-center overflow-hidden bg-white border-3 border-ink rounded-nb">
+                                class="flex items-center overflow-hidden bg-blanco border-3 border-ink rounded-xl font-titulo">
                                 <button
                                     type="button"
-                                    class="contador__boton--menos size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
-                                    aria-label="Quitar una entrada de día">
+                                    class="contador__boton--menos size-[2.8rem] font-titulo text-[1.4rem] leading-none bg-blanco cursor-pointer transition-colors duration-200 enabled:hover:bg-rojo disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Quitar un ground pass">
                                     −
                                 </button>
                                 <span
@@ -176,39 +184,41 @@
                                 </span>
                                 <button
                                     type="button"
-                                    class="contador__boton--mas size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
-                                    aria-label="Añadir una entrada de día">
+                                    class="contador__boton--mas size-[2.8rem] font-titulo text-[1.4rem] leading-none bg-blanco cursor-pointer transition-colors duration-200 enabled:hover:bg-rojo disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Añadir un ground pass">
                                     +
                                 </button>
                             </div>
                             <p
-                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-ink text-[0.95rem]">
+                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-negro text-[0.95rem] font-titulo">
                                 Subtotal: <strong>0,00 €</strong>
                             </p>
                         </article>
 
+                         <!-- ============ ENTRADA 02 ============ -->
+                        
                         <article
-                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [--acento:var(--color-blue)] [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-(--acento) [&.is-seleccionada]:shadow-nb"
+                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-lima border-3 border-negro rounded-xl shadow-xl transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-lima [&.is-seleccionada]:shadow-nb"
                             data-precio="60"
-                            data-nombre="Abono 3 días">
+                            data-nombre="Front Row Pass">
                             <div class="flex-[1_1_260px]">
-                                <h2 class="mb-[0.3rem] font-display font-normal leading-[1.1] text-[1.75rem]">
-                                    Abono 3 días
+                                <h2 class="mb-[0.3rem] font-titulo uppercase leading-[1.1] text-[1.75rem]">
+                                    Front Row Pass
                                 </h2>
-                                <p class="mb-[0.6rem] text-2xl leading-normal text-muted group-[.is-seleccionada]:text-ink">
-                                    Los tres días del festival, con acceso a todos los escenarios.
+                                <p class="mb-[0.6rem] text-lg leading-normal font-texto group-[.is-seleccionada]:text-negro">
+                                    General admission plus priority access to selected areas and front-stage viewing zones
                                 </p>
                                 <p
-                                    class="inline-block px-[0.6rem] py-[0.1rem] font-display text-[1.1rem] bg-(--acento) border-3 border-ink rounded-nb group-[.is-seleccionada]:bg-white">
+                                    class="inline-block px-[0.6rem] py-[0.1rem] font-titulo text-[1.1rem] bg-rojo text-blanco border-3 border-negro rounded-xl">
                                     60,00 €
                                 </p>
                             </div>
                             <div
-                                class="flex items-center overflow-hidden bg-white border-3 border-ink rounded-nb">
+                                class="flex items-center overflow-hidden bg-blanco border-3 border-negro rounded-xl font-titulo">
                                 <button
                                     type="button"
-                                    class="contador__boton--menos size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
-                                    aria-label="Quitar un abono de 3 días">
+                                    class="contador__boton--menos size-[2.8rem] font-titulo text-[1.4rem] leading-none bg-blanco cursor-pointer transition-colors duration-200 enabled:hover:bg-rojo disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Quitar un Front Row">
                                     −
                                 </button>
                                 <span
@@ -218,150 +228,151 @@
                                 </span>
                                 <button
                                     type="button"
-                                    class="contador__boton--mas size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
-                                    aria-label="Añadir un abono de 3 días">
+                                    class="contador__boton--mas size-[2.8rem] font-titulo text-[1.4rem] leading-none bg-blanco cursor-pointer transition-colors duration-200 enabled:hover:bg-rojo disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Añadir un Front Row">
                                     +
                                 </button>
                             </div>
                             <p
-                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-ink text-[0.95rem]">
+                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-negro text-[0.95rem] font-titulo">
                                 Subtotal: <strong>0,00 €</strong>
                             </p>
                         </article>
 
+                        <!-- ============ ENTRADA 03 ============ -->
+
                         <article
-                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [--acento:var(--color-pink)] [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-(--acento) [&.is-seleccionada]:shadow-nb"
+                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-lima border-3 border-ink rounded-xl shadow-xl transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-lima [&.is-seleccionada]:shadow-nb"
                             data-precio="110"
-                            data-nombre="VIP Ronroneo">
+                            data-nombre="Backstage Pass">
                             <span
-                                class="absolute -top-2.5 right-[18px] rotate-3 rounded-full border-3 border-ink bg-yellow px-[0.7rem] py-[0.1rem] text-[1.35rem] font-bold tracking-[0.06em] uppercase">
-                                Top ventas
+                                class="absolute -top-2.5 right-[18px] rotate-3 rounded-xl border-3 border-negro bg-rojo text-blanco px-[0.7rem] py-[0.1rem] text-[1.35rem] font-titulo uppercase animate-bounce">
+                                Selling Fast!
                             </span>
                             <div class="flex-[1_1_260px]">
-                                <h2 class="mb-[0.3rem] font-display font-normal leading-[1.1] text-[1.75rem]">
-                                    VIP Ronroneo
+                                <h2 class="mb-[0.3rem] font-titulo uppercase leading-[1.1] text-[1.75rem]">
+                                    Backstage Pass
                                 </h2>
-                                <p class="mb-[0.6rem] text-2xl leading-normal text-muted group-[.is-seleccionada]:text-ink">
-                                    Abono 3 días + zona lounge con gatos de terapia y merch
-                                    exclusivo.
+                                <p class="mb-[0.6rem] text-lg leading-normal text-negro group-[.is-seleccionada]:text-negro">
+                                    Exclusive VIP access, premium viewing areas and dedicated facilities
                                 </p>
                                 <p
-                                    class="inline-block px-[0.6rem] py-[0.1rem] font-display text-[1.1rem] bg-(--acento) border-3 border-ink rounded-nb group-[.is-seleccionada]:bg-white">
+                                    class="inline-block px-[0.6rem] py-[0.1rem] font-titulo text-[1.1rem] bg-rojo text-blanco border-3 border-negro rounded-xl">
                                     110,00 €
                                 </p>
                             </div>
                             <div
-                                class="flex items-center overflow-hidden bg-white border-3 border-ink rounded-nb">
+                                class="flex items-center overflow-hidden bg-blanco border-3 border-negro rounded-xl">
                                 <button
                                     type="button"
-                                    class="contador__boton--menos size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
-                                    aria-label="Quitar una entrada VIP Ronroneo">
+                                    class="contador__boton--menos size-[2.8rem] font-titulo text-[1.4rem] leading-none cursor-pointer transition-colors duration-200 enabled:hover:bg-rojo disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Quitar una entrada Backstage">
                                     −
                                 </button>
                                 <span
-                                    class="contador__cantidad min-w-12 border-x-3 border-ink text-center font-display text-[1.3rem] leading-[2.8rem]"
+                                    class="contador__cantidad min-w-12 border-x-3 border-ink text-center font-titulo text-[1.3rem] leading-[2.8rem]"
                                     aria-live="polite">
                                     0
                                 </span>
                                 <button
                                     type="button"
-                                    class="contador__boton--mas size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
-                                    aria-label="Añadir una entrada VIP Ronroneo">
+                                    class="contador__boton--mas size-[2.8rem]  font-titulo text-[1.4rem] leading-none cursor-pointer transition-colors duration-200 enabled:hover:bg-rojo disabled:cursor-not-allowed disabled:opacity-30"
+                                    aria-label="Añadir una entrada Backstage">
                                     +
                                 </button>
                             </div>
                             <p
-                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-ink text-[0.95rem]">
+                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-negro font-titulo text-[0.95rem]">
                                 Subtotal: <strong>0,00 €</strong>
                             </p>
                         </article>
 
                         <article
-                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [--acento:var(--color-green)] [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-(--acento) [&.is-seleccionada]:shadow-nb"
+                            class="entrada group relative flex flex-wrap items-center gap-x-6 gap-y-4 px-[1.4rem] py-[1.2rem] bg-lima border-3 border-negro rounded-xl shadow-nb-sm  transition-[translate,box-shadow,background-color] duration-200 ease-in-out motion-reduce:transition-none [&.is-seleccionada]:-translate-x-0.5 [&.is-seleccionada]:-translate-y-0.5 [&.is-seleccionada]:bg-lima [&.is-seleccionada]:shadow-nb"
                             data-precio="8"
-                            data-nombre="Gatito (menores de 12)">
+                            data-nombre="Next Gen Pass (-18)">
                             <div class="flex-[1_1_260px]">
-                                <h2 class="mb-[0.3rem] font-display font-normal leading-[1.1] text-[1.75rem]">
-                                    Gatito <small class="font-body text-[0.9rem] font-bold">(menores de 12)</small>
+                                <h2 class="mb-[0.3rem] font-titulo uppercase leading-[1.1] text-[1.75rem]">
+                                    Next gen pass <small class="font-titulo text-rojo text-[0.9rem] font-bold">(-18)</small>
                                 </h2>
-                                <p class="mb-[0.6rem] text-2xl leading-normal text-muted group-[.is-seleccionada]:text-ink">
-                                    Un día a elegir, siempre acompañado de un adulto.
+                                <p class="mb-[0.6rem] text-lg leading-normal text-negro">
+                                    Special admission for attendees under 18, subject to age restrictions and guardian requirements
                                 </p>
                                 <p
-                                    class="inline-block px-[0.6rem] py-[0.1rem] font-display text-[1.1rem] bg-(--acento) border-3 border-ink rounded-nb group-[.is-seleccionada]:bg-white">
+                                    class="inline-block px-[0.6rem] py-[0.1rem] font-titulo text-[1.1rem] bg-rojo text-blanco border-3 border-negro rounded-xl">
                                     8,00 €
                                 </p>
                             </div>
                             <div
-                                class="flex items-center overflow-hidden bg-white border-3 border-ink rounded-nb">
+                                class="flex items-center overflow-hidden bg-blanco border-3 border-negro rounded-xl font-titulo">
                                 <button
                                     type="button"
-                                    class="contador__boton--menos size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    class="contador__boton--menos size-[2.8rem] font-titulo text-[1.4rem] leading-none cursor-pointer transition-colors duration-200 enabled:hover:bg-rojo disabled:cursor-not-allowed disabled:opacity-30"
                                     aria-label="Quitar una entrada infantil">
                                     −
                                 </button>
                                 <span
-                                    class="contador__cantidad min-w-12 border-x-3 border-ink text-center font-display text-[1.3rem] leading-[2.8rem]"
+                                    class="contador__cantidad min-w-12 border-x-3 border-negro text-center font-titulo text-[1.3rem] leading-[2.8rem]"
                                     aria-live="polite">
                                     0
                                 </span>
                                 <button
                                     type="button"
-                                    class="contador__boton--mas size-[2.8rem] font-display text-[1.4rem] leading-none bg-white cursor-pointer transition-colors duration-200 enabled:hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-30"
+                                    class="contador__boton--mas size-[2.8rem] font-titulo text-[1.4rem] leading-none cursor-pointer transition-colors duration-200 enabled:hover:bg-rojo disabled:cursor-not-allowed disabled:opacity-30"
                                     aria-label="Añadir una entrada infantil">
                                     +
                                 </button>
                             </div>
                             <p
-                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-ink text-[0.95rem]">
+                                class="entrada__subtotal basis-full pt-[0.6rem] border-t-2 border-dashed border-negro font-titulo text-[0.95rem]">
                                 Subtotal: <strong>0,00 €</strong>
                             </p>
                         </article>
 
-                        <p class="text-[0.9rem] text-muted">
-                            Máximo 10 entradas de cada tipo por compra.
+                        <p class="text-[0.9rem] text-rojo">
+                            Up to 10 tickets per ticket type. All prices include VAT
                         </p>
                     </fieldset>
 
                     <!-- ---------- 2. Datos de la compra ---------- -->
                     <fieldset
-                        class="flex flex-col gap-[1.2rem] p-6 bg-arena border-3 border-ink rounded-nb shadow-nb max-[480px]:p-[1.2rem]">
+                        class="flex flex-col gap-[1.2rem] p-6 bg-blanco border-3 border-negro rounded-xl shadow-xl max-[480px]:p-[1.2rem]">
                         <legend
-                            class="flex items-center gap-[0.6rem] mb-[0.4rem] pr-[0.6rem] font-display text-2xl leading-normal">
+                            class="flex items-center gap-[0.6rem] mb-[0.4rem] pr-[0.6rem] font-titulo uppercase text-2xl leading-normal">
                             <span
-                                class="inline-flex size-[2.2rem] items-center justify-center rounded-full bg-ink text-[1.1rem] text-crema">
+                                class="inline-flex size-[2.2rem] items-center justify-center rounded-full bg-lima font-titulo text-[1.1rem] text-crema">
                                 2
                             </span>
-                            Tus datos
+                            Who's coming?
                         </legend>
 
                         <div class="flex flex-wrap gap-[1.2rem]">
                             <div class="flex flex-[1_1_240px] flex-col gap-[0.4rem]">
                                 <label
-                                    class="text-[0.9rem] font-bold tracking-[0.05em] uppercase"
+                                    class="text-[0.9rem] font-titulo uppercase"
                                     for="nombre">
-                                    Nombre y apellidos
+                                    Name & Surname
                                 </label>
                                 <input
-                                    class="px-4 py-[0.8rem] placeholder:text-[#757575] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[box-shadow,translate] duration-200 ease-in-out focus:outline-none focus:-translate-x-0.5 focus:-translate-y-0.5 focus:shadow-nb [&.is-error]:border-red [&.is-error]:shadow-nb-red [&.is-error]:focus:shadow-nb-red"
+                                    class="px-4 py-[0.8rem] placeholder:text-[#757575] bg-lima font-texto border-3 border-negro rounded-xl shadow-xl transition-[box-shadow,translate] duration-200 ease-in-out focus:outline-none focus:-translate-x-0.5 focus:-translate-y-0.5 focus:shadow-xl [&.is-error]:border-rojo [&.is-error]:shadow-xl-rojo [&.is-error]:focus:shadow-xl-rojo"
                                     type="text"
                                     id="nombre"
                                     name="nombre"
-                                    placeholder="Ej. Pepita Bigotes"
+                                    placeholder="Ex. Jane Doe"
                                     autocomplete="name" />
                             </div>
                             <div class="flex flex-[1_1_240px] flex-col gap-[0.4rem]">
                                 <label
-                                    class="text-[0.9rem] font-bold tracking-[0.05em] uppercase"
+                                    class="text-[0.9rem] font-titulo uppercase"
                                     for="email">
                                     Email
                                 </label>
                                 <input
-                                    class="px-4 py-[0.8rem] placeholder:text-[#757575] bg-white border-3 border-ink rounded-nb shadow-nb-sm transition-[box-shadow,translate] duration-200 ease-in-out focus:outline-none focus:-translate-x-0.5 focus:-translate-y-0.5 focus:shadow-nb [&.is-error]:border-red [&.is-error]:shadow-nb-red [&.is-error]:focus:shadow-nb-red"
+                                    class="px-4 py-[0.8rem] placeholder:text-[#757575] bg-lima font-texto border-3 border-negro rounded-xl shadow-xl transition-[box-shadow,translate] duration-200 ease-in-out focus:outline-none focus:-translate-x-0.5 focus:-translate-y-0.5 focus:shadow-xl [&.is-error]:border-rojo [&.is-error]:shadow-xl-rojo [&.is-error]:focus:shadow-xl-rojo"
                                     type="email"
                                     id="email"
                                     name="email"
-                                    placeholder="tu@email.com"
+                                    placeholder="your@email.com"
                                     autocomplete="email" />
                             </div>
                         </div>
@@ -370,43 +381,42 @@
 
                 <!-- ---------- 3. Resumen y total ---------- -->
                 <aside
-                    class="sticky top-6 flex flex-[0_0_340px] flex-col gap-[1.2rem] p-6 bg-white border-3 border-ink rounded-nb shadow-nb-lg max-[860px]:static max-[860px]:basis-auto max-[480px]:p-[1.2rem]"
+                    class="sticky top-6 flex flex-[0_0_340px] flex-col gap-[1.2rem] p-6 bg-blanco border-3 border-negro rounded-xl shadow-xl max-[860px]:static max-[860px]:basis-auto max-[480px]:p-[1.2rem]"
                     aria-labelledby="resumen-titulo">
                     <h2
-                        class="mb-[0.4rem] flex items-center gap-[0.6rem] pr-[0.6rem] font-display text-2xl font-normal leading-[1.1]"
+                        class="mb-[0.4rem] flex items-center gap-[0.6rem] pr-[0.6rem] font-titulo uppercase text-2xl leading-[1.1]"
                         id="resumen-titulo">
                         <span
-                            class="inline-flex size-[2.2rem] items-center justify-center rounded-full bg-ink text-[1.1rem] text-crema">
+                            class="inline-flex size-[2.2rem] items-center justify-center rounded-full bg-lima text-[1.1rem] text-crema">
                             3
                         </span>
-                        Resumen
+                        Order Summary
                     </h2>
 
-                    <!-- El JavaScript rellena esta lista con las entradas elegidas -->
                     <ul class="flex min-h-12 flex-col gap-2" id="resumen-lista">
-                        <li class="flex justify-between gap-4 text-[0.95rem] text-muted italic">
-                            Todavía no has elegido ninguna entrada.
+                        <li class="flex justify-between gap-4 text-[0.95rem] italic">
+                            No tickets selected yet!
                         </li>
                     </ul>
 
-                    <dl class="flex flex-col gap-[0.4rem] border-t-3 border-ink pt-4">
-                        <div class="flex items-baseline justify-between gap-4">
-                            <dt>Entradas</dt>
+                    <dl class="flex flex-col gap-[0.4rem] border-t-3 border-negro border-dashed pt-4">
+                        <div class="flex items-baseline justify-between font-titulo uppercase gap-4">
+                            <dt>Tickets</dt>
                             <dd class="font-bold whitespace-nowrap" id="total-entradas">0</dd>
                         </div>
-                        <div class="flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline justify-between font-titulo uppercase gap-4">
                             <dt>Subtotal</dt>
                             <dd class="font-bold whitespace-nowrap" id="subtotal">0,00 €</dd>
                         </div>
-                        <div class="flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline justify-between font-titulo uppercase gap-4">
                             <dt>
-                                Gastos de gestión
-                                <small class="block text-[0.8rem] text-muted">(1,50 € por entrada)</small>
+                                Booking Fee
+                                <small class="block text-[0.8rem] text-muted">(1,50 € per ticket)</small>
                             </dt>
                             <dd class="font-bold whitespace-nowrap" id="gastos">0,00 €</dd>
                         </div>
                         <div
-                            class="mt-[0.6rem] flex items-baseline justify-between gap-4 rounded-nb border-3 border-ink bg-yellow px-[0.8rem] py-[0.6rem] font-display text-[1.4rem]">
+                            class="mt-[0.6rem] flex items-baseline justify-between gap-4 bg-lima font-titulo uppercase rounded-xl border-3 border-ink bg-yellow px-[0.8rem] py-[0.6rem] font-display text-[1.4rem]">
                             <dt>Total</dt>
                             <dd class="whitespace-nowrap" id="total">0,00 €</dd>
                         </div>
@@ -414,17 +424,17 @@
 
                     <button
                         type="submit"
-                        class="w-full px-[1.4rem] py-[0.9rem] font-bold text-base uppercase tracking-[0.04em] bg-pink text-ink border-3 border-ink rounded-nb shadow-nb-sm cursor-pointer transition-[translate,box-shadow] duration-200 ease-in-out enabled:hover:-translate-x-0.5 enabled:hover:-translate-y-0.5 enabled:hover:shadow-nb enabled:active:translate-x-1 enabled:active:translate-y-1 enabled:active:shadow-[0_0_0_var(--color-ink)] disabled:cursor-not-allowed disabled:bg-arena disabled:opacity-60"
+                        class="w-full px-[1.4rem] py-[0.9rem] font-titulo text-2xl uppercase bg-rojo text-blanco border-3 border-negro rounded-xl shadow-nb-sm cursor-pointer transition-[translate,box-shadow] duration-200 ease-in-out enabled:hover:-translate-x-0.5 enabled:hover:-translate-y-0.5 enabled:hover:shadow-nb enabled:active:translate-x-1 enabled:active:translate-y-1 disabled:cursor-not-allowed disabled:bg-arena disabled:opacity-60"
                         id="boton-comprar"
                         disabled>
-                        Comprar entradas
+                        Get tickets
                     </button>
 
                     <!-- Aquí aparecen los avisos de error o de compra realizada.
                          "empty:hidden" lo oculta mientras no tenga texto.
                          El JS le añade el color (rojo / verde) según el caso. -->
                     <p
-                        class="rounded-nb border-3 border-ink px-4 py-[0.8rem] font-bold empty:hidden"
+                        class="rounded-xl bg-rojo text-blanco border-3 border-negro px-4 py-[0.8rem] font-texto empty:hidden"
                         id="mensaje"
                         role="status"
                         aria-live="polite"></p>
@@ -432,7 +442,6 @@
             </form>
         </main>
 
-    
     </section>
 
 
@@ -440,20 +449,20 @@
 
   <!-- ============ FAQ SECTION  ============ -->
 
-  <div class="relative font-inter antialiased">
+  <div class="relative font-inter antialiased  ">
 
-    <main class="relative min-h-screen flex flex-col justify-center bg-slate-50 overflow-hidden">
-        <div class="w-full max-w-2xl mx-auto px-4 md:px-6 py-24">
+    <main class="bg-lima relative min-h-screen flex flex-col justify-center overflow-hidden ">
+        <div class=" w-full max-w-4xl mx-auto px-4 md:px-6 py-1">
             
-          <div class=" text-center">
-            <p class="mb-2 mt-10 text-base font-texto uppercase text-negro">Need to know?</p>
-            <h1 class="font-titulo text-5xl uppercase leading-none tracking-wide sm:text-6xl">FAQs</h1>
-            <p class="mb-7 mt-3 text-muted">We've got you covered</p>
-            
-          </div>
+          <div class="faq-cabecera text-center">
+  <h1 class="overflow-hidden pb-1 font-titulo text-9xl uppercase leading-none tracking-wide sm:text-9xl">
+    <span class="faq-cab-titulo inline-block">FAQs</span>
+  </h1>
+  <p class="faq-cab-sub mb-20 mt-3 text-muted">We've got you covered</p>
+</div>
 
             <!-- FAQ DROPDOWN -->
-            <div class=" bg-lima p-10 rounded-xl divide-y divide-slate-200">
+            <div class=" bg-blanco p-10 border-3 border-negro rounded-xl divide-y divide-slate-200">
                 <!-- FAQ 01-->
                 <div x-data="{ expanded: false }" class="py-2">
                     <h2>
@@ -466,7 +475,7 @@
                             aria-controls="faqs-text-01"
                         >
                             <span>When and where does the festival takes place?</span>
-                            <svg class="fill-rojo shrink-0 ml-8" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+                            <svg class="rounded-full fill-rojo shrink-0 ml-8" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
                                 <rect y="7" width="16" height="2" rx="1" class="transform origin-center transition duration-200 ease-out" :class="{'!rotate-180': expanded}" />
                                 <rect y="7" width="16" height="2" rx="1" class="transform origin-center rotate-90 transition duration-200 ease-out" :class="{'!rotate-180': expanded}" />
                             </svg>
@@ -625,18 +634,6 @@
 
 </div>
   
-
- 
-
-
- 
-
-
-
-
-
-
-
 
        <!-- ===================== FOOTER ===================== -->
     <footer class="footer">

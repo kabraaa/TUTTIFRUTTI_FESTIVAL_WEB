@@ -79,6 +79,8 @@ if (telon) {
 const botonMenu = document.querySelector("#boton-menu");
 const menuMovil = document.querySelector("#menu-movil");
 
+if (botonMenu && menuMovil) {
+
 function cerrarMenu() {
   menuMovil.classList.remove("abierto");
   botonMenu.classList.remove("activo");
@@ -96,6 +98,8 @@ botonMenu.addEventListener("click", () => {
 menuMovil.querySelectorAll("a").forEach((enlace) => {
   enlace.addEventListener("click", cerrarMenu);
 });
+
+}
 
 
 /* ---------------------------------------------------------
@@ -116,6 +120,9 @@ const fuentesTitulo = [
   { clase: "fuente-8", familia: "Poppins", peso: 500 },
   { clase: "fuente-9", familia: "Asimovian", peso: 400 }
 ];
+
+// Todo este bloque solo se activa si existe el título de la portada
+if (tituloWrap && titulo) {
 
 // Elemento invisible para medir cuánto ocupa el texto con cada fuente
 const medidor = document.createElement("span");
@@ -157,6 +164,8 @@ Promise.all(
 
 window.addEventListener("resize", ajustarTitulo);
 
+}
+
 
 /* ---------------------------------------------------------
    5. CUENTA ATRÁS
@@ -182,8 +191,11 @@ function actualizarCuenta() {
   cuenta.segundos.textContent = dosCifras(total % 60);
 }
 
-actualizarCuenta();
-setInterval(actualizarCuenta, 250);
+// Solo si la cuenta atrás está en la página
+if (cuenta.dias && cuenta.horas && cuenta.minutos && cuenta.segundos) {
+  actualizarCuenta();
+  setInterval(actualizarCuenta, 250);
+}
 
 
 /* ---------------------------------------------------------
@@ -193,7 +205,11 @@ const mm = gsap.matchMedia();
 
 mm.add("(prefers-reduced-motion: no-preference)", () => {
 
+  /* Cada bloque 6.x solo se activa si sus elementos existen en la página
+     (así el mismo main.js sirve para la home y para tickets sin romperse). */
+
   /* 6.1 · THREE DAYS: la cortina blanca se abre con el scroll (pin + scrub) */
+  if (document.querySelector(".tres-dias")) {
   const tresDias = gsap.timeline({
     scrollTrigger: {
       trigger: ".tres-dias",
@@ -210,10 +226,12 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     .from(".circulo-izq", { xPercent: -70, rotation: -120, ease: "power2.out", duration: 1 }, 0.25)
     .from(".circulo-der", { xPercent: 70, rotation: 120, ease: "power2.out", duration: 1 }, 0.25)
     .from(".linea-texto", { yPercent: 110, stagger: 0.12, ease: "power3.out", duration: 0.6 }, 0.45);
+  }
 
 
   /* 6.2 · LINEUP: scroll horizontal fijado (no se sigue hasta ver los 3) */
   const pistaArtistas = document.querySelector(".artistas-pista");
+  if (pistaArtistas) {
   const recorridoArtistas = () => pistaArtistas.scrollWidth - window.innerWidth;
 
   const horizontalArtistas = gsap.to(pistaArtistas, {
@@ -244,11 +262,13 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
       }
     });
   });
+  }
 
 
   /* 6.3 · MERCH: el fondo se desplaza en horizontal y la camiseta se queda */
   const botonMerch = document.querySelector(".merch-boton");
 
+  if (botonMerch) {
   gsap.timeline({
     scrollTrigger: {
       trigger: ".merch",
@@ -263,6 +283,37 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   })
     .to(".merch-pista", { xPercent: -50, ease: "none" }, 0)
     .fromTo(".merch-camiseta", { rotation: -4 }, { rotation: 4, ease: "none" }, 0);
+  }
+
+
+  /* FAQ: la cabecera se revela al entrar en pantalla */
+  if (document.querySelector(".faq-cabecera")) {
+    gsap.timeline({
+      defaults: { ease: "power3.out" },
+      scrollTrigger: {
+        trigger: ".faq-cabecera",
+        start: "top 85%",
+        toggleActions: "play none none reverse"
+      }
+    })
+      .from(".faq-cab-eyebrow", { y: 20, autoAlpha: 0, duration: 0.5 })
+      .from(".faq-cab-titulo", { yPercent: 110, duration: 0.8 }, "-=0.2")
+      .from(".faq-cab-sub", { y: 20, autoAlpha: 0, duration: 0.5 }, "-=0.4");
+  }
+
+    /* TICKETS: la cabecera se revela al entrar en pantalla */
+  if (document.querySelector(".tickets-cab")) {
+    gsap.timeline({
+      defaults: { ease: "power3.out" },
+      scrollTrigger: {
+        trigger: ".tickets-cab",
+        start: "top 85%",
+        toggleActions: "play none none reverse"
+      }
+    })
+      .from(".tickets-cab-titulo", { yPercent: 110, duration: 0.9 })
+      .from(".tickets-cab-sub", { y: 20, autoAlpha: 0, duration: 0.5 }, "-=0.4");
+  }
 
 
   /* 6.4 · Entradas al aparecer en pantalla (toggleActions) */
@@ -350,18 +401,7 @@ if (canvas && !reducirMovimiento && window.matchMedia("(pointer: fine)").matches
   requestAnimationFrame(dibujarEstela);
 }
 
-// ENTRADAS 
-
-/* =========================================================
-   MIAUFEST · Cálculo del precio de las entradas
-   JavaScript nativo y sencillo (ES5): var, function,
-   querySelector/querySelectorAll y bucles for.
-
-   Funciona junto a Tailwind: el JS solo añade/quita clases de
-   Tailwind (bg-red, text-white...) y las clases "gancho"
-   (is-seleccionada, is-error) que el HTML ya sabe estilar con
-   variantes como [&.is-seleccionada]:bg-(--acento).
-   ========================================================= */
+/* ---------- ENTRADAS ---------- */
 
 /* ---------- 1. DATOS Y ELEMENTOS ---------- */
 
@@ -470,7 +510,7 @@ function actualizarTotal() {
 
     // Lista del resumen (o el mensaje de "vacío")
     if (lineasResumen === '') {
-        resumenLista.innerHTML = '<li class="' + CLASES_LINEA_VACIA + '">Todavía no has elegido ninguna entrada.</li>';
+        resumenLista.innerHTML = '<li class="' + CLASES_LINEA_VACIA + '">No tickets selected yet!</li>';
     } else {
         resumenLista.innerHTML = lineasResumen;
     }
@@ -547,12 +587,12 @@ formulario.addEventListener('submit', function (evento) {
     }
 
     if (hayErrores) {
-        mostrarMensaje('Revisa tu nombre y tu email antes de comprar.', 'error');
+        mostrarMensaje('Please double-check your name and email before purchasing.', 'error');
         return;
     }
 
     // Todo correcto: mensaje de confirmación y formulario a cero
-    mostrarMensaje('¡Miau! Compra realizada, ' + nombre + '. Total pagado: ' + totalTexto.textContent + '.', 'ok');
+    mostrarMensaje('Yay! Purchase complete, ' + nombre + '. Total paid: ' + totalTexto.textContent + '.', 'ok');
 
     for (var j = 0; j < entradas.length; j++) {
         escribirCantidad(entradas[j], 0);
@@ -565,5 +605,3 @@ formulario.addEventListener('submit', function (evento) {
 
 /* ---------- 6. ESTADO INICIAL ---------- */
 actualizarTotal();
-
-
