@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="tickets-page">
+<html lang="en" class="tickets-page" translate="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,14 @@
     <meta name="description" content="Tuttifrutti Festival: three days, different worlds, one frequency.">
 
     <!-- Marca que hay JavaScript (para el telón y evitar parpadeos) -->
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        if (localStorage.getItem("tuttifrutti-tema") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (e) {}
+    </script>
 
     <!-- Tipografías: Anton + Poppins Medium (+ 3 similares para el título que cambia) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,12 +60,27 @@
       <div class="h-2.5 bg-rojo"></div>
       <nav class="border-b-2 border-rojo px-5 md:px-10" aria-label="Main navigation">
         <div class="flex items-center justify-between py-3 md:grid md:grid-cols-3">
-          <!-- Botón menú (móvil) -->
-          <button id="boton-menu" class="boton-menu md:hidden" type="button"
-                  aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
-            <span></span><span></span><span></span>
-          </button>
-          <span class="hidden md:block" aria-hidden="true"></span>
+          <!-- Izquierda: menú móvil + botón Sol / Luna -->
+          <div class="flex items-center gap-3">
+            <button id="boton-menu" class="boton-menu md:hidden" type="button"
+                    aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+              <span></span><span></span><span></span>
+            </button>
+
+            <button type="button" class="boton-tema" data-theme-toggle
+                    aria-label="Activar modo oscuro" aria-pressed="false"
+                    title="Cambiar entre modo claro y modo oscuro">
+              <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5Z"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
 
           <!-- Enlaces (escritorio) -->
           <ul class="hidden md:flex justify-center gap-12 font-titulo text-lg uppercase">
@@ -446,16 +468,16 @@
 
     <section id="faq" aria-labelledby="faq-title" class="bg-lima relative min-h-screen flex flex-col justify-center overflow-hidden">
         <div class="w-full max-w-4xl mx-auto px-4 md:px-6 py-1">
-            
+
           <div class="faq-cabecera text-center">
-  <h2 id="faq-title" class="overflow-hidden pb-1 font-titulo text-9xl uppercase leading-none tracking-wide sm:text-9xl">
-    <span class="faq-cab-titulo inline-block">FAQs</span>
-  </h2>
-  <p class="faq-cab-sub mb-20 mt-3 text-[#555555]">We've got you covered</p>
-</div>
+            <h2 id="faq-title" class="overflow-hidden pb-1 font-titulo text-9xl uppercase leading-none tracking-wide sm:text-9xl">
+              <span class="faq-cab-titulo inline-block">FAQs</span>
+            </h2>
+            <p class="faq-cab-sub mb-20 mt-3 text-[#555555]">We've got you covered</p>
+          </div>
 
             <!-- FAQ DROPDOWN -->
-            <div class="bg-blanco p-10 border-3 border-negro rounded-xl divide-y divide-[#dedede]">
+            <div data-faq-box class="bg-blanco p-10 border-3 border-negro rounded-xl divide-y divide-[#dedede]">
                 <!-- FAQ 01-->
                 <div x-data="{ expanded: false }" class="py-2">
                     <h2>
@@ -521,7 +543,7 @@
                             </p>
                         </div>
                     </div>
-                </div> 
+                </div>
                 <!-- FAQ 03 -->
                 <div x-data="{ expanded: false }" class="py-2">
                     <h2>
@@ -554,7 +576,7 @@
                             </p>
                         </div>
                     </div>
-                </div> 
+                </div>
                 <!-- FAQ 04-->
                 <div x-data="{ expanded: true }" class="py-2">
                     <h2>
@@ -587,7 +609,7 @@
                             </p>
                         </div>
                     </div>
-                </div> 
+                </div>
                 <!-- FAQ 05 -->
                 <div x-data="{ expanded: false }" class="py-2">
                     <h2>
@@ -616,28 +638,25 @@
                         >
                         <div class="overflow-hidden">
                             <p class="pb-3">
-                                Outside food and drinks are not permitted inside the festival grounds. Food and beverage options will be available throughout the venue. 
+                                Outside food and drinks are not permitted inside the festival grounds. Food and beverage options will be available throughout the venue.
                             </p>
                         </div>
                     </div>
-                </div> 
-                                                                                               
-            </div>
+                </div>
 
+            </div>
 
         </div>
     </section>
 
-</div>
+  </div>
 </main>
-  
 
        <!-- ===================== FOOTER ===================== -->
     <footer class="footer">
       <div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
         <div class="flex flex-wrap items-end gap-6 md:gap-8">
           <h2 class="font-titulo uppercase leading-[0.9] text-[clamp(3rem,7.5vw,6.5rem)]">Don’t miss<br>your place</h2>
-          <!-- ENLACE -->
           <a class="boton mb-2" href="#entradas">Tickets &gt;</a>
         </div>
 
@@ -646,15 +665,12 @@
             <li><a class="enlace-footer" href="index.html#about">About</a></li>
             <li><a class="enlace-footer" href="index.html#lineup">Lineup</a></li>
             <li><a class="enlace-footer" href="merch.html">Merch</a></li>
-            <!-- ENLACE -->
             <li><a class="enlace-footer" href="#faq">Info</a></li>
           </ul>
           <div class="flex flex-col gap-4">
-            <!-- ENLACE: email -->
             <a class="enlace-footer" href="mailto:hello@tuttifruttifest.com">hello@tuttifruttifest.com</a>
             <p class="enlace-footer self-start">Social media</p>
             <ul class="flex gap-3">
-              <!-- ENLACES: redes -->
               <li>
                 <a class="red-social" href="#" aria-label="Instagram">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
@@ -677,7 +693,6 @@
       </div>
 
       <div class="flex flex-col gap-2 text-xs md:flex-row md:justify-between pt-6">
-        <!-- ENLACES legales -->
         <a class="enlace-legal" href="#">Política de privacidad</a>
         <a class="enlace-legal" href="#">Cookies</a>
         <p>TUTTIFRUTTI FESTIVAL 2026 ©</p>

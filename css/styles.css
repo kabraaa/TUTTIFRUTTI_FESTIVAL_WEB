@@ -4584,3 +4584,355 @@ html.home-page {
 
     z-index: 1;
 }
+
+/* =========================================================
+   24. MODO OSCURO + BOTÓN SOL / LUNA
+   ========================================================= */
+
+:root {
+  --tema-fondo: var(--color-blanco);
+  --tema-texto: var(--color-negro);
+  --tema-superficie: var(--color-blanco);
+  --tema-superficie-alt: color-mix(in srgb, var(--color-blanco) 92%, var(--color-negro));
+  --tema-borde: var(--color-negro);
+  --tema-muted: #555555;
+  --tema-cortina: var(--color-lima);
+  --tema-shader-base: 0.035;
+}
+
+html[data-theme="dark"] {
+  --tema-fondo: #090909;
+  --tema-texto: var(--color-blanco);
+  --tema-superficie: #121316;
+  --tema-superficie-alt: #1a1b1f;
+  --tema-borde: var(--color-blanco);
+  --tema-muted: #c4c4c4;
+  --tema-cortina: #16181c;
+  --tema-shader-base: 0.06;
+  color-scheme: dark;
+}
+
+@layer base {
+  html[data-theme="dark"] body {
+    background-color: var(--tema-fondo);
+    color: var(--tema-texto);
+  }
+}
+
+@layer components {
+  .boton-tema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border: 2px solid var(--tema-borde);
+    background: var(--tema-superficie);
+    color: var(--tema-texto);
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+  }
+
+  .boton-tema:hover,
+  .boton-tema:focus-visible {
+    background: var(--color-lima);
+    color: var(--color-negro);
+    transform: translateY(-2px);
+  }
+
+  .boton-tema svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* En modo claro mostramos la luna (para pasar a oscuro);
+     en modo oscuro mostramos el sol (para pasar a claro). */
+  html:not([data-theme="dark"]) .boton-tema .icono-sol { display: none; }
+  html[data-theme="dark"] .boton-tema .icono-luna { display: none; }
+}
+
+html[data-theme="dark"] .boton-menu span {
+  background: var(--color-blanco);
+}
+
+html[data-theme="dark"] .cortina-mitad {
+  background-color: var(--tema-cortina);
+}
+
+html[data-theme="dark"] .cuenta {
+  border-color: var(--color-blanco);
+}
+
+html[data-theme="dark"] .cuenta-celda + .cuenta-celda {
+  border-left-color: var(--color-blanco);
+}
+
+html[data-theme="dark"] .cifras,
+html[data-theme="dark"] .cifra {
+  border-color: var(--color-blanco);
+}
+
+/* Merch en modo oscuro */
+html[data-theme="dark"] [data-merch-page] .merch-portada,
+html[data-theme="dark"] [data-merch-page] .merch-escenario,
+html[data-theme="dark"] [data-merch-page] .merch-cargando,
+html[data-theme="dark"] [data-merch-page] .merch-miniatura {
+  background-color: var(--tema-superficie);
+  color: var(--color-blanco);
+}
+
+html[data-theme="dark"] [data-merch-page] .merch-control,
+html[data-theme="dark"] [data-merch-page] .merch-dia,
+html[data-theme="dark"] [data-merch-page] .merch-talla {
+  background-color: var(--tema-superficie-alt);
+  color: var(--color-blanco);
+  border-color: var(--color-blanco);
+}
+
+html[data-theme="dark"] [data-merch-page] .merch-control.activo,
+html[data-theme="dark"] [data-merch-page] .merch-dia.activo,
+html[data-theme="dark"] [data-merch-page] .merch-talla.activo {
+  background-color: var(--color-lima);
+  color: var(--color-negro);
+}
+
+html[data-theme="dark"] [data-merch-page] .merch-producto-boton {
+  border-color: var(--color-blanco);
+}
+
+/* Tickets en modo oscuro */
+html[data-theme="dark"] .tickets-page #entradas {
+  background-color: var(--tema-fondo);
+  color: var(--color-blanco);
+}
+
+html[data-theme="dark"] .tickets-page #formulario-compra fieldset,
+html[data-theme="dark"] .tickets-page #formulario-compra aside,
+html[data-theme="dark"] .tickets-page #faq .faq-cabecera + div {
+  background-color: var(--tema-superficie);
+  color: var(--color-blanco);
+  border-color: var(--color-blanco);
+}
+
+html[data-theme="dark"] .tickets-page .tickets-cab-sub,
+html[data-theme="dark"] .tickets-page .faq-cab-sub,
+html[data-theme="dark"] .tickets-page #faq [role="region"] {
+  color: var(--tema-muted);
+}
+
+html[data-theme="dark"] .tickets-page #tickets-hero .cortina2-mitad {
+  background: var(--tema-superficie);
+}
+
+html[data-theme="dark"] .tickets-page #tickets-hero .cortina2-txt {
+  color: var(--color-negro); /* mantiene contraste sobre bg-lima y bg-rojo */
+}
+
+/* =========================================================
+   25. MODO OSCURO UNIFICADO (BLANCO <-> NEGRO)
+   ========================================================= */
+
+/* Botón Sol / Luna */
+.boton-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.boton-tema svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+}
+
+.boton-tema svg :is(circle, path) {
+  stroke: currentColor !important;
+}
+
+html:not([data-theme="dark"]) .boton-tema .icono-sol { display: none; }
+html[data-theme="dark"] .boton-tema .icono-luna { display: none; }
+
+/* Base en modo oscuro (sin tocar lima, verde ni rojo) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-negro: #ffffff;
+  --color-blanco: #000000;
+}
+
+html[data-theme="dark"] :is(body, main, section, .cabecera, .cabecera nav, .menu-movil) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .bg-blanco { background-color: #000000 !important; }
+html[data-theme="dark"] .text-negro { color: #ffffff !important; }
+html[data-theme="dark"] .boton-menu span { background-color: #ffffff; }
+
+html[data-theme="dark"] :is(.border-negro, .cuenta, .cuenta-celda + .cuenta-celda, .cifras, .cifra) {
+  border-color: #ffffff;
+}
+
+html[data-theme="dark"] :is(.cinta, .footer) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html[data-theme="dark"] .enlace-footer { border-bottom-color: #000000; }
+
+html[data-theme="dark"] .boton {
+  background-color: #AAEE39;
+  color: #000000;
+}
+
+html[data-theme="dark"] .boton:is(:hover, :focus-visible) {
+  background-color: #000000;
+  color: #AAEE39;
+}
+
+html[data-theme="dark"] :is(.bg-lima, .bg-verde) { color: #000000 !important; }
+html[data-theme="dark"] .bg-rojo { color: #ffffff !important; }
+
+html[data-theme="dark"] .boton-tema {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+html[data-theme="dark"] .boton-tema:is(:hover, :focus-visible) {
+  background-color: #AAEE39 !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+/* Merch: superficies en oscuro + titular y selectores de color intactos */
+[data-merch-page] .merch-titulo-portada {
+  position: relative;
+  z-index: 20;
+}
+
+[data-merch-page] :is(.merch-titulo-portada, .merch-titulo-portada .merch-linea) {
+  color: #000000 !important;
+}
+
+html[data-theme="dark"] [data-merch-page] :is(
+  .merch-portada,
+  .merch-escenario,
+  .merch-cargando,
+  .merch-miniatura,
+  .merch-control,
+  .merch-dia,
+  .merch-talla
+) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+html[data-theme="dark"] [data-merch-page] :is(.merch-titulo-portada, .merch-titulo-portada .merch-linea) {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] [data-merch-page] :is(.merch-control, .merch-dia, .merch-talla).activo {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+[data-merch-page] .merch-color-blanco {
+  background-color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+[data-merch-page] .merch-color-negro {
+  background-color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+[data-merch-page] .merch-color.activo {
+  outline: 2px solid #3DCC3D !important;
+  outline-offset: 4px;
+}
+
+/* Tickets: fondo oscuro, interior de cajas aislado */
+html[data-theme="dark"] .tickets-page :is(body, main, #entradas, #faq) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .tickets-page :is(#tickets-title, .tickets-cab-sub, #faq-title, .faq-cab-sub) {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .tickets-page #formulario-compra :is(fieldset, aside) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html[data-theme="dark"] .tickets-page #formulario-compra .entrada {
+  background-color: #AAEE39 !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html[data-theme="dark"] .tickets-page #formulario-compra .entrada :is(h2, p, strong, small) {
+  color: #000000 !important;
+}
+
+html[data-theme="dark"] .tickets-page #formulario-compra :is(.entrada .bg-rojo, .ticket-selling-badge, #boton-comprar) {
+  background-color: #E6170F !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+html[data-theme="dark"] .tickets-page #formulario-compra .entrada :is(
+  > div.border-negro,
+  .contador__boton--menos,
+  .contador__cantidad,
+  .contador__boton--mas
+) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+html[data-theme="dark"] .tickets-page #formulario-compra :is(input, aside .bg-lima) {
+  background-color: #AAEE39 !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html[data-theme="dark"] .tickets-page #formulario-compra aside :is(h2, li, dt, dd) {
+  color: #000000 !important;
+}
+
+/* Caja de FAQ: fondo oscuro y todo su texto en blanco */
+html[data-theme="dark"] .tickets-page #faq :is(.bg-blanco, [data-faq-box]) {
+  background-color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+html[data-theme="dark"] .tickets-page #faq :is(.bg-blanco, [data-faq-box]),
+html[data-theme="dark"] .tickets-page #faq :is(.bg-blanco, [data-faq-box]) :is(button, button span, [role="region"], [role="region"] p) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* Rellenar de blanco el contador (- / cantidad / +) y su texto en negro */
+html[data-theme="dark"] .entrada > div.border-negro,
+html[data-theme="dark"] .entrada .contador__boton--menos,
+html[data-theme="dark"] .entrada .contador__cantidad,
+html[data-theme="dark"] .entrada .contador__boton--mas {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}

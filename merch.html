@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 
 <head>
 
@@ -15,6 +15,11 @@
 
   <script>
     document.documentElement.classList.add("js");
+    try {
+      if (localStorage.getItem("tuttifrutti-tema") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (e) {}
   </script>
 
   <!-- TIPOGRAFÍAS -->
@@ -90,31 +95,52 @@
 
       <div class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 py-3 md:grid-cols-3 md:gap-4">
 
-        <!-- BOTÓN MENÚ MÓVIL -->
+        <!-- IZQUIERDA: MENÚ MÓVIL + LOGO + BOTÓN SOL / LUNA A LA DERECHA DE TUTTIFRUTTI -->
 
-        <button id="boton-menu"
-                class="boton-menu md:hidden"
-                type="button"
-                aria-expanded="false"
-                aria-controls="menu-movil"
-                aria-label="Abrir menú">
+        <div class="flex items-center gap-2.5 min-w-0">
 
-          <span></span>
-          <span></span>
-          <span></span>
+          <button id="boton-menu"
+                  class="boton-menu md:hidden"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="menu-movil"
+                  aria-label="Abrir menú">
 
-        </button>
+            <span></span>
+            <span></span>
+            <span></span>
 
+          </button>
 
-        <!-- LOGO CORREGIDO -->
+          <a href="index.html"
+             class="merch-logo truncate md:text-[clamp(1.7rem,3vw,2.8rem)]"
+             aria-label="Tuttifrutti Festival, Home">
 
-        <a href="index.html"
-           class="merch-logo text-center md:text-left md:text-[clamp(1.7rem,3vw,2.8rem)]"
-           aria-label="Tuttifrutti Festival, Home">
+            TUTTIFRUTTI
 
-          TUTTIFRUTTI
+          </a>
 
-        </a>
+          <button type="button"
+                  class="boton-tema"
+                  data-theme-toggle
+                  aria-label="Activar modo oscuro"
+                  aria-pressed="false"
+                  title="Cambiar entre modo claro y modo oscuro">
+
+            <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+
+            <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5Z"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+
+          </button>
+
+        </div>
 
 
         <!-- NAVEGACIÓN ESCRITORIO -->
@@ -150,8 +176,7 @@
 
         <div class="flex justify-end">
 
-          <a
-                  class="boton merch-ticket-btn" href="tickets.html">
+          <a class="boton merch-ticket-btn" href="tickets.html">
 
             Tickets &gt;
 

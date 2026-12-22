@@ -58,26 +58,46 @@
       <div class="h-2.5 bg-rojo"></div>
       <nav class="border-b-2 border-rojo px-5 md:px-10" aria-label="Navegación principal">
         <div class="flex items-center justify-between py-3 md:grid md:grid-cols-3">
-          <!-- Botón menú (móvil) -->
-          <button id="boton-menu" class="boton-menu md:hidden" type="button"
-                  aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
-            <span></span><span></span><span></span>
-          </button>
-          <span class="hidden md:block" aria-hidden="true"></span>
+          <!-- Izquierda: menú móvil + botón Sol / Luna alineados -->
+          <div class="flex items-center gap-3">
+            <button id="boton-menu" class="boton-menu md:hidden" type="button"
+                    aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+              <span></span><span></span><span></span>
+            </button>
 
-          <!-- Enlaces (escritorio) -->
+            <button
+              type="button"
+              class="boton-tema"
+              data-theme-toggle
+              aria-label="Activar modo oscuro"
+              aria-pressed="false"
+              title="Cambiar entre modo claro y modo oscuro">
+              <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5Z"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Centro: enlaces (escritorio) -->
           <ul class="hidden md:flex justify-center gap-12 font-titulo text-lg uppercase">
             <li><a class="enlace-nav" href="#about">About</a></li>
             <li><a class="enlace-nav" href="#lineup">Lineup</a></li>
             <li><a class="enlace-nav" href="#merch">Merch</a></li>
           </ul>
 
+          <!-- Derecha: entradas -->
           <div class="flex justify-end">
-            <!-- ENLACE: entradas -->
             <a class="boton" href="tickets.html">Tickets &gt;</a>
           </div>
         </div>
-
+      </nav>
+    </header>
         <!-- Menú desplegable (móvil) -->
         <div id="menu-movil" class="menu-movil md:hidden">
           <ul class="font-titulo text-3xl uppercase">
