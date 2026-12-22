@@ -193,6 +193,8 @@ setInterval(actualizarCuenta, 250);
 const mm = gsap.matchMedia();
 
 mm.add("(prefers-reduced-motion: no-preference)", () => {
+  // Ocultar las 3 tarjetas abajo antes de que se abran las cortinas
+  gsap.set(".tarjeta-dia", { x: 0, y: 90, scale: 0.96, autoAlpha: 0 });
 
   /* 6.1 · THREE DAYS: la cortina blanca se abre con el scroll (pin + scrub) */
   const tresDias = gsap.timeline({
@@ -210,8 +212,17 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     .to(".cortina-der", { xPercent: 100, ease: "power2.inOut", duration: 1 }, 0)
     .from(".circulo-izq", { xPercent: -70, rotation: -120, ease: "power2.out", duration: 1 }, 0.25)
     .from(".circulo-der", { xPercent: 70, rotation: 120, ease: "power2.out", duration: 1 }, 0.25)
-    .from(".linea-texto", { yPercent: 110, stagger: 0.12, ease: "power3.out", duration: 0.6 }, 0.45);
-
+    .from(".linea-texto", { yPercent: 110, stagger: 0.12, ease: "power3.out", duration: 0.6 }, 0.45)
+    // 4. Aparición escalonada desde abajo de las 3 tarjetas
+    .to(".tarjeta-dia", {
+      x: 0,
+      y: 0,
+      scale: 1,
+      autoAlpha: 1,
+      stagger: 0.14,
+      ease: "power3.out",
+      duration: 0.85
+    }, 0.55);
   
  /* =========================================================
    6.2 · LINEUP · SCROLL HORIZONTAL
