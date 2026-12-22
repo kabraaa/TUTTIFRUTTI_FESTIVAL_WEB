@@ -2035,260 +2035,301 @@ const playlists = [
     }
 
 
-    /* =====================================================
-       9.4. REPRODUCTOR ALTERNATIVO
-       Si falla la API, utiliza el iframe oficial.
-       ===================================================== */
+ /* =====================================================
+   9.4. REPRODUCTOR SPOTIFY ADAPTATIVO
+   ===================================================== */
 
-    function directEmbed(song) {
+const mobileSpotify = window.matchMedia(
+    '(max-width: 1023px)'
+);
 
-        clearTimeout(fallbackTimer);
+// Evitar interferencias de Lenis dentro del reproductor.
 
-        playerMode = 'direct';
+player.closest('[data-player-area]')
+    ?.setAttribute('data-lenis-prevent', '');
 
-        const previousController = spotifyController;
+player.setAttribute('data-lenis-prevent', '');
 
-        spotifyController = null;
+scrollList.setAttribute('data-lenis-prevent', '');
 
-        if (previousController) {
 
-            try {
-                previousController.destroy();
-            } catch (error) {
-                console.warn('Spotify controller:', error);
-            }
+function directEmbed(song) {
+
+    clearTimeout(fallbackTimer);
+
+    playerMode = 'direct';
+
+    const previousController = spotifyController;
+    spotifyController = null;
+
+    if (previousController) {
+
+        try {
+
+            previousController.destroy();
+
+        } catch (error) {
+
+            console.warn('Spotify controller:', error);
 
         }
+    }
 
-        showPlayer();
+    showPlayer();
 
-        const currentIframe = player.querySelector('iframe');
+    playerNotice.textContent =
+        'Press play in the Spotify player to listen.';
 
-        if (
-            currentIframe &&
-            currentIframe.dataset.track === song[2]
-        ) {
+    const currentIframe = player.querySelector('iframe');
+
+    // No recargar una canción que ya está seleccionada.
+
+    if (
+        currentIframe &&
+        currentIframe.dataset.track === song[2]
+    ) {
+        return;
+    }
+
+    const iframe = document.createElement('iframe');
+
+    iframe.src =
+        `https://open.spotify.com/embed/track/${song[2]}?theme=0`;
+
+    iframe.title =
+        `${song[0]} — ${song[1]} | Spotify`;
+
+    iframe.dataset.track = song[2];
+
+    iframe.setAttribute('width', '100%');
+
+    iframe.setAttribute(
+        'height',
+        mobileSpotify.matches ? '152' : '80'
+    );
+
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('allowfullscreen', '');
+
+    iframe.setAttribute(
+        'allow',
+        'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
+    );
+
+    iframe.setAttribute(
+        'referrerpolicy',
+        'strict-origin-when-cross-origin'
+    );
+
+    iframe.setAttribute('loading', 'eager');
+
+    player.replaceChildren(iframe);
+}
+
+
+/* =====================================================
+   9.5. INICIALIZACIÓN DE SPOTIFY
+   ===================================================== */
+
+function initSpotify() {
+
+    // MÓVIL: utilizar directamente el reproductor oficial.
+    // La reproducción se inicia desde sus controles nativos.
+
+    if (mobileSpotify.matches) {
+
+        directEmbed(selectedTrack);
+
+        return;
+    }
+
+    // ESCRITORIO: conservar la API original.
+
+    window.onSpotifyIframeApiReady = function (IFrameAPI) {
+
+        if (playerMode !== 'loading') {
             return;
         }
 
-        const iframe = document.createElement('iframe');
+        try {
 
-        iframe.src =
-            `https://open.spotify.com/embed/track/${song[2]}?theme=0`;
+            showPlayer();
 
-        iframe.title =
-            `${song[0]} — ${song[1]} | Spotify`;
+            const mount = document.createElement('div');
 
-        iframe.dataset.track = song[2];
+            player.replaceChildren(mount);
 
-        iframe.setAttribute('width', '100%');
-        iframe.setAttribute('height', '80');
-        iframe.setAttribute('frameborder', '0');
-        iframe.setAttribute('allowfullscreen', '');
+            const options = {
 
-        iframe.setAttribute(
-            'allow',
-            'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
-        );
+                width: '100%',
+                height: 80,
 
-        iframe.setAttribute(
-            'referrerpolicy',
-            'strict-origin-when-cross-origin'
-        );
+                uri: `spotify:track:${selectedTrack[2]}`
 
-        player.replaceChildren(iframe);
+            };
 
-        playerNotice.textContent =
-            'Press play in the Spotify player to listen.';
+            IFrameAPI.createController(
 
-    }
+                mount,
 
+                options,
 
-    /* =====================================================
-       9.5. API OFICIAL DE SPOTIFY
-       ===================================================== */
+                controller => {
 
-    function initSpotify() {
+                    if (playerMode !== 'loading') {
 
-        window.onSpotifyIframeApiReady = function (IFrameAPI) {
+                        try {
 
-            if (playerMode !== 'loading') {
-                return;
-            }
+                            controller.destroy();
 
-            try {
+                        } catch (error) {}
 
-                showPlayer();
+                        return;
+                    }
 
-                const mount = document.createElement('div');
+                    spotifyController = controller;
 
-                player.replaceChildren(mount);
-
-                const options = {
-
-                    width: '100%',
-                    height: 80,
-
-                    uri: `spotify:track:${selectedTrack[2]}`
-
-                };
-
-                IFrameAPI.createController(
-                    mount,
-                    options,
-                    controller => {
+                    controller.addListener('ready', () => {
 
                         if (playerMode !== 'loading') {
-
-                            try {
-                                controller.destroy();
-                            } catch (error) {}
-
                             return;
-
                         }
 
-                        spotifyController = controller;
+                        clearTimeout(fallbackTimer);
 
-                        controller.addListener('ready', () => {
+                        playerMode = 'api';
 
-                            if (playerMode !== 'loading') {
+                        showPlayer();
+                    });
+
+                    controller.addListener(
+
+                        'playback_update',
+
+                        event => {
+
+                            if (playerMode !== 'api') {
                                 return;
                             }
 
-                            clearTimeout(fallbackTimer);
+                            const data = event.data;
 
-                            playerMode = 'api';
+                            if (
+                                data &&
+                                data.isPaused === false &&
+                                data.isBuffering !== true
+                            ) {
 
-                            showPlayer();
+                                playerNotice.textContent =
+                                    'Playing on Spotify';
 
-                        });
+                            } else {
 
-                        controller.addListener(
-                            'playback_update',
-                            event => {
-
-                                if (playerMode !== 'api') {
-                                    return;
-                                }
-
-                                const data = event.data;
-
-                                if (
-                                    data &&
-                                    data.isPaused === false &&
-                                    data.isBuffering !== true
-                                ) {
-
-                                    playerNotice.textContent =
-                                        'Playing on Spotify';
-
-                                } else {
-
-                                    playerNotice.textContent =
-                                        'Tap play in the Spotify player.';
-
-                                }
+                                playerNotice.textContent =
+                                    'Tap play in the Spotify player.';
 
                             }
-                        );
-
-                    }
-                );
-
-            } catch (error) {
-
-                console.warn('Spotify API:', error);
-
-                directEmbed(selectedTrack);
-
-            }
-
-        };
-
-        fallbackTimer = setTimeout(() => {
-
-            if (playerMode === 'loading') {
-                directEmbed(selectedTrack);
-            }
-
-        }, 8000);
-
-        const script = document.createElement('script');
-
-        script.src =
-            'https://open.spotify.com/embed/iframe-api/v1';
-
-        script.async = true;
-
-        script.addEventListener('error', () => {
-            directEmbed(selectedTrack);
-        });
-
-        document.body.appendChild(script);
-
-    }
-
-
-    /* =====================================================
-       9.6. SELECCIONAR Y REPRODUCIR UNA CANCIÓN
-       ===================================================== */
-
-    function selectTrack(song) {
-
-        const sameTrack = selectedTrack[2] === song[2];
-
-        selectedTrack = song;
-
-        updateSelection();
-
-        showPlayer();
-
-        if (
-            playerMode === 'api' &&
-            spotifyController
-        ) {
-
-            try {
-
-                if (!sameTrack) {
-
-                    const uri = `spotify:track:${song[2]}`;
-
-                    if (
-                        typeof spotifyController.loadEntity === 'function'
-                    ) {
-
-                        spotifyController.loadEntity(uri);
-
-                    } else {
-
-                        spotifyController.loadUri(uri);
-
-                    }
-
+                        }
+                    );
                 }
+            );
 
-                // Solicita la reproducción tras el clic del usuario.
+        } catch (error) {
 
-                spotifyController.play();
+            console.warn('Spotify API:', error);
 
-                return;
+            directEmbed(selectedTrack);
+        }
+    };
 
-            } catch (error) {
+    // Si la API no responde, cargar el iframe oficial.
 
-                console.warn('Spotify playback:', error);
+    fallbackTimer = setTimeout(() => {
 
-            }
+        if (playerMode === 'loading') {
 
+            directEmbed(selectedTrack);
         }
 
-        // También funciona si la API todavía no está disponible.
+    }, 8000);
+
+    const script = document.createElement('script');
+
+    script.src =
+        'https://open.spotify.com/embed/iframe-api/v1';
+
+    script.async = true;
+
+    script.addEventListener('error', () => {
+
+        directEmbed(selectedTrack);
+    });
+
+    document.body.appendChild(script);
+}
+
+
+/* =====================================================
+   9.6. SELECCIONAR Y REPRODUCIR UNA CANCIÓN
+   ===================================================== */
+
+function selectTrack(song) {
+
+    const sameTrack = selectedTrack[2] === song[2];
+
+    selectedTrack = song;
+
+    updateSelection();
+
+    showPlayer();
+
+    // MÓVIL: seleccionar la canción sin forzar autoplay.
+
+    if (mobileSpotify.matches) {
 
         directEmbed(song);
 
+        return;
     }
 
+    // ESCRITORIO: mantener el funcionamiento anterior.
+
+    if (
+        playerMode === 'api' &&
+        spotifyController
+    ) {
+
+        try {
+
+            if (!sameTrack) {
+
+                const uri = `spotify:track:${song[2]}`;
+
+                if (
+                    typeof spotifyController.loadEntity === 'function'
+                ) {
+
+                    spotifyController.loadEntity(uri);
+
+                } else {
+
+                    spotifyController.loadUri(uri);
+
+                }
+            }
+
+            spotifyController.play();
+
+            return;
+
+        } catch (error) {
+
+            console.warn('Spotify playback:', error);
+        }
+    }
+
+    directEmbed(song);
+}
 
     /* =====================================================
        9.7. GENERAR LISTA DE CANCIONES

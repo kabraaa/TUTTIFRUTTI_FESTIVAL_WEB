@@ -3807,3 +3807,350 @@ html.home-page {
         white-space: normal;
     }
 }
+
+/* ======================================================
+   18. HOME — MERCH / ACCESIBILIDAD
+   Mantener las dimensiones de los modelos 3D
+   con movimiento reducido
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) and (min-height: 561px) {
+
+    #merch.home-merch-scroll,
+    #merch.home-merch-scroll.is-scroll-enabled {
+        height: auto;
+        min-height: 0;
+    }
+
+    #merch.home-merch-scroll .merch-scroll-stage {
+        position: relative;
+        top: auto;
+        height: 100svh;
+        min-height: 0;
+        max-height: 100svh;
+    }
+
+    #merch.home-merch-scroll .merch-scroll-content {
+        height: 100%;
+        min-height: 0;
+    }
+
+    #merch.home-merch-scroll .merch-scroll-visual {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+    }
+}
+
+
+/* ESCRITORIO — Misma distribución que la versión animada */
+
+@media (prefers-reduced-motion: reduce)
+       and (min-width: 1024px)
+       and (min-height: 561px) {
+
+    #merch.home-merch-scroll .merch-scroll-content {
+        max-width: none;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.65fr)
+            minmax(0, 1fr);
+
+        grid-template-rows:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        column-gap: clamp(8px, 1vw, 20px);
+        row-gap: 0;
+    }
+
+    #merch.home-merch-scroll .merch-scroll-header,
+    #merch.home-merch-scroll .merch-scroll-footer {
+        display: contents;
+    }
+
+    #merch.home-merch-scroll .merch-scroll-title {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        font-size: clamp(2.2rem, 4.5vw, 6rem);
+        z-index: 2;
+    }
+
+    #merch.home-merch-scroll .merch-scroll-day {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+        justify-self: end;
+        z-index: 2;
+    }
+
+    #merch.home-merch-scroll .merch-scroll-visual {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+    }
+
+    #merch.home-merch-scroll .merch-scroll-navigation {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: end;
+        justify-self: start;
+        position: relative;
+        z-index: 5;
+    }
+
+    #merch.home-merch-scroll .merch-scroll-shop {
+        grid-column: 3;
+        grid-row: 2;
+        align-self: end;
+        justify-self: end;
+    }
+}
+
+/* =========================================================
+   19. HOME — CORRECCIONES RESPONSIVE Y ACCESIBILIDAD
+   LINEUP + REPRODUCTOR SPOTIFY
+   ========================================================= */
+
+
+/* =========================================================
+   19.1. LINEUP — MÓVIL SIN ANIMACIONES
+   ========================================================= */
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+
+    .home-page #lineup.artistas {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        overflow: visible;
+        scroll-snap-type: none;
+    }
+
+    .home-page #lineup .artistas-pista {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        height: auto;
+
+        transform: none !important;
+    }
+
+    .home-page #lineup .panel-artista {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-rows:
+            minmax(55svh, auto)
+            minmax(45svh, 1fr);
+
+        flex: 0 0 auto;
+
+        width: 100%;
+        height: auto;
+        min-height: 100svh;
+
+        overflow: hidden;
+        scroll-snap-align: none;
+    }
+
+    /* Información del artista */
+
+    .home-page #lineup .panel-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        width: 100%;
+        height: auto;
+        min-height: 55svh;
+
+        padding: clamp(20px, 6vw, 32px);
+        gap: 24px;
+
+        overflow: visible;
+    }
+
+    .home-page #lineup .artista-texto {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+
+    /* Fotografía del artista */
+
+    .home-page #lineup .panel-foto {
+        position: relative;
+
+        width: 100%;
+        height: auto;
+        min-height: 45svh;
+
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .home-page #lineup .panel-foto img {
+        position: absolute;
+        inset: 0;
+
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        object-position: center;
+    }
+
+    /* Botón Spotify: evitar que se recorte */
+
+    .home-page #lineup .spotify-code {
+        flex-shrink: 0;
+        align-self: flex-start;
+
+        width: min(210px, 100%);
+        min-height: 48px;
+
+        transform: none !important;
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   19.2. TELÉFONO — SPOTIFY RESPONSIVE
+   Funciona con y sin movimiento reducido
+   ========================================================= */
+
+@media (max-width: 1023px) {
+
+    /* Evitar problemas de interacción con elementos 3D */
+
+    .home-page #playlist .playlist-phone-perspectiva {
+        perspective: none;
+    }
+
+    .home-page #playlist .playlist-phone {
+        transform: none !important;
+    }
+
+    /* Reproductor con espacio suficiente para sus controles */
+
+    .home-page #playlist .phone-player {
+        position: relative;
+
+        flex: 0 0 256px;
+
+        width: 100%;
+        height: 256px;
+        min-height: 256px;
+        max-height: 256px;
+
+        padding: 6px 4px;
+
+        pointer-events: auto;
+        touch-action: auto;
+    }
+
+    /* Contenedor del reproductor oficial */
+
+    .home-page #playlist .phone-embed {
+        position: relative;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        height: 152px;
+        min-height: 152px;
+        max-height: 152px;
+
+        pointer-events: auto;
+        touch-action: auto;
+
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    /* Iframe oficial de Spotify */
+
+    .home-page #playlist .phone-embed iframe {
+        display: block;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: 152px !important;
+        min-height: 152px !important;
+
+        border: 0;
+
+        transform: none;
+        pointer-events: auto;
+        touch-action: auto;
+    }
+
+    /* Lista independiente del scroll de la web */
+
+    .home-page #playlist .phone-track-scroll {
+        flex: 1 1 0;
+
+        min-width: 0;
+        min-height: 0;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+
+        touch-action: pan-y;
+    }
+
+    /* Botones táctiles */
+
+    .home-page #playlist .phone-track-button {
+        min-height: 53px;
+        touch-action: manipulation;
+        pointer-events: auto;
+    }
+
+    .home-page #playlist .phone-filter button {
+        min-height: 44px;
+        touch-action: manipulation;
+        pointer-events: auto;
+    }
+
+    /* Enlace alternativo a Spotify */
+
+    .home-page #playlist .phone-spotify-link {
+        height: 44px;
+        min-height: 44px;
+
+        font-size: .875rem;
+
+        touch-action: manipulation;
+        pointer-events: auto;
+    }
+
+    /* Instrucciones de reproducción */
+
+    .home-page #playlist .phone-player-notice {
+        height: 40px;
+        min-height: 40px;
+
+        font-size: .8125rem;
+        line-height: 1.3;
+
+        text-align: center;
+    }
+}
