@@ -514,7 +514,7 @@
 
     border-radius: 100px;
 
-    background-color: var(--color-negro);
+    background-color: #000000; /* Negro fijo en ambos temas. */
 
     cursor: pointer;
 
@@ -4590,6 +4590,7 @@ html.home-page {
    ========================================================= */
 
 :root {
+  color-scheme: light;
   --tema-fondo: var(--color-blanco);
   --tema-texto: var(--color-negro);
   --tema-superficie: var(--color-blanco);
@@ -4715,10 +4716,10 @@ html[data-theme="dark"] .tickets-page #faq .faq-cabecera + div {
   border-color: var(--color-blanco);
 }
 
-html[data-theme="dark"] .tickets-page .tickets-cab-sub,
-html[data-theme="dark"] .tickets-page .faq-cab-sub,
-html[data-theme="dark"] .tickets-page #faq [role="region"] {
-  color: var(--tema-muted);
+/* Blanco solo para el texto gris de Tickets sobre superficies oscuras.
+   tickets-page está en la etiqueta html; incluye el resumen vacío generado por JS. */
+html.tickets-page[data-theme="dark"] :is(#entradas, #faq) [class~="text-[#555555]"] {
+  color: #ffffff !important;
 }
 
 html[data-theme="dark"] .tickets-page #tickets-hero .cortina2-mitad {
@@ -4781,12 +4782,28 @@ html[data-theme="dark"] :is(.border-negro, .cuenta, .cuenta-celda + .cuenta-celd
   border-color: #ffffff;
 }
 
-html[data-theme="dark"] :is(.cinta, .footer) {
+html[data-theme="dark"] .cinta {
   background-color: #ffffff !important;
   color: #000000 !important;
 }
 
-html[data-theme="dark"] .enlace-footer { border-bottom-color: #000000; }
+/* Footer común: gris oscuro y texto blanco, sin cambiar la banda ni el CTA. */
+html[data-theme="dark"] .footer {
+  background-color: #252525 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .footer .footer-logo {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .footer .enlace-footer {
+  border-bottom-color: #ffffff;
+}
+
+html[data-theme="dark"] .footer a.enlace-footer:is(:hover, :focus-visible) {
+  border-bottom-color: var(--color-lima);
+}
 
 html[data-theme="dark"] .boton {
   background-color: #AAEE39;

@@ -3790,8 +3790,6 @@ desktopShader.addEventListener?.(
     const guardado = localStorage.getItem(STORAGE_KEY);
     if (guardado === "dark" || guardado === "light") {
       inicial = guardado;
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      inicial = "dark";
     }
   } catch (e) {}
 
