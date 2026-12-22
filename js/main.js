@@ -2035,7 +2035,11 @@ const playlists = [
     }
 
 
+<<<<<<< HEAD
  /* =====================================================
+=======
+/* =====================================================
+>>>>>>> tickets_steph
    9.4. REPRODUCTOR SPOTIFY ADAPTATIVO
    ===================================================== */
 
@@ -2103,10 +2107,14 @@ function directEmbed(song) {
 
     iframe.setAttribute('width', '100%');
 
+<<<<<<< HEAD
     iframe.setAttribute(
         'height',
         mobileSpotify.matches ? '152' : '80'
     );
+=======
+    iframe.setAttribute('height', '80');
+>>>>>>> tickets_steph
 
     iframe.setAttribute('frameborder', '0');
     iframe.setAttribute('allowfullscreen', '');
@@ -2331,6 +2339,10 @@ function selectTrack(song) {
     directEmbed(song);
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> tickets_steph
     /* =====================================================
        9.7. GENERAR LISTA DE CANCIONES
        ===================================================== */
@@ -3323,3 +3335,416 @@ desktopShader.addEventListener?.(
         }
     }, 10000);
 })();
+<<<<<<< HEAD
+=======
+
+/* =========================================================
+   11. TICKETS — PORTADA, ANIMACIONES Y COMPRA SIMULADA
+   Añadir al final del main.js compartido.
+   ========================================================= */
+
+(() => {
+
+    const pagina = document.querySelector('.tickets-page');
+
+    // Todo el apartado es exclusivo de tickets.html.
+    if (!pagina) return;
+
+    const movimientoReducido = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    /* 11.1. GSAP: únicamente las animaciones de Tickets.
+       Reutiliza el registro de GSAP/ScrollTrigger del main.js. */
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+
+        const mediaTickets = gsap.matchMedia();
+
+        mediaTickets.add('(prefers-reduced-motion: no-preference)', () => {
+
+            const portada = pagina.querySelector('#tickets-hero');
+
+            if (portada) {
+
+                gsap.timeline({
+                  scrollTrigger: {
+                    trigger: portada,
+                    start: 'top top',
+
+                    end: () =>
+                        window.matchMedia('(max-width: 767px)').matches
+                            ? '+=75%'
+                            : '+=100%',
+
+                    pin: true,
+                    scrub: 0.45,
+                    invalidateOnRefresh: true
+            }
+                })
+                .to(portada.querySelector('.cortina-izq'), {
+                    xPercent: -100,
+                    ease: 'power2.inOut',
+                    duration: 1
+                }, 0)
+                .to(portada.querySelector('.cortina-der'), {
+                    xPercent: 100,
+                    ease: 'power2.inOut',
+                    duration: 1
+                }, 0)
+                .from(portada.querySelectorAll('.linea-texto'), {
+                    yPercent: 110,
+                    stagger: 0.12,
+                    ease: 'power3.out',
+                    duration: 0.6
+                }, 0.45);
+            }
+
+            // Cabecera de entradas y FAQ: misma animación original.
+            [
+                ['.tickets-cab', '.tickets-cab-titulo', '.tickets-cab-sub', 0.9],
+                ['.faq-cabecera', '.faq-cab-titulo', '.faq-cab-sub', 0.8]
+            ].forEach(([selector, titulo, subtitulo, duracion]) => {
+
+                const cabecera = pagina.querySelector(selector);
+                if (!cabecera) return;
+
+                const t = cabecera.querySelector(titulo);
+                const sub = cabecera.querySelector(subtitulo);
+                if (!t || !sub) return;
+
+                gsap.timeline({
+                    defaults: { ease: 'power3.out' },
+                    scrollTrigger: {
+                        trigger: cabecera,
+                        start: 'top 85%',
+                        toggleActions: 'play none none reverse'
+                    }
+                })
+                .from(t, {
+                    yPercent: 110,
+                    duration: duracion
+                })
+                .from(sub, {
+                    y: 20,
+                    autoAlpha: 0,
+                    duration: 0.5
+                }, '-=0.4');
+            });
+        });
+
+        // Alpine conserva su propio acordeón. Recalcular GSAP al
+        // abrir/cerrar FAQ, sin modificar ni duplicar el acordeón.
+        const faq = pagina.querySelector('#faq');
+
+        if (faq && typeof ResizeObserver !== 'undefined') {
+
+            let espera = 0;
+
+            const observador = new ResizeObserver(() => {
+
+                clearTimeout(espera);
+
+                // Esperar al final de la apertura del acordeón.
+                espera = setTimeout(() => {
+
+                    if (!movimientoReducido.matches) {
+                        ScrollTrigger.refresh();
+                    }
+                }, 120);
+            });
+
+            observador.observe(faq);
+        }
+    }
+
+    /* 11.2. Accesibilidad: usar la instancia Lenis existente.
+       No se crea otro Lenis ni otro ticker. */
+
+    if (typeof lenis !== 'undefined' && lenis.options) {
+
+        const wheelOriginal = lenis.options.smoothWheel;
+
+        const ajustarScroll = () => {
+            lenis.options.smoothWheel =
+                movimientoReducido.matches ? false : wheelOriginal;
+        };
+
+        ajustarScroll();
+        movimientoReducido.addEventListener?.('change', ajustarScroll);
+
+        // En movimiento reducido, los enlaces locales saltan sin animación.
+        pagina.querySelectorAll('a[href^="#"]').forEach(enlace => {
+
+            enlace.addEventListener('click', evento => {
+
+                if (!movimientoReducido.matches) return;
+
+                const id = enlace.getAttribute('href');
+                if (!id || id === '#') return;
+
+                const destino = document.getElementById(id.slice(1));
+                if (!destino) return;
+
+                evento.preventDefault();
+                evento.stopImmediatePropagation();
+
+                lenis.scrollTo(destino, { immediate: true });
+
+            }, true);
+        });
+    }
+
+    /* 11.3. Datos y elementos de compra. */
+
+    const GASTOS_POR_ENTRADA = 1.5;
+    const MAXIMO_POR_TIPO = 10;
+
+    const formulario = pagina.querySelector('#formulario-compra');
+    if (!formulario || formulario.dataset.ticketsIniciado === 'true') return;
+
+    const entradas = [...formulario.querySelectorAll('.entrada')];
+    const resumenLista = formulario.querySelector('#resumen-lista');
+    const totalEntradasTexto = formulario.querySelector('#total-entradas');
+    const subtotalTexto = formulario.querySelector('#subtotal');
+    const gastosTexto = formulario.querySelector('#gastos');
+    const totalTexto = formulario.querySelector('#total');
+    const botonComprar = formulario.querySelector('#boton-comprar');
+    const mensaje = formulario.querySelector('#mensaje');
+    const campoNombre = formulario.querySelector('#nombre');
+    const campoEmail = formulario.querySelector('#email');
+
+    if (!entradas.length || !resumenLista || !totalEntradasTexto ||
+        !subtotalTexto || !gastosTexto || !totalTexto ||
+        !botonComprar || !mensaje || !campoNombre || !campoEmail) return;
+
+    // Comprobar que todas las tarjetas conservan sus ganchos.
+    if (!entradas.every(entrada =>
+        entrada.querySelector('.contador__cantidad') &&
+        entrada.querySelector('.contador__boton--menos') &&
+        entrada.querySelector('.contador__boton--mas') &&
+        entrada.querySelector('.entrada__subtotal strong') &&
+        Number.isFinite(Number(entrada.dataset.precio))
+    )) return;
+
+    formulario.dataset.ticketsIniciado = 'true';
+
+    /* 11.4. Funciones auxiliares. */
+
+    function formatearPrecio(numero) {
+
+        return numero.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function leerCantidad(entrada) {
+
+        const cantidad = Number.parseInt(
+            entrada.querySelector('.contador__cantidad').textContent, 10
+        );
+
+        return Math.max(0, Math.min(MAXIMO_POR_TIPO,
+            Number.isFinite(cantidad) ? cantidad : 0));
+    }
+
+    function escribirCantidad(entrada, numero) {
+
+        entrada.querySelector('.contador__cantidad').textContent = numero;
+    }
+
+    function borrarMensaje() {
+
+        mensaje.classList.remove(
+            'bg-rojo', 'text-blanco', 'bg-verde', 'text-negro'
+        );
+
+        mensaje.textContent = '';
+    }
+
+    function mostrarMensaje(texto, tipo) {
+
+        borrarMensaje();
+
+        mensaje.classList.add(...(
+            tipo === 'error'
+                ? ['bg-rojo', 'text-blanco']
+                : ['bg-verde', 'text-negro']
+        ));
+
+        mensaje.textContent = texto;
+    }
+
+    /* 11.5. Cálculo de subtotales y resumen. */
+
+    function actualizarTotal() {
+
+        let totalEntradas = 0;
+        let subtotal = 0;
+
+        const fragmento = document.createDocumentFragment();
+
+        entradas.forEach(entrada => {
+
+            const precio = Number(entrada.dataset.precio);
+            const nombre = entrada.dataset.nombre;
+            const cantidad = leerCantidad(entrada);
+            const subtotalEntrada = precio * cantidad;
+
+            escribirCantidad(entrada, cantidad);
+
+            entrada.querySelector('.entrada__subtotal strong').textContent =
+                formatearPrecio(subtotalEntrada);
+
+            entrada.querySelector('.contador__boton--menos').disabled =
+                cantidad === 0;
+
+            entrada.querySelector('.contador__boton--mas').disabled =
+                cantidad === MAXIMO_POR_TIPO;
+
+            entrada.classList.toggle('is-seleccionada', cantidad > 0);
+
+            if (cantidad > 0) {
+
+                const linea = document.createElement('li');
+                const texto = document.createElement('span');
+                const importe = document.createElement('strong');
+
+                linea.className = 'flex justify-between gap-4 text-[0.95rem]';
+                texto.textContent = cantidad + ' × ' + nombre;
+                importe.textContent = formatearPrecio(subtotalEntrada);
+
+                linea.append(texto, importe);
+                fragmento.appendChild(linea);
+            }
+
+            totalEntradas += cantidad;
+            subtotal += subtotalEntrada;
+        });
+
+        const gastos = totalEntradas * GASTOS_POR_ENTRADA;
+        const total = subtotal + gastos;
+
+        if (totalEntradas === 0) {
+
+            const linea = document.createElement('li');
+            linea.className =
+                'flex justify-between gap-4 text-[0.95rem] text-[#555555] italic';
+            linea.textContent = 'No tickets selected yet!';
+
+            fragmento.appendChild(linea);
+        }
+
+        resumenLista.replaceChildren(fragmento);
+
+        totalEntradasTexto.textContent = totalEntradas;
+        subtotalTexto.textContent = formatearPrecio(subtotal);
+        gastosTexto.textContent = formatearPrecio(gastos);
+        totalTexto.textContent = formatearPrecio(total);
+
+        botonComprar.disabled = totalEntradas === 0;
+
+        return totalEntradas;
+    }
+
+    /* 11.6. Contadores + y −. */
+
+    entradas.forEach(entrada => {
+
+        const menos = entrada.querySelector('.contador__boton--menos');
+        const mas = entrada.querySelector('.contador__boton--mas');
+
+        mas.addEventListener('click', () => {
+
+            const cantidad = leerCantidad(entrada);
+
+            if (cantidad < MAXIMO_POR_TIPO) {
+
+                escribirCantidad(entrada, cantidad + 1);
+                borrarMensaje();
+                actualizarTotal();
+            }
+        });
+
+        menos.addEventListener('click', () => {
+
+            const cantidad = leerCantidad(entrada);
+
+            if (cantidad > 0) {
+
+                escribirCantidad(entrada, cantidad - 1);
+                borrarMensaje();
+                actualizarTotal();
+            }
+        });
+    });
+
+    /* 11.7. Validación y confirmación de la compra de demostración. */
+
+    function marcarError(campo, error) {
+
+        campo.classList.toggle('is-error', error);
+
+        if (error) {
+            campo.setAttribute('aria-invalid', 'true');
+            campo.setAttribute('aria-describedby', 'mensaje');
+        } else {
+            campo.removeAttribute('aria-invalid');
+            campo.removeAttribute('aria-describedby');
+        }
+    }
+
+    [campoNombre, campoEmail].forEach(campo => {
+
+        campo.addEventListener('input', () => marcarError(campo, false));
+    });
+
+    formulario.addEventListener('submit', evento => {
+
+        evento.preventDefault();
+
+        if (actualizarTotal() === 0) {
+
+            mostrarMensaje('Please select at least one ticket.', 'error');
+            return;
+        }
+
+        const nombre = campoNombre.value.trim();
+        const email = campoEmail.value.trim();
+
+        const errorNombre = nombre === '';
+        const errorEmail = !campoEmail.validity.valid ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        marcarError(campoNombre, errorNombre);
+        marcarError(campoEmail, errorEmail);
+
+        if (errorNombre || errorEmail) {
+
+            mostrarMensaje(
+                'Please double-check your name and email before purchasing.',
+                'error'
+            );
+
+            (errorNombre ? campoNombre : campoEmail).focus();
+            return;
+        }
+
+        // Prototipo académico: no se efectúa ningún cobro real.
+        mostrarMensaje(
+            'Yay! Demo order complete, ' + nombre +
+            '. Total: ' + totalTexto.textContent +
+            '. No payment was made.',
+            'ok'
+        );
+
+        entradas.forEach(entrada => escribirCantidad(entrada, 0));
+
+        campoNombre.value = '';
+        campoEmail.value = '';
+
+        actualizarTotal();
+    });
+
+    actualizarTotal();
+
+})();
+>>>>>>> tickets_steph
